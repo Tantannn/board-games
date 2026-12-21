@@ -1,0 +1,35 @@
+import { assertNever } from '@/lib';
+import { t } from '../messages';
+import type { GameAlert } from './useGameAlerts';
+
+interface AlertToastsProps {
+  readonly alerts: readonly GameAlert[];
+  readonly names: Readonly<Record<string, string>>;
+  readonly onDismiss: (id: string) => void;
+}
+
+const alertText = (a: GameAlert, names: Readonly<Record<string, string>>): string => {
+  switch (a.kind) {
+    case 'offer':
+    case 'deal':
+    case 'declined':
+      return t(`alert.${a.kind}`, { name: names[a.playerId] ?? a.playerId });
+    case 'place':
+      return t('alert.place');
+    case 'night':
+      return t('alert.night', { night: a.night });
+    default:
+      return assertNever(a);
+  }
+};
+
+export const AlertToasts = ({ alerts, names, onDismiss }: AlertToastsProps) => (
+  <div className="nm-toasts" role="status" aria-live="polite">
+    {alerts.map((a) => (
+      <div key={a.id} className={`nm-toast nm-toast-${a.kind}`}>
+        <span>{alertText(a, names)}</span>
+        <button type="button" className="nm-toast-x" aria-label={t('dismiss')} onClick={() => onDismiss(a.id)}>×</button>
+      </div>
+    ))}
+  </div>
+);

@@ -1,19 +1,38 @@
 import { useState } from 'react';
+import { AlertToasts } from './alerts/AlertToasts';
+import { useGameAlerts } from './alerts/useGameAlerts';
 import type { BoardProps } from 'boardgame.io/react';
-import { OffersList } from './OffersList';
-import { StallGrid } from './StallGrid';
-import { TradePanel } from './TradePanel';
-import { VendorChips } from './VendorChips';
-import { emptyDraft, toggleStall } from './draft';
-import { NIGHTS } from './rules';
-import type { MarketStage, NightMarketMoves, NightMarketState } from './types';
+import { OffersList } from './trading/OffersList';
+import { StallGrid } from './market/StallGrid';
+import { TradePanel } from './trading/TradePanel';
+
+import { VendorCards } from './cards/VendorCards';
+import { emptyDraft, toggleStall } from './trading/draftLogic';
+import { t } from './messages';
+import { LogPanel } from './status/LogPanel';
+import { PlayersPanel } from './status/PlayersPanel';
+import { StatusBar } from './status/StatusBar';
+import { SupplyPanel } from './status/SupplyPanel';
+import { TonightPanel } from './status/TonightPanel';
+import type { NightMarketMoves, NightMarketState, Stall, VendorType } from './types';
 import './board.css';
 
-const DONE_LABEL = { trade: 'Done trading', place: 'Done placing' } as const satisfies Record<MarketStage, string>;
+// gameover comes from game.ts endIf: { winners: string[] }.
+const winnersText = (gameover: unknown, names: Readonly<Record<string, string>>): string => {
+  const ids = typeof gameover === 'object' && gameover !== null && 'winners' in gameover && Array.isArray(gameover.winners)
+    ? gameover.winners.map(String)
+    : [];
+  return ids.map((id) => names[id] ?? id).join(' & ');
+};
 
 export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardProps<NightMarketState>) => {
+  const { alerts, dismiss } = useGameAlerts(
+    { offers: G.offers, log: G.log, night: G.night, stage: G.stage, over: Boolean(ctx.gameover) },
+    playerID ?? '',
+  );
+
   const [draft, setDraft] = useState(emptyDraft);
-  const [pickedVendorAt, setPickedVendorAt] = useState<number | null>(null);
+  const [pickedVendor, setPickedVendor] = useState<VendorType | null>(null);
 
   // boardgame.io types moves loosely; the shape is fixed by game.ts.
   const moves = rawMoves as unknown as NightMarketMoves;
@@ -23,18 +42,32 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
   const me = playerID ?? '';
   const mine = G.players[me];
   const highlighted = new Set(G.stage === 'trade' ? [...draft.give.stalls, ...draft.get.stalls] : []);
-  const ranked = Object.entries(G.players).sort(([, a], [, b]) => b.coins - a.coins);
+  const fresh = new Set(G.lastDraw[me]?.stalls ?? []);
+  const winnerName = ctx.gameover ? winnersText(ctx.gameover, names) : null;
+  const playing = mine !== undefined && winnerName === null;
+  const myStalls = G.stalls.filter((s) => s.owner === me);
+  const undoable = new Set(G.stage === 'place' ? G.placedTonight.filter((i) => G.stalls[i]?.owner === me) : []);
+
+  const handlePlaceClick = (i: number, s: Stall, hand: readonly VendorType[]) => {
+    if (s.owner !== me) return;
+    if (s.vendor !== null) {
+      if (undoable.has(i)) moves.takeBackVendor(i);
+      return;
+    }
+    if (pickedVendor === null || !hand.includes(pickedVendor)) return;
+    moves.placeVendor(i, pickedVendor);
+    // Keep the card selected while more copies remain, for fast placing.
+    if (hand.filter((v) => v === pickedVendor).length <= 1) setPickedVendor(null);
+  };
 
   const handleStallClick = (i: number) => {
     const s = G.stalls[i];
-    if (!s || !mine || s.vendor) return;
+    if (!s || !mine) return;
     if (G.stage === 'place') {
-      const v = pickedVendorAt === null ? undefined : mine.vendors[pickedVendorAt];
-      if (s.owner !== me || !v) return;
-      moves.placeVendor(i, v);
-      setPickedVendorAt(null);
+      handlePlaceClick(i, s, mine.vendors);
       return;
     }
+    if (s.vendor) return;
     if (s.owner === me) setDraft({ ...draft, give: toggleStall(draft.give, i) });
     else if (s.owner !== null && s.owner === draft.to) setDraft({ ...draft, get: toggleStall(draft.get, i) });
   };
@@ -46,57 +79,55 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
 
   return (
     <div className="nm-root">
-      <header className="nm-header">
-        <h2>Night Market</h2>
-        <span>
-          {ctx.gameover
-            ? `Game over: ${names[String(ctx.gameover.winner)]} wins!`
-            : `Night ${G.night}/${NIGHTS} · ${G.stage === 'trade' ? 'Trading' : 'Opening stalls'}`}
-        </span>
-      </header>
+      <StatusBar night={G.night} stage={G.stage} winnerName={winnerName} endsAt={G.phaseEndsAt}
+        timerMode={G.timer.mode} onTimeUp={playing ? () => moves.timeUp() : undefined} />
+      <AlertToasts alerts={alerts} names={names} onDismiss={dismiss} />
 
-      <div className="nm-layout">
-        <StallGrid stalls={G.stalls} highlighted={highlighted} onStallClick={handleStallClick} />
+      <main className="nm-main">
+        <div className="nm-board-wrap">
+          <StallGrid stalls={G.stalls} highlighted={highlighted} fresh={fresh} undoable={undoable} names={names}
+            onStallClick={handleStallClick} />
+        </div>
 
         <aside className="nm-side">
-          <section className="nm-panel">
-            <h3>Players</h3>
-            {ranked.map(([id, p]) => (
-              <div key={id} className={`nm-player nm-owner-${id}`}>
-                {names[id]}: {p.coins} coins {G.ready.includes(id) ? '✓' : ''}
-              </div>
-            ))}
-          </section>
-
-          {mine && !ctx.gameover && (
-            <section className="nm-panel">
-              <h3>Your vendors</h3>
-              {G.stage === 'place' && <p className="nm-muted">Pick a vendor, then click your empty stall.</p>}
-              <VendorChips
+          {playing && (
+            <section className={`nm-panel nm-hand ${G.ready.includes(me) ? '' : 'nm-waiting'}`}>
+              <h3>{t('yourHand')}</h3>
+              <p className="nm-muted">
+                {t('handStats', {
+                  stalls: myStalls.length,
+                  empty: myStalls.filter((s) => s.vendor === null).length,
+                  vendors: mine.vendors.length,
+                })}
+              </p>
+              {G.stage === 'place' && <p className="nm-muted">{t('placeHint')}</p>}
+              <VendorCards
                 vendors={mine.vendors}
-                selectedAt={pickedVendorAt}
-                onPick={G.stage === 'place' ? setPickedVendorAt : undefined}
+                selected={pickedVendor}
+                emptyText={t('handEmpty')}
+                onPick={G.stage === 'place' ? setPickedVendor : undefined}
               />
               <button type="button" className="nm-primary" onClick={() => moves.toggleReady()}>
-                {G.ready.includes(me) ? 'Not ready' : DONE_LABEL[G.stage]}
+                {G.ready.includes(me) ? t('notReady') : t(`done.${G.stage}`)}
               </button>
             </section>
           )}
 
-          {mine && G.stage === 'trade' && !ctx.gameover && (
+          {playing && G.stage === 'trade' && (
             <>
+              <TonightPanel draw={G.lastDraw[me]} />
               <OffersList offers={G.offers} me={me} names={names}
                 onRespond={(id, ok) => moves.respondOffer(id, ok)} onCancel={(id) => moves.cancelOffer(id)} />
               <TradePanel G={G} me={me} names={names} draft={draft} onChange={setDraft} onSend={sendOffer} />
             </>
           )}
 
-          <section className="nm-panel nm-log">
-            <h3>Log</h3>
-            {G.log.slice(-6).map((line, k) => <p key={k}>{line}</p>)}
-          </section>
+          <PlayersPanel G={G} me={me} names={names}
+            onTradeWith={playing && G.stage === 'trade' ? (id) => setDraft({ ...emptyDraft(), to: id }) : undefined} />
+          <SupplyPanel G={G} />
+          <LogPanel log={G.log} names={names} />
         </aside>
-      </div>
+      </main>
     </div>
   );
 };

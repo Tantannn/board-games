@@ -1,0 +1,64 @@
+# Board Games: project guide
+
+Private web app to play custom board games online with friends (2–8 players), hosted for $0.
+Not published or sold. Many games over time; each game is a self-contained module.
+
+## Direction
+1. **Now:** Night Market (original trading + stall-placement game) playable end to end. Playtest, tune `constants.ts`.
+2. **Deploy:** Render free tier via `render.yaml` (one service serves API + client). See ADR 0001.
+3. **Accounts + saves:** Google sign-in and persisted matches (Supabase Auth + Postgres storage
+   adapter for boardgame.io). Then move seat credentials out of `localStorage` (see Overrides).
+4. **Second game:** proves the registry. Extract shared pieces only when two games need them.
+5. **Later:** match history per user, rematch, spectators, mobile layout.
+
+Out of scope: public matchmaking, payments, recreating published games (build originals or
+same-genre games with our own name, look and numbers).
+
+## Stack
+React 18 + TypeScript (strict, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`),
+Vite, React Compiler, boardgame.io 0.50 (server: Koa + socket.io), Vitest. Node ≥ 22.
+
+## Structure
+```
+server/index.ts            game server + serves dist/
+src/app/                   shell: App (URL routing), ErrorBoundary
+  lobby/                   Home (create room), Room (join + mount game client)
+src/games/                 one folder per game, flat catalog of peers
+  index.ts                 client barrel: CATALOG (logic + board)
+  serverGames.ts           server entry: GAMES (logic only, no React)
+  night-market/
+    index.ts               server-safe barrel (game logic)
+    client.ts              client barrel (Board)
+    game.ts constants.ts (MARKET_MAP) types.ts messages.ts Board.tsx
+    market/                map parser + StallGrid view
+    cards/                 food cards + stall tags (shared by trading and status)
+    trading/               offer logic + offer builder UI
+    scoring/               income + ranking logic
+    status/                status bar, rules, players, supply, tonight, log
+    alerts/                toasts + chime: offers, deals, phase changes
+    (tests in __tests__/ next to the code they cover)
+src/lib/                   generic, domain-free (log, createT i18n, assertNever)
+docs/adr/                  decisions
+```
+Layers: `app → games → lib`. A game never imports `app`. Games never import each other.
+
+## Add a game
+1. `src/games/<kebab-id>/` with `game.ts`, `constants.ts`, `types.ts`, `Board.tsx`, `index.ts`, `client.ts`.
+2. Move args are `unknown` and validated with guards (ADR 0002). Client gets a typed `XxxMoves` interface.
+3. Register in `src/games/serverGames.ts` and `src/games/catalog.ts`.
+4. Tests in `__tests__/`: pure logic unit tests + a flow test with boardgame.io `Local` clients.
+
+## Commands
+`npm run dev:server` + `npm run dev:client` (http://localhost:5173) · `npm run check` (tsc + tests) ·
+`npm run build` · `npm start` (prod, reads `.env`) · `archlint` (personal lint gate, local only).
+
+## Conventions: project overrides
+- **i18n:** no strings in components. Each module owns `messages.ts` (`createT` from `@/lib`, typed keys);
+  game state stores events (`LogEvent`), never display text. Only `en` today; add a locale = same keys.
+- **Seat credentials in `localStorage`:** boardgame.io per-match seat secrets, not login tokens.
+  Revisit at step 3 (accounts): move to HttpOnly cookie / server session.
+- **No router / query cache yet:** two screens, URL params `?game=&match=` read in `App`.
+  Add TanStack Router + Query when a screen loads server data (profile, history).
+- **Classes:** only where a framework requires one (`ErrorBoundary`). Game state = plain data + pure functions.
+- **Two barrels per game** (`index.ts` server-safe, `client.ts` UI) so the server never loads React/CSS.
+- Env: see `.env.example`; all values optional on single-service deploy. Never put secrets in `VITE_*`.

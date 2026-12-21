@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { CATALOG } from '@/games';
-import { Home } from './Home';
-import { Room } from './Room';
+import { ErrorBoundary } from './ErrorBoundary';
+import { Home, Room } from './lobby';
 
 const readUrl = () => {
   const q = new URLSearchParams(window.location.search);
@@ -18,6 +18,11 @@ export const App = () => {
     setRoute({ gameId, matchID });
   };
 
-  if (entry && route.matchID) return <Room key={route.matchID} entry={entry} matchID={route.matchID} />;
-  return <Home onCreated={openRoom} />;
+  return (
+    <ErrorBoundary>
+      {entry && route.matchID
+        ? <Room key={route.matchID} entry={entry} matchID={route.matchID} />
+        : <Home onCreated={openRoom} />}
+    </ErrorBoundary>
+  );
 };

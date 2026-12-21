@@ -1,6 +1,7 @@
-export type VendorType =
-  | 'noodles' | 'tea' | 'skewers' | 'dumplings'
-  | 'lanterns' | 'fruit' | 'toys' | 'jewelry';
+import type { VendorType } from './constants';
+import type { TimerSettings } from './timer/timerLogic';
+
+export type { VendorType };
 
 export interface Stall {
   owner: string | null;
@@ -28,6 +29,18 @@ export interface PlayerState {
 
 export type MarketStage = 'trade' | 'place';
 
+export interface Draw {
+  stalls: number[];
+  vendors: VendorType[];
+}
+
+// Server stores events, not text: the client renders them in the viewer's language.
+export type LogEvent =
+  | { kind: 'dealt'; night: number; stalls: number; vendors: number }
+  | { kind: 'income'; night: number; amounts: Record<string, number> }
+  | { kind: 'deal'; a: string; b: string }
+  | { kind: 'declined'; from: string; to: string };
+
 export interface NightMarketState {
   night: number;
   stage: MarketStage;
@@ -37,7 +50,14 @@ export interface NightMarketState {
   offers: TradeOffer[];
   nextOfferId: number;
   ready: string[];
-  log: string[];
+  log: LogEvent[];
+  /** What each player drew at the start of the current night. */
+  lastDraw: Record<string, Draw>;
+  /** Stalls filled during the current place phase: still undoable until the night is scored. */
+  placedTonight: number[];
+  timer: TimerSettings;
+  /** Server epoch ms when the current phase's clock hits 0; null when the timer is off or the game is over. */
+  phaseEndsAt: number | null;
 }
 
 // Client-side signatures of the moves in game.ts.
@@ -46,5 +66,7 @@ export interface NightMarketMoves {
   cancelOffer: (id: number) => void;
   respondOffer: (id: number, accept: boolean) => void;
   placeVendor: (stall: number, vendor: VendorType) => void;
+  takeBackVendor: (stall: number) => void;
   toggleReady: () => void;
+  timeUp: () => void;
 }

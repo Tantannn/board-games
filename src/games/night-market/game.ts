@@ -1,11 +1,14 @@
 import type { Game } from 'boardgame.io';
 import { ActivePlayers, INVALID_MOVE } from 'boardgame.io/core';
 import {
-  GRID_COLS, GRID_ROWS, NIGHTS, START_COINS, VENDOR_COPIES, VENDOR_TYPES, VENDORS_PER_NIGHT,
-} from './rules';
-import { nightlyIncome } from './scoring';
-import { holds, isEmptyBundle, transfer } from './trade';
-import type { Bundle, NightMarketState, VendorType } from './types';
+  NIGHTS, START_COINS, VENDOR_COPIES, VENDOR_TYPES, VENDORS_PER_NIGHT,
+} from './constants';
+import { MARKET } from './market/marketLayout';
+import { findWinners } from './scoring/rankLogic';
+import { nightlyIncome } from './scoring/scoringLogic';
+import { parseTimer, phaseDeadline, TIME_UP_SKEW_MS } from './timer/timerLogic';
+import { holds, isBundle, isEmptyBundle, isVendorType, transfer } from './trading/tradeLogic';
+import type { NightMarketState, VendorType } from './types';
 
 interface RandomApi { Shuffle: <T>(deck: T[]) => T[] }
 
@@ -16,30 +19,37 @@ const dealNight = (G: NightMarketState, random: RandomApi, ids: readonly string[
   );
   const per = Math.floor(free.length / (ids.length * nightsLeft));
   ids.forEach((id, k) => {
-    for (const i of free.slice(k * per, (k + 1) * per)) {
+    const stalls = free.slice(k * per, (k + 1) * per).sort((a, b) => a - b);
+    for (const i of stalls) {
       const s = G.stalls[i];
       if (s) s.owner = id;
     }
-    G.players[id]?.vendors.push(...G.vendorBag.splice(0, VENDORS_PER_NIGHT));
+    const vendors = G.vendorBag.splice(0, VENDORS_PER_NIGHT);
+    G.players[id]?.vendors.push(...vendors);
+    G.lastDraw[id] = { stalls, vendors };
   });
-  G.log.push(`Night ${G.night}: ${per} stalls and ${VENDORS_PER_NIGHT} vendors dealt each.`);
+  G.log.push({ kind: 'dealt', night: G.night, stalls: per, vendors: VENDORS_PER_NIGHT });
 };
 
-const advance = (G: NightMarketState, random: RandomApi, ids: readonly string[]): void => {
+// Ends the current phase for everyone. `nowMs` is server time (moves that call this are server-only).
+const advance = (G: NightMarketState, random: RandomApi, ids: readonly string[], nowMs: number): void => {
   G.ready = [];
   if (G.stage === 'trade') {
     G.stage = 'place';
     G.offers = [];
+    G.phaseEndsAt = phaseDeadline(G.timer, 'place', nowMs);
     return;
   }
-  const income = nightlyIncome(G.stalls);
+  G.placedTonight = [];
+  const income = nightlyIncome(G.stalls, MARKET.neighbours);
   for (const id of ids) {
     const p = G.players[id];
     if (p) p.coins += income[id] ?? 0;
   }
-  G.log.push(`Night ${G.night} income: ${ids.map((id) => `P${id} +${income[id] ?? 0}`).join(', ')}`);
+  G.log.push({ kind: 'income', night: G.night, amounts: Object.fromEntries(ids.map((id) => [id, income[id] ?? 0])) });
   G.night++;
   G.stage = 'trade';
+  G.phaseEndsAt = G.night <= NIGHTS ? phaseDeadline(G.timer, 'trade', nowMs) : null;
   if (G.night <= NIGHTS) dealNight(G, random, ids);
 };
 
@@ -48,13 +58,14 @@ export const NightMarket: Game<NightMarketState> = {
   minPlayers: 2,
   maxPlayers: 8,
 
-  setup: ({ ctx, random }) => {
+  setup: ({ ctx, random }, setupData?: unknown) => {
+    const timer = parseTimer(setupData);
     const players: NightMarketState['players'] = {};
     for (const id of ctx.playOrder) players[id] = { coins: START_COINS, vendors: [] };
     const G: NightMarketState = {
       night: 1,
       stage: 'trade',
-      stalls: Array.from({ length: GRID_COLS * GRID_ROWS }, () => ({ owner: null, vendor: null })),
+      stalls: MARKET.blockOf.map(() => ({ owner: null, vendor: null })),
       players,
       vendorBag: random.Shuffle(
         VENDOR_TYPES.flatMap((v) => Array<VendorType>(VENDOR_COPIES).fill(v)),
@@ -63,6 +74,10 @@ export const NightMarket: Game<NightMarketState> = {
       nextOfferId: 1,
       ready: [],
       log: [],
+      lastDraw: {},
+      placedTonight: [],
+      timer,
+      phaseEndsAt: phaseDeadline(timer, 'trade', Date.now()),
     };
     dealNight(G, random, ctx.playOrder);
     return G;
@@ -71,30 +86,36 @@ export const NightMarket: Game<NightMarketState> = {
   turn: { activePlayers: ActivePlayers.ALL },
 
   moves: {
-    proposeTrade: ({ G, playerID }, to: string, give: Bundle, get: Bundle) => {
+    proposeTrade: ({ G, playerID }, to: unknown, give: unknown, get: unknown) => {
+      if (typeof to !== 'string' || !isBundle(give) || !isBundle(get)) return INVALID_MOVE;
       if (G.stage !== 'trade' || to === playerID || !G.players[to]) return INVALID_MOVE;
       if (isEmptyBundle(give) && isEmptyBundle(get)) return INVALID_MOVE;
       if (!holds(G, playerID, give) || !holds(G, to, get)) return INVALID_MOVE;
       G.offers.push({ id: G.nextOfferId++, from: playerID, to, give, get });
     },
 
-    cancelOffer: ({ G, playerID }, id: number) => {
+    cancelOffer: ({ G, playerID }, id: unknown) => {
       G.offers = G.offers.filter((o) => !(o.id === id && o.from === playerID));
     },
 
-    respondOffer: ({ G, playerID }, id: number, accept: boolean) => {
+    respondOffer: ({ G, playerID }, id: unknown, accept: unknown) => {
+      if (typeof accept !== 'boolean') return INVALID_MOVE;
       const offer = G.offers.find((o) => o.id === id && o.to === playerID);
       if (!offer) return INVALID_MOVE;
       G.offers = G.offers.filter((o) => o.id !== id);
-      if (!accept) return;
+      if (!accept) {
+        G.log.push({ kind: 'declined', from: offer.from, to: offer.to });
+        return;
+      }
       if (!holds(G, offer.from, offer.give) || !holds(G, offer.to, offer.get)) return;
       transfer(G, offer.from, offer.to, offer.give);
       transfer(G, offer.to, offer.from, offer.get);
       G.ready = G.ready.filter((p) => p !== offer.from && p !== offer.to);
-      G.log.push(`P${offer.from} and P${offer.to} made a deal.`);
+      G.log.push({ kind: 'deal', a: offer.from, b: offer.to });
     },
 
-    placeVendor: ({ G, playerID }, stall: number, vendor: VendorType) => {
+    placeVendor: ({ G, playerID }, stall: unknown, vendor: unknown) => {
+      if (typeof stall !== 'number' || !isVendorType(vendor)) return INVALID_MOVE;
       const s = G.stalls[stall];
       const hand = G.players[playerID]?.vendors;
       if (G.stage !== 'place' || !s || !hand || s.owner !== playerID || s.vendor) return INVALID_MOVE;
@@ -102,23 +123,45 @@ export const NightMarket: Game<NightMarketState> = {
       if (at < 0) return INVALID_MOVE;
       hand.splice(at, 1);
       s.vendor = vendor;
+      G.placedTonight.push(stall);
     },
 
-    toggleReady: ({ G, ctx, playerID, random }) => {
-      if (G.ready.includes(playerID)) {
-        G.ready = G.ready.filter((p) => p !== playerID);
-        return;
-      }
-      G.ready.push(playerID);
-      if (G.ready.length === ctx.numPlayers) advance(G, random, ctx.playOrder);
+    takeBackVendor: ({ G, playerID }, stall: unknown) => {
+      if (typeof stall !== 'number' || G.stage !== 'place' || !G.placedTonight.includes(stall)) return INVALID_MOVE;
+      const s = G.stalls[stall];
+      const hand = G.players[playerID]?.vendors;
+      if (!s || !hand || s.owner !== playerID || s.vendor === null) return INVALID_MOVE;
+      hand.push(s.vendor);
+      s.vendor = null;
+      G.placedTonight = G.placedTonight.filter((i) => i !== stall);
+    },
+
+    toggleReady: {
+      client: false,
+      move: ({ G, ctx, playerID, random }) => {
+        if (G.ready.includes(playerID)) {
+          G.ready = G.ready.filter((p) => p !== playerID);
+          return;
+        }
+        G.ready.push(playerID);
+        if (G.ready.length === ctx.numPlayers) advance(G, random, ctx.playOrder, Date.now());
+      },
+    },
+
+    // Any client may call this when its clock shows 0; the server checks the deadline itself.
+    timeUp: {
+      client: false,
+      move: ({ G, ctx, random }) => {
+        const now = Date.now();
+        if (G.timer.mode !== 'advance' || G.phaseEndsAt === null) return INVALID_MOVE;
+        if (now < G.phaseEndsAt - TIME_UP_SKEW_MS) return INVALID_MOVE;
+        advance(G, random, ctx.playOrder, now);
+      },
     },
   },
 
   endIf: ({ G, ctx }) => {
     if (G.night <= NIGHTS) return undefined;
-    const ranked = [...ctx.playOrder].sort(
-      (a, b) => (G.players[b]?.coins ?? 0) - (G.players[a]?.coins ?? 0),
-    );
-    return { winner: ranked[0] };
+    return { winners: findWinners(G, ctx.playOrder) };
   },
 };

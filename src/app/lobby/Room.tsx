@@ -3,29 +3,37 @@ import { LobbyClient } from 'boardgame.io/client';
 import { SocketIO } from 'boardgame.io/multiplayer';
 import { Client } from 'boardgame.io/react';
 import type { CatalogEntry } from '@/games';
+import { failed, IDLE, PENDING, type RequestState } from './requestState';
 import { loadSeat, saveSeat, type Seat } from './seat';
+import { t } from '../messages';
 import { SERVER_URL } from './serverUrl';
 
 const lobby = new LobbyClient({ server: SERVER_URL });
 
-export const Room = ({ entry, matchID }: { entry: CatalogEntry; matchID: string }) => {
+interface RoomProps {
+  readonly entry: CatalogEntry;
+  readonly matchID: string;
+}
+
+export const Room = ({ entry, matchID }: RoomProps) => {
   // Lazy init: one client component per mounted room (Room is keyed by match in App).
   const [GameClient] = useState(() =>
     Client({ game: entry.game, board: entry.board, multiplayer: SocketIO({ server: SERVER_URL }), debug: false }),
   );
   const [seat, setSeat] = useState<Seat | null>(() => loadSeat(matchID));
   const [name, setName] = useState('');
-  const [error, setError] = useState<string | null>(null);
+  const [request, setRequest] = useState<RequestState>(IDLE);
 
   const join = async () => {
-    setError(null);
+    if (request.status === 'pending') return;
+    setRequest(PENDING);
     try {
-      const res = await lobby.joinMatch(entry.id, matchID, { playerName: name.trim() || 'Player' });
+      const res = await lobby.joinMatch(entry.id, matchID, { playerName: name.trim() || t('defaultPlayerName') });
       const s = { playerID: res.playerID, credentials: res.playerCredentials };
       saveSeat(matchID, s);
       setSeat(s);
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Room full or not found');
+      setRequest(failed(e, t('joinFailed')));
     }
   };
 
@@ -35,10 +43,12 @@ export const Room = ({ entry, matchID }: { entry: CatalogEntry; matchID: string 
     <main className="app-root">
       <h1>{entry.title}</h1>
       <section className="app-panel">
-        <p>Share this link with friends: <code>{window.location.href}</code></p>
-        <label>Your name <input value={name} onChange={(e) => setName(e.target.value)} /></label>{' '}
-        <button type="button" className="app-primary" onClick={() => void join()}>Join</button>
-        {error && <p role="alert">{error}</p>}
+        <p>{t('shareLink')} <code>{window.location.href}</code></p>
+        <label>{t('yourName')} <input value={name} onChange={(e) => setName(e.target.value)} /></label>{' '}
+        <button type="button" className="app-primary" disabled={request.status === 'pending'} onClick={() => void join()}>
+          {request.status === 'pending' ? t('joining') : t('join')}
+        </button>
+        {request.status === 'error' && <p role="alert">{request.message}</p>}
       </section>
     </main>
   );

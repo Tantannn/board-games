@@ -1,4 +1,17 @@
-import type { Bundle, NightMarketState } from './types';
+import { VENDOR_TYPES } from '../constants';
+import type { Bundle, NightMarketState, VendorType } from '../types';
+
+const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null;
+
+export const isVendorType = (v: unknown): v is VendorType =>
+  typeof v === 'string' && (VENDOR_TYPES as readonly string[]).includes(v);
+
+// Move args come from clients over the network: check shape before use.
+export const isBundle = (v: unknown): v is Bundle =>
+  isRecord(v) &&
+  Array.isArray(v.stalls) && v.stalls.every(Number.isInteger) &&
+  Array.isArray(v.vendors) && v.vendors.every(isVendorType) &&
+  Number.isInteger(v.coins);
 
 export const isEmptyBundle = (b: Bundle): boolean =>
   b.stalls.length === 0 && b.vendors.length === 0 && b.coins === 0;
