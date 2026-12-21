@@ -10,6 +10,7 @@
 
 .ui-btn { border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer; border: 1px solid transparent; }
 .ui-btn:disabled { opacity: 0.45; cursor: default; }
+.ui-btn-lg { padding: 12px 22px; font-size: 1.05rem; }
 .ui-btn-md { padding: 7px 14px; }
 .ui-btn-sm { padding: 2px 10px; font-size: 0.8rem; }
 .ui-btn-primary { background: var(--c-accent); color: var(--c-bg); }

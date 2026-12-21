@@ -3,3 +3,4 @@ dist
 .env
 .env.local
 .browser-check
+CLAUDE.local.md

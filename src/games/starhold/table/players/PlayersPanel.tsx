@@ -1,0 +1,61 @@
+import type { ReactNode } from 'react';
+import { slotOf } from '../../constants';
+import { t } from '../../messages';
+import { stationSize } from '../../sectors/sectorLogic';
+import type { StarholdView } from '../../types';
+import { ROLE_ICON } from '../cards/roleIcons';
+import { SectorCard } from '../cards/SectorCard';
+
+interface PlayersPanelProps {
+  readonly G: StarholdView;
+  readonly me: string;
+  readonly names: Readonly<Record<string, string>>;
+  /** Show a button on each sector; used by targeting abilities. */
+  readonly renderSectorAction?: ((player: string, index: number) => ReactNode) | undefined;
+}
+
+const revealedRole = (G: StarholdView, id: string): string =>
+  G.roleDeck.filter((r) => G.reveals[r] === id).map((r) => t(`role.${r}`)).join(', ');
+
+export const PlayersPanel = ({ G, me, names, renderSectorAction }: PlayersPanelProps) => (
+  <section className="sh-panel">
+    <h3>{t('players')}</h3>
+    <ul className="sh-players">
+      {Object.entries(G.players).map(([id, p]) => {
+        const turnStage = G.stage.kind === 'turn' && G.stage.actor === id ? G.stage : null;
+        const actor = turnStage !== null;
+        const picking = G.stage.kind === 'draft' && G.stage.steps[G.stage.step]?.player === id;
+        return (
+          <li key={id} className={`sh-player sh-owner-${id} ${actor || picking ? 'sh-player-active' : ''} ${G.left.includes(id) ? 'sh-player-left' : ''}`}>
+            <details className="sh-fold" open={id === me || actor}>
+            <summary className="sh-player-head">
+              <span className="sh-swatch" aria-hidden="true" />
+              <strong>{names[id] ?? id}</strong>
+              {turnStage && <span className="sh-turn-tag">{ROLE_ICON[turnStage.call]} {t('roleBadge', { n: slotOf(turnStage.call) })}</span>}
+              {picking && <span className="sh-turn-tag">🎲 {t('pickingNow', { name: '' }).trim()}</span>}
+              {id === me && <span className="sh-muted">{t('you')}</span>}
+              {G.chip === id && <span className="sh-badge" title={t('chip')}>CHIP</span>}
+              {G.left.includes(id) && <span className="sh-badge">{t('leftTag')}</span>}
+              <span className="sh-spacer" />
+              <span className="sh-muted">{t('stationProgress', { n: stationSize(p.station), total: G.goal })}</span>
+              <span className="sh-credits">🪙 {p.credits}</span>
+              <span className="sh-muted">{t('handCount', { n: G.handSizes[id] ?? 0 })}</span>
+            </summary>
+            <div className="sh-player-roles">{revealedRole(G, id) !== '' ? revealedRole(G, id) : '\u00a0'}</div>
+            <div className="sh-cards sh-station">
+              {p.station.length === 0 && <span className="sh-muted sh-station-empty">{t('stationEmpty')}</span>}
+              {p.station.map((s, i) => (
+                <div key={`${s}-${i}`} className="sh-station-item">
+                  <SectorCard id={s} />
+                  {renderSectorAction?.(id, i)}
+                </div>
+              ))}
+              {p.tucked > 0 && <span className="sh-muted">+{p.tucked}</span>}
+            </div>
+            </details>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+);

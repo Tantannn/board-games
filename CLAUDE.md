@@ -38,6 +38,8 @@ src/games/                 one folder per game, flat catalog of peers
     alerts/                toasts + chime: offers, deals, phase changes
     session/               quit + who is online (presence)
     (tests in __tests__/ next to the code they cover)
+  starhold/                role-draft + station-building game (Citadels-style, sci-fi). game.ts, constants.ts (SECTORS),
+                           flow/ (rounds, role calls), moves/, draft/, sectors/, scoring/, table/{cards,log,play,players,status} (UI), view.ts (hides secrets)
 src/ui/                    design system: tokens (ui.css), Button, IconButton, NumberStepper, Select, Pressable, ConfirmDialog
 src/lib/                   generic, domain-free (log, createT i18n, assertNever, playChime)
 docs/adr/                  decisions

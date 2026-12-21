@@ -2,6 +2,10 @@ import type { ComponentType } from 'react';
 import type { Game } from 'boardgame.io';
 import type { BoardProps } from 'boardgame.io/react';
 import { NightMarket } from './night-market';
+import { Starhold } from './starhold';
+import {
+  Board as StarholdBoard, DEFAULT_ROOM_OPTIONS as STARHOLD_OPTIONS, RoomOptionsForm as StarholdOptionsForm, t as starholdT,
+} from './starhold/client';
 import {
   Board as NightMarketBoard, DEFAULT_TIMER, t as nightMarketT, TimerSetupForm,
 } from './night-market/client';
@@ -34,5 +38,15 @@ export const CATALOG: readonly CatalogEntry[] = [
     maxPlayers: 8,
     setupForm: TimerSetupForm,
     defaultSetupData: { timer: DEFAULT_TIMER },
+  },
+  {
+    id: 'starhold',
+    title: starholdT('title'),
+    game: Starhold as Game,
+    board: StarholdBoard as ComponentType<BoardProps>,
+    minPlayers: 2,
+    maxPlayers: 8,
+    setupForm: StarholdOptionsForm,
+    defaultSetupData: STARHOLD_OPTIONS,
   },
 ];
