@@ -36,8 +36,9 @@ src/games/                 one folder per game, flat catalog of peers
     scoring/               income + ranking logic
     status/                status bar, rules, players, supply, tonight, log
     alerts/                toasts + chime: offers, deals, phase changes
+    session/               quit + who is online (presence)
     (tests in __tests__/ next to the code they cover)
-src/ui/                    design system: tokens (ui.css), Button, IconButton, NumberStepper, Select, Pressable
+src/ui/                    design system: tokens (ui.css), Button, IconButton, NumberStepper, Select, Pressable, ConfirmDialog
 src/lib/                   generic, domain-free (log, createT i18n, assertNever, playChime)
 docs/adr/                  decisions
 ```
