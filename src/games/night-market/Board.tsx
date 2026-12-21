@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { TradeToasts } from './alerts/TradeToasts';
-import { useTradeAlerts } from './alerts/useTradeAlerts';
+import { AlertToasts } from './alerts/AlertToasts';
+import { useGameAlerts } from './alerts/useGameAlerts';
 import type { BoardProps } from 'boardgame.io/react';
 import { OffersList } from './trading/OffersList';
 import { StallGrid } from './market/StallGrid';
@@ -26,7 +26,10 @@ const winnersText = (gameover: unknown, names: Readonly<Record<string, string>>)
 };
 
 export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardProps<NightMarketState>) => {
-  const { alerts, dismiss } = useTradeAlerts(G.offers, G.log, playerID ?? '');
+  const { alerts, dismiss } = useGameAlerts(
+    { offers: G.offers, log: G.log, night: G.night, stage: G.stage, over: Boolean(ctx.gameover) },
+    playerID ?? '',
+  );
 
   const [draft, setDraft] = useState(emptyDraft);
   const [pickedVendor, setPickedVendor] = useState<VendorType | null>(null);
@@ -77,7 +80,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
   return (
     <div className="nm-root">
       <StatusBar night={G.night} stage={G.stage} winnerName={winnerName} />
-      <TradeToasts alerts={alerts} names={names} onDismiss={dismiss} />
+      <AlertToasts alerts={alerts} names={names} onDismiss={dismiss} />
 
       <main className="nm-main">
         <div className="nm-board-wrap">
@@ -87,7 +90,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
 
         <aside className="nm-side">
           {playing && (
-            <section className="nm-panel nm-hand">
+            <section className={`nm-panel nm-hand ${G.ready.includes(me) ? '' : 'nm-waiting'}`}>
               <h3>{t('yourHand')}</h3>
               <p className="nm-muted">
                 {t('handStats', {

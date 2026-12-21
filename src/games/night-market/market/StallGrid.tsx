@@ -42,7 +42,8 @@ export const StallGrid = ({ stalls, highlighted, fresh, undoable, names, onStall
           onClick={() => onStallClick(i)}
         >
           <span className="nm-stall-num">{i + 1}</span>
-          <span className="nm-stall-icon">{s.vendor ? VENDOR_ICON[s.vendor] : ''}</span>
+          {/* key by vendor: the icon remounts (and pops) when a vendor lands */}
+          <span key={s.vendor ?? 'empty'} className="nm-stall-icon">{s.vendor ? VENDOR_ICON[s.vendor] : ''}</span>
         </button>
       );
     })}

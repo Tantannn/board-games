@@ -165,3 +165,12 @@ button.nm-tag { cursor: pointer; }
 .nm-player-hand { grid-column: 2 / -1; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
 .nm-mini { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.85rem; }
 .nm-btn-small { padding: 2px 8px; font-size: 0.8rem; }
+
+/* Waiting on me: hand panel pulses until I click Done */
+.nm-waiting { animation: nm-pulse 1.6s ease-in-out infinite; }
+@keyframes nm-pulse { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c-accent) 45%, transparent); } }
+.nm-toast-place, .nm-toast-night { border-left-color: var(--c-p1); font-weight: 600; }
+/* Vendor lands on a stall */
+.nm-stall-icon:not(:empty) { animation: nm-pop 0.28s cubic-bezier(0.3, 1.6, 0.6, 1); }
+@keyframes nm-pop { from { transform: scale(0.3); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .nm-waiting, .nm-stall-icon:not(:empty) { animation: none; } }

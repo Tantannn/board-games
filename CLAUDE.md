@@ -35,7 +35,7 @@ src/games/                 one folder per game, flat catalog of peers
     trading/               offer logic + offer builder UI
     scoring/               income + ranking logic
     status/                status bar, rules, players, supply, tonight, log
-    alerts/                trade toasts + chime hook
+    alerts/                toasts + chime: offers, deals, phase changes
     (tests in __tests__/ next to the code they cover)
 src/lib/                   generic, domain-free (log, createT i18n, assertNever)
 docs/adr/                  decisions

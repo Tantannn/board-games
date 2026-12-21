@@ -78,6 +78,8 @@ const en = {
   'alert.deal': 'Deal done with {name}.',
   'alert.declined': '{name} declined your offer.',
   dismiss: 'Dismiss',
+  'alert.place': 'Place your vendors now! Click Done when finished.',
+  'alert.night': 'Night {night}: new stalls and food dealt. Start trading!',
   yourHand: 'Your hand',
   handStats: '{stalls} stalls ({empty} empty) · {vendors} food cards',
   handEmpty: 'No food cards.',
