@@ -14,6 +14,7 @@ import { PlayersPanel } from './status/PlayersPanel';
 import { StatusBar } from './status/StatusBar';
 import { SupplyPanel } from './status/SupplyPanel';
 import { TonightPanel } from './status/TonightPanel';
+import { useReadyIntent } from './useReadyIntent';
 import type { NightMarketMoves, NightMarketState, Stall, VendorType } from './types';
 import './board.css';
 
@@ -36,6 +37,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
 
   // boardgame.io types moves loosely; the shape is fixed by game.ts.
   const moves = rawMoves as unknown as NightMarketMoves;
+  const ready = useReadyIntent(G.ready.includes(playerID ?? ''), `${G.night}:${G.stage}`, (r) => moves.setReady(r));
   const names: Record<string, string> = Object.fromEntries(
     Object.keys(G.players).map((id) => [id, matchData?.find((m) => String(m.id) === id)?.name ?? `P${id}`]),
   );
@@ -107,8 +109,8 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
                 emptyText={t('handEmpty')}
                 onPick={G.stage === 'place' ? setPickedVendor : undefined}
               />
-              <button type="button" className="nm-primary" onClick={() => moves.toggleReady()}>
-                {G.ready.includes(me) ? t('notReady') : t(`done.${G.stage}`)}
+              <button type="button" className="nm-primary" onClick={() => ready.request(!ready.wantsReady)}>
+                {ready.wantsReady ? t('notReady') : t(`done.${G.stage}`)}
               </button>
             </section>
           )}

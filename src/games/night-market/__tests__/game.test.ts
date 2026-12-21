@@ -69,7 +69,7 @@ describe('NightMarket flow', () => {
 
   it('moves trade → place → next night when everyone is ready, paying income', () => {
     const { clients, state, all } = setup();
-    all((c) => movesOf(c).toggleReady());
+    all((c) => movesOf(c).setReady(true));
     expect(state().stage).toBe('place');
 
     const G = state();
@@ -78,7 +78,7 @@ describe('NightMarket flow', () => {
     mv(clients, 0).placeVendor(stall, vendor);
     expect(state().stalls[stall]?.vendor).toBe(vendor);
 
-    all((c) => movesOf(c).toggleReady());
+    all((c) => movesOf(c).setReady(true));
     expect(state().night).toBe(2);
     expect(state().stage).toBe('trade');
     // One lone vendor = unfinished group of 1 → exactly PARTIAL_RATE; nobody else placed anything.
@@ -89,7 +89,7 @@ describe('NightMarket flow', () => {
 
   it('ends after the last night with a winner', () => {
     const { clients, all } = setup();
-    for (let n = 0; n < NIGHTS * 2; n++) all((c) => movesOf(c).toggleReady());
+    for (let n = 0; n < NIGHTS * 2; n++) all((c) => movesOf(c).setReady(true));
     expect(clients[0]?.getState()?.ctx.gameover).toHaveProperty('winners');
   });
 });
@@ -108,7 +108,7 @@ describe('NightMarket move validation', () => {
 describe('NightMarket take back', () => {
   const toPlace = () => {
     const ctx = setup();
-    ctx.all((c) => movesOf(c).toggleReady());
+    ctx.all((c) => movesOf(c).setReady(true));
     return ctx;
   };
 
@@ -138,8 +138,8 @@ describe('NightMarket take back', () => {
     const stall = ownedEmptyStall(state(), '0');
     const vendor = state().players['0']?.vendors[0] as VendorType;
     mv(clients, 0).placeVendor(stall, vendor);
-    all((c) => movesOf(c).toggleReady()); // night 1 scored → trade
-    all((c) => movesOf(c).toggleReady()); // → place of night 2
+    all((c) => movesOf(c).setReady(true)); // night 1 scored → trade
+    all((c) => movesOf(c).setReady(true)); // → place of night 2
     mv(clients, 0).takeBackVendor(stall);
     expect(state().stalls[stall]?.vendor).toBe(vendor);
     expect(state().placedTonight).toEqual([]);

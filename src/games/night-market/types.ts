@@ -67,6 +67,6 @@ export interface NightMarketMoves {
   respondOffer: (id: number, accept: boolean) => void;
   placeVendor: (stall: number, vendor: VendorType) => void;
   takeBackVendor: (stall: number) => void;
-  toggleReady: () => void;
+  setReady: (ready: boolean) => void;
   timeUp: () => void;
 }

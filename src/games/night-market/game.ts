@@ -136,13 +136,16 @@ export const NightMarket: Game<NightMarketState> = {
       G.placedTonight = G.placedTonight.filter((i) => i !== stall);
     },
 
-    toggleReady: {
+    // Idempotent (set, not toggle) so the client can safely resend a move the server dropped as stale.
+    setReady: {
       client: false,
-      move: ({ G, ctx, playerID, random }) => {
-        if (G.ready.includes(playerID)) {
+      move: ({ G, ctx, playerID, random }, ready: unknown) => {
+        if (typeof ready !== 'boolean') return INVALID_MOVE;
+        if (!ready) {
           G.ready = G.ready.filter((p) => p !== playerID);
           return;
         }
+        if (G.ready.includes(playerID)) return;
         G.ready.push(playerID);
         if (G.ready.length === ctx.numPlayers) advance(G, random, ctx.playOrder, Date.now());
       },
