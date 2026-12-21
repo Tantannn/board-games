@@ -2,9 +2,9 @@ import { GRID_COLS, VENDOR_ICON } from './constants';
 import type { Stall } from './types';
 
 interface StallGridProps {
-  stalls: readonly Stall[];
-  highlighted: ReadonlySet<number>;
-  onStallClick: (i: number) => void;
+  readonly stalls: readonly Stall[];
+  readonly highlighted: ReadonlySet<number>;
+  readonly onStallClick: (i: number) => void;
 }
 
 export const StallGrid = ({ stalls, highlighted, onStallClick }: StallGridProps) => (

@@ -1,24 +1,33 @@
 import { useState } from 'react';
 import { LobbyClient } from 'boardgame.io/client';
-import { CATALOG } from '@/games';
+import { CATALOG, type CatalogEntry } from '@/games';
+import { failed, IDLE, PENDING, type RequestState } from './requestState';
 import { SERVER_URL } from './serverUrl';
 
 const lobby = new LobbyClient({ server: SERVER_URL });
 
-export const Home = ({ onCreated }: { onCreated: (gameId: string, matchID: string) => void }) => {
+const clampPlayers = (n: number, entry: CatalogEntry): number =>
+  Math.min(entry.maxPlayers, Math.max(entry.minPlayers, Math.round(n) || entry.minPlayers));
+
+interface HomeProps {
+  readonly onCreated: (gameId: string, matchID: string) => void;
+}
+
+export const Home = ({ onCreated }: HomeProps) => {
   const [gameId, setGameId] = useState(CATALOG[0]?.id ?? '');
   const [numPlayers, setNumPlayers] = useState(4);
-  const [error, setError] = useState<string | null>(null);
+  const [request, setRequest] = useState<RequestState>(IDLE);
 
   const entry = CATALOG.find((c) => c.id === gameId);
 
   const create = async () => {
-    setError(null);
+    if (!entry || request.status === 'pending') return;
+    setRequest(PENDING);
     try {
-      const { matchID } = await lobby.createMatch(gameId, { numPlayers });
-      onCreated(gameId, matchID);
+      const { matchID } = await lobby.createMatch(entry.id, { numPlayers: clampPlayers(numPlayers, entry) });
+      onCreated(entry.id, matchID);
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Could not create match');
+      setRequest(failed(e, 'Could not create room'));
     }
   };
 
@@ -31,12 +40,17 @@ export const Home = ({ onCreated }: { onCreated: (gameId: string, matchID: strin
             {CATALOG.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}
           </select>
         </label>{' '}
-        <label>Players{' '}
-          <input type="number" min={entry?.minPlayers} max={entry?.maxPlayers} value={numPlayers}
-            onChange={(e) => setNumPlayers(Number(e.target.value))} />
-        </label>{' '}
-        <button type="button" className="app-primary" onClick={() => void create()}>Create room</button>
-        {error && <p role="alert">{error}</p>}
+        {entry && (
+          <label>Players{' '}
+            <input type="number" min={entry.minPlayers} max={entry.maxPlayers} value={numPlayers}
+              onChange={(e) => setNumPlayers(Number(e.target.value))}
+              onBlur={() => setNumPlayers(clampPlayers(numPlayers, entry))} />
+          </label>
+        )}{' '}
+        <button type="button" className="app-primary" disabled={request.status === 'pending'} onClick={() => void create()}>
+          {request.status === 'pending' ? 'Creating…' : 'Create room'}
+        </button>
+        {request.status === 'error' && <p role="alert">{request.message}</p>}
       </section>
     </main>
   );

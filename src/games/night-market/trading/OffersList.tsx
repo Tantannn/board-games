@@ -2,11 +2,11 @@ import { VENDOR_ICON } from '../constants';
 import type { Bundle, TradeOffer } from '../types';
 
 interface OffersListProps {
-  offers: readonly TradeOffer[];
-  me: string;
-  names: Record<string, string>;
-  onRespond: (id: number, accept: boolean) => void;
-  onCancel: (id: number) => void;
+  readonly offers: readonly TradeOffer[];
+  readonly me: string;
+  readonly names: Record<string, string>;
+  readonly onRespond: (id: number, accept: boolean) => void;
+  readonly onCancel: (id: number) => void;
 }
 
 const describe = (b: Bundle): string => {

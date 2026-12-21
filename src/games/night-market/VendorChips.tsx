@@ -2,9 +2,9 @@ import { VENDOR_ICON, VENDOR_TARGET } from './constants';
 import type { VendorType } from './types';
 
 interface VendorChipsProps {
-  vendors: readonly VendorType[];
-  selectedAt?: number | null;
-  onPick?: ((at: number) => void) | undefined;
+  readonly vendors: readonly VendorType[];
+  readonly selectedAt?: number | null;
+  readonly onPick?: ((at: number) => void) | undefined;
 }
 
 export const VendorChips = ({ vendors, selectedAt = null, onPick }: VendorChipsProps) => (

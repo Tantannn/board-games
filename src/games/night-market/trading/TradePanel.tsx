@@ -3,12 +3,12 @@ import { addVendor, removeVendorAt, type TradeDraft } from './draftLogic';
 import type { NightMarketState } from '../types';
 
 interface TradePanelProps {
-  G: NightMarketState;
-  me: string;
-  names: Record<string, string>;
-  draft: TradeDraft;
-  onChange: (d: TradeDraft) => void;
-  onSend: () => void;
+  readonly G: NightMarketState;
+  readonly me: string;
+  readonly names: Record<string, string>;
+  readonly draft: TradeDraft;
+  readonly onChange: (d: TradeDraft) => void;
+  readonly onSend: () => void;
 }
 
 export const TradePanel = ({ G, me, names, draft, onChange, onSend }: TradePanelProps) => {
@@ -41,7 +41,7 @@ export const TradePanel = ({ G, me, names, draft, onChange, onSend }: TradePanel
         const v = mine.vendors[at];
         if (v) onChange({ ...draft, give: addVendor(draft.give, v) });
       }} />
-      <label>Coins <input type="number" min={0} step={100} value={draft.give.coins}
+      <label>Coins <input type="number" min={0} max={mine.coins} step={100} value={draft.give.coins}
         onChange={(e) => onChange({ ...draft, give: { ...draft.give, coins: Number(e.target.value) } })} /></label>
 
       {theirs && (
@@ -53,7 +53,7 @@ export const TradePanel = ({ G, me, names, draft, onChange, onSend }: TradePanel
             const v = theirs.vendors[at];
             if (v) onChange({ ...draft, get: addVendor(draft.get, v) });
           }} />
-          <label>Coins <input type="number" min={0} step={100} value={draft.get.coins}
+          <label>Coins <input type="number" min={0} max={theirs.coins} step={100} value={draft.get.coins}
             onChange={(e) => onChange({ ...draft, get: { ...draft.get, coins: Number(e.target.value) } })} /></label>
         </>
       )}

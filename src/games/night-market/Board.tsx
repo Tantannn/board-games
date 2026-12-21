@@ -9,6 +9,7 @@ import { NIGHTS } from './constants';
 import type { MarketStage, NightMarketMoves, NightMarketState } from './types';
 import './board.css';
 
+const STAGE_LABEL = { trade: 'Trading', place: 'Opening stalls' } as const satisfies Record<MarketStage, string>;
 const DONE_LABEL = { trade: 'Done trading', place: 'Done placing' } as const satisfies Record<MarketStage, string>;
 
 export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardProps<NightMarketState>) => {
@@ -51,7 +52,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
         <span>
           {ctx.gameover
             ? `Game over: ${names[String(ctx.gameover.winner)]} wins!`
-            : `Night ${G.night}/${NIGHTS} · ${G.stage === 'trade' ? 'Trading' : 'Opening stalls'}`}
+            : `Night ${G.night}/${NIGHTS} · ${STAGE_LABEL[G.stage]}`}
         </span>
       </header>
 
