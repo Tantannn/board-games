@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { Client } from 'boardgame.io/client';
 import { Local } from 'boardgame.io/multiplayer';
 import { NightMarket } from '../game';
-import { NIGHTS, VENDORS_PER_NIGHT } from '../constants';
+import { NIGHTS, PARTIAL_RATE, START_COINS, VENDORS_PER_NIGHT } from '../constants';
 import type { NightMarketMoves, NightMarketState, VendorType } from '../types';
 
 type TestClient = ReturnType<typeof Client>;
@@ -81,7 +81,10 @@ describe('NightMarket flow', () => {
     all((c) => movesOf(c).toggleReady());
     expect(state().night).toBe(2);
     expect(state().stage).toBe('trade');
-    expect(state().players['0']?.coins).toBeGreaterThan(5000);
+    // One lone vendor = unfinished group of 1 → exactly PARTIAL_RATE; nobody else placed anything.
+    expect(state().players['0']?.coins).toBe(START_COINS + PARTIAL_RATE);
+    expect(state().players['1']?.coins).toBe(START_COINS);
+    expect(state().players['2']?.coins).toBe(START_COINS);
   });
 
   it('ends after the last night with a winner', () => {
