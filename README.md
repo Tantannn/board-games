@@ -14,6 +14,7 @@ Env vars: none needed when the server serves the client (see `.env.example`).
 Free tier sleeps after ~15 min idle (first load ~30 s) and keeps matches in memory only.
 
 ## Add a game
+See `CLAUDE.md` (structure, checklist) and `docs/adr/`.
 1. `src/games/<id>/` with `game.ts` (boardgame.io Game) + `Board.tsx`.
 2. Register logic in `src/games/serverGames.ts`, logic + board in `src/games/catalog.ts`.
 
