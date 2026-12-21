@@ -98,6 +98,7 @@ const en = {
   deckLeft: 'Food deck: {n} cards left',
   stallsLeft: 'Unclaimed stalls: {n}',
   supplyOf: '{n}/{total}',
+  tradeWith: 'Trade',
 } as const;
 
 export const t = createT(en);

@@ -106,7 +106,8 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
             </>
           )}
 
-          <PlayersPanel G={G} me={me} names={names} />
+          <PlayersPanel G={G} me={me} names={names}
+            onTradeWith={playing && G.stage === 'trade' ? (id) => setDraft({ ...emptyDraft(), to: id }) : undefined} />
           <SupplyPanel G={G} />
           <LogPanel log={G.log} names={names} />
         </aside>
