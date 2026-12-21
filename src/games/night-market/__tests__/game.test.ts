@@ -104,3 +104,44 @@ describe('NightMarket move validation', () => {
     expect(state().offers).toHaveLength(0);
   });
 });
+
+describe('NightMarket take back', () => {
+  const toPlace = () => {
+    const ctx = setup();
+    ctx.all((c) => movesOf(c).toggleReady());
+    return ctx;
+  };
+
+  it('returns a vendor placed this phase to the hand', () => {
+    const { clients, state } = toPlace();
+    const stall = ownedEmptyStall(state(), '0');
+    const vendor = state().players['0']?.vendors[0] as VendorType;
+    const handSize = state().players['0']?.vendors.length;
+    mv(clients, 0).placeVendor(stall, vendor);
+    mv(clients, 0).takeBackVendor(stall);
+    expect(state().stalls[stall]?.vendor).toBeNull();
+    expect(state().players['0']?.vendors).toHaveLength(handSize ?? -1);
+    expect(state().players['0']?.vendors).toContain(vendor);
+  });
+
+  it("cannot take back another player's vendor", () => {
+    const { clients, state } = toPlace();
+    const stall = ownedEmptyStall(state(), '0');
+    const vendor = state().players['0']?.vendors[0] as VendorType;
+    mv(clients, 0).placeVendor(stall, vendor);
+    mv(clients, 1).takeBackVendor(stall);
+    expect(state().stalls[stall]?.vendor).toBe(vendor);
+  });
+
+  it('locks vendors once the night is scored', () => {
+    const { clients, state, all } = toPlace();
+    const stall = ownedEmptyStall(state(), '0');
+    const vendor = state().players['0']?.vendors[0] as VendorType;
+    mv(clients, 0).placeVendor(stall, vendor);
+    all((c) => movesOf(c).toggleReady()); // night 1 scored → trade
+    all((c) => movesOf(c).toggleReady()); // → place of night 2
+    mv(clients, 0).takeBackVendor(stall);
+    expect(state().stalls[stall]?.vendor).toBe(vendor);
+    expect(state().placedTonight).toEqual([]);
+  });
+});

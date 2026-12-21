@@ -37,6 +37,7 @@ const advance = (G: NightMarketState, random: RandomApi, ids: readonly string[])
     G.offers = [];
     return;
   }
+  G.placedTonight = [];
   const income = nightlyIncome(G.stalls, MARKET.neighbours);
   for (const id of ids) {
     const p = G.players[id];
@@ -69,6 +70,7 @@ export const NightMarket: Game<NightMarketState> = {
       ready: [],
       log: [],
       lastDraw: {},
+      placedTonight: [],
     };
     dealNight(G, random, ctx.playOrder);
     return G;
@@ -114,6 +116,17 @@ export const NightMarket: Game<NightMarketState> = {
       if (at < 0) return INVALID_MOVE;
       hand.splice(at, 1);
       s.vendor = vendor;
+      G.placedTonight.push(stall);
+    },
+
+    takeBackVendor: ({ G, playerID }, stall: unknown) => {
+      if (typeof stall !== 'number' || G.stage !== 'place' || !G.placedTonight.includes(stall)) return INVALID_MOVE;
+      const s = G.stalls[stall];
+      const hand = G.players[playerID]?.vendors;
+      if (!s || !hand || s.owner !== playerID || s.vendor === null) return INVALID_MOVE;
+      hand.push(s.vendor);
+      s.vendor = null;
+      G.placedTonight = G.placedTonight.filter((i) => i !== stall);
     },
 
     toggleReady: ({ G, ctx, playerID, random }) => {

@@ -52,6 +52,8 @@ export interface NightMarketState {
   log: LogEvent[];
   /** What each player drew at the start of the current night. */
   lastDraw: Record<string, Draw>;
+  /** Stalls filled during the current place phase: still undoable until the night is scored. */
+  placedTonight: number[];
 }
 
 // Client-side signatures of the moves in game.ts.
@@ -60,5 +62,6 @@ export interface NightMarketMoves {
   cancelOffer: (id: number) => void;
   respondOffer: (id: number, accept: boolean) => void;
   placeVendor: (stall: number, vendor: VendorType) => void;
+  takeBackVendor: (stall: number) => void;
   toggleReady: () => void;
 }

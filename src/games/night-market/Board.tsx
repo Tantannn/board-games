@@ -14,7 +14,7 @@ import { PlayersPanel } from './status/PlayersPanel';
 import { StatusBar } from './status/StatusBar';
 import { SupplyPanel } from './status/SupplyPanel';
 import { TonightPanel } from './status/TonightPanel';
-import type { NightMarketMoves, NightMarketState, VendorType } from './types';
+import type { NightMarketMoves, NightMarketState, Stall, VendorType } from './types';
 import './board.css';
 
 // gameover comes from game.ts endIf: { winners: string[] }.
@@ -43,17 +43,28 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
   const winnerName = ctx.gameover ? winnersText(ctx.gameover, names) : null;
   const playing = mine !== undefined && winnerName === null;
   const myStalls = G.stalls.filter((s) => s.owner === me);
+  const undoable = new Set(G.stage === 'place' ? G.placedTonight.filter((i) => G.stalls[i]?.owner === me) : []);
+
+  const handlePlaceClick = (i: number, s: Stall, hand: readonly VendorType[]) => {
+    if (s.owner !== me) return;
+    if (s.vendor !== null) {
+      if (undoable.has(i)) moves.takeBackVendor(i);
+      return;
+    }
+    if (pickedVendor === null || !hand.includes(pickedVendor)) return;
+    moves.placeVendor(i, pickedVendor);
+    // Keep the card selected while more copies remain, for fast placing.
+    if (hand.filter((v) => v === pickedVendor).length <= 1) setPickedVendor(null);
+  };
 
   const handleStallClick = (i: number) => {
     const s = G.stalls[i];
-    if (!s || !mine || s.vendor) return;
+    if (!s || !mine) return;
     if (G.stage === 'place') {
-      if (s.owner !== me || pickedVendor === null || !mine.vendors.includes(pickedVendor)) return;
-      moves.placeVendor(i, pickedVendor);
-      // Keep the card selected while more copies remain, for fast placing.
-      if (mine.vendors.filter((v) => v === pickedVendor).length <= 1) setPickedVendor(null);
+      handlePlaceClick(i, s, mine.vendors);
       return;
     }
+    if (s.vendor) return;
     if (s.owner === me) setDraft({ ...draft, give: toggleStall(draft.give, i) });
     else if (s.owner !== null && s.owner === draft.to) setDraft({ ...draft, get: toggleStall(draft.get, i) });
   };
@@ -70,7 +81,8 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
 
       <main className="nm-main">
         <div className="nm-board-wrap">
-          <StallGrid stalls={G.stalls} highlighted={highlighted} fresh={fresh} names={names} onStallClick={handleStallClick} />
+          <StallGrid stalls={G.stalls} highlighted={highlighted} fresh={fresh} undoable={undoable} names={names}
+            onStallClick={handleStallClick} />
         </div>
 
         <aside className="nm-side">
