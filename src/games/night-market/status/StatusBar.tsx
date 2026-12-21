@@ -5,6 +5,7 @@ import type { MarketStage } from '../types';
 import { PhaseClock } from '../timer/PhaseClock';
 import type { TimerMode } from '../timer/timerLogic';
 import { RulesDialog } from './RulesDialog';
+import { Button } from '@/ui';
 
 const PHASES = ['draw', 'trade', 'place', 'income'] as const;
 
@@ -44,7 +45,7 @@ export const StatusBar = ({ night, stage, winnerName, endsAt, timerMode, onTimeU
     )}
     <div className="nm-status-actions">
       <RulesDialog />
-      <button type="button" className="nm-btn" onClick={toggleFullscreen}>⛶ {t('fullscreen')}</button>
+      <Button onClick={toggleFullscreen}>⛶ {t('fullscreen')}</Button>
     </div>
   </header>
 );

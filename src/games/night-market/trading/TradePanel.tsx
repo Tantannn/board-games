@@ -2,6 +2,7 @@ import { t } from '../messages';
 import type { NightMarketState } from '../types';
 import { emptyBundle, emptyDraft, type TradeDraft } from './draftLogic';
 import { OfferSide } from './OfferSide';
+import { Button, Select } from '@/ui';
 
 interface TradePanelProps {
   readonly G: NightMarketState;
@@ -23,13 +24,13 @@ export const TradePanel = ({ G, me, names, draft, onChange, onSend }: TradePanel
       <h3>{t('newOffer')}</h3>
       <label className="nm-offer-to">
         {t('to')}{' '}
-        <select value={draft.to ?? ''}
+        <Select value={draft.to ?? ''}
           onChange={(e) => onChange({ ...draft, to: e.target.value || null, get: emptyBundle() })}>
           <option value="">{t('choosePlayer')}</option>
           {Object.keys(G.players).filter((id) => id !== me).map((id) => (
             <option key={id} value={id}>{names[id] ?? id}</option>
           ))}
-        </select>
+        </Select>
       </label>
 
       {draft.to === null || !theirs ? (
@@ -41,8 +42,8 @@ export const TradePanel = ({ G, me, names, draft, onChange, onSend }: TradePanel
           <OfferSide tone="get" title={t('getTitle', { name: names[draft.to] ?? draft.to })} bundle={draft.get}
             hand={theirs.vendors} maxCoins={theirs.coins} onChange={(get) => onChange({ ...draft, get })} />
           <div className="nm-actions">
-            <button type="button" className="nm-primary" onClick={onSend}>{t('sendOffer')}</button>
-            <button type="button" className="nm-btn" onClick={() => onChange(emptyDraft())}>{t('clearOffer')}</button>
+            <Button variant="primary" onClick={onSend}>{t('sendOffer')}</Button>
+            <Button onClick={() => onChange(emptyDraft())}>{t('clearOffer')}</Button>
           </div>
         </>
       )}

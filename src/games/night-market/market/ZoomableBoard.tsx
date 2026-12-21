@@ -1,6 +1,7 @@
 import { useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react';
 import { t } from '../messages';
-import { clampZoom, pinchZoom, ZOOM_MIN, ZOOM_STEP } from './zoomLogic';
+import { clampZoom, pinchZoom, ZOOM_MAX, ZOOM_MIN, ZOOM_STEP } from './zoomLogic';
+import { Button, IconButton } from '@/ui';
 
 interface ZoomableBoardProps {
   readonly children: ReactNode;
@@ -67,10 +68,9 @@ export const ZoomableBoard = ({ children }: ZoomableBoardProps) => {
         {children}
       </div>
       <div className="nm-zoom-controls">
-        <button type="button" className="nm-step" aria-label={t('zoomOut')} disabled={zoom <= ZOOM_MIN}
-          onClick={() => commitZoom(zoom - ZOOM_STEP)}>−</button>
-        <button type="button" className="nm-btn nm-btn-small" onClick={() => commitZoom(ZOOM_MIN)}>{t('zoomFit')}</button>
-        <button type="button" className="nm-step" aria-label={t('zoomIn')} onClick={() => commitZoom(zoom + ZOOM_STEP)}>+</button>
+        <IconButton label={t('zoomOut')} disabled={zoom <= ZOOM_MIN} onClick={() => commitZoom(zoom - ZOOM_STEP)}>−</IconButton>
+        <Button size="sm" onClick={() => commitZoom(ZOOM_MIN)}>{t('zoomFit')}</Button>
+        <IconButton label={t('zoomIn')} disabled={zoom >= ZOOM_MAX} onClick={() => commitZoom(zoom + ZOOM_STEP)}>+</IconButton>
       </div>
     </div>
   );

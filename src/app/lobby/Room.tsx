@@ -7,6 +7,7 @@ import { failed, IDLE, PENDING, type RequestState } from './requestState';
 import { loadSeat, saveSeat, type Seat } from './seat';
 import { t } from '../messages';
 import { SERVER_URL } from './serverUrl';
+import { Button } from '@/ui';
 
 const lobby = new LobbyClient({ server: SERVER_URL });
 
@@ -45,9 +46,9 @@ export const Room = ({ entry, matchID }: RoomProps) => {
       <section className="app-panel">
         <p>{t('shareLink')} <code>{window.location.href}</code></p>
         <label>{t('yourName')} <input value={name} onChange={(e) => setName(e.target.value)} /></label>{' '}
-        <button type="button" className="app-primary" disabled={request.status === 'pending'} onClick={() => void join()}>
+        <Button variant="primary" disabled={request.status === 'pending'} onClick={() => void join()}>
           {request.status === 'pending' ? t('joining') : t('join')}
-        </button>
+        </Button>
         {request.status === 'error' && <p role="alert">{request.message}</p>}
       </section>
     </main>

@@ -1,4 +1,5 @@
 import { t } from '../messages';
+import { Pressable } from '@/ui';
 
 interface StallTagsProps {
   readonly stalls: readonly number[];
@@ -14,9 +15,9 @@ export const StallTags = ({ stalls, onRemove, emptyText }: StallTagsProps) => {
       {[...stalls].sort((a, b) => a - b).map((s) => (
         <li key={s}>
           {onRemove ? (
-            <button type="button" className="nm-tag" aria-label={t('removeStall', { n: s + 1 })} onClick={() => onRemove(s)}>
+            <Pressable className="nm-tag" aria-label={t('removeStall', { n: s + 1 })} onClick={() => onRemove(s)}>
               #{s + 1} ×
-            </button>
+            </Pressable>
           ) : (
             <span className="nm-tag">#{s + 1}</span>
           )}

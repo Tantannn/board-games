@@ -18,6 +18,7 @@ import { TonightPanel } from './status/TonightPanel';
 import { useReadyIntent } from './useReadyIntent';
 import type { NightMarketMoves, NightMarketState, Stall, VendorType } from './types';
 import './board.css';
+import { Button } from '@/ui';
 
 // gameover comes from game.ts endIf: { winners: string[] }.
 const winnersText = (gameover: unknown, names: Readonly<Record<string, string>>): string => {
@@ -110,9 +111,9 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
                 emptyText={t('handEmpty')}
                 onPick={G.stage === 'place' ? setPickedVendor : undefined}
               />
-              <button type="button" className="nm-primary" onClick={() => ready.request(!ready.wantsReady)}>
+              <Button variant="primary" onClick={() => ready.request(!ready.wantsReady)}>
                 {ready.wantsReady ? t('notReady') : t(`done.${G.stage}`)}
-              </button>
+              </Button>
             </section>
           )}
 

@@ -85,6 +85,8 @@ const en = {
   'timer.trade': 'Trade seconds',
   'timer.place': 'Place seconds',
   'timer.left': 'Time left',
+  'timer.less': '15 seconds less',
+  'timer.more': '15 seconds more',
   'timer.overtimeLabel': 'Overtime',
   'rules.11': 'Timer (if on): auto mode ends the phase at 0:00 (open offers are cancelled, unplaced cards stay in hand); overtime mode just counts below 0.',
   'alert.place': 'Place your vendors now! Click Done when finished.',

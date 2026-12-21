@@ -84,7 +84,7 @@ const scenarios = {
     const { matchID, seats } = await createRoom();
     const [a, b] = [await openSeat(browser, matchID, seats[0]), await openSeat(browser, matchID, seats[1])];
     at('both click Done');
-    for (const p of [a, b]) await p.$eval('.nm-hand .nm-primary', (el) => el.click());
+    for (const p of [a, b]) await p.$eval('.nm-hand .ui-btn-primary', (el) => el.click());
     at('wait for Place phase');
     await a.waitForFunction(() => document.querySelector('.nm-phase-on')?.textContent === 'Place');
     const toast = await a.$$eval('.nm-toast span', (els) => els.map((e) => e.textContent).join(' | '));

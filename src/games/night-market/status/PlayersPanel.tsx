@@ -3,6 +3,7 @@ import { VendorMini } from '../cards/VendorMini';
 import { MARKET } from '../market/marketLayout';
 import { nightlyIncome } from '../scoring/scoringLogic';
 import type { NightMarketState } from '../types';
+import { Button } from '@/ui';
 
 interface PlayersPanelProps {
   readonly G: NightMarketState;
@@ -36,9 +37,9 @@ export const PlayersPanel = ({ G, me, names, onTradeWith }: PlayersPanelProps) =
             <span className="nm-player-hand">
               <VendorMini vendors={p.vendors} />
               {onTradeWith && id !== me && (
-                <button type="button" className="nm-btn nm-btn-small" onClick={() => onTradeWith(id)}>
+                <Button size="sm" onClick={() => onTradeWith(id)}>
                   {t('tradeWith')}
-                </button>
+                </Button>
               )}
             </span>
           </li>

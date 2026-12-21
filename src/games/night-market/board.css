@@ -76,8 +76,6 @@
 .nm-player { display: grid; grid-template-columns: 14px 1fr auto auto 14px; gap: 8px; align-items: center; padding: 4px 0; }
 .nm-swatch { width: 14px; height: 14px; border-radius: 4px; background: var(--owner); }
 .nm-coins { font-variant-numeric: tabular-nums; }
-.nm-primary { margin-top: 8px; background: var(--c-accent); color: var(--c-bg); border: 0; border-radius: 8px; padding: 8px 14px; font-weight: 700; cursor: pointer; }
-.nm-btn { background: var(--c-stall); color: var(--c-text); border: 1px solid var(--c-muted); border-radius: 8px; padding: 4px 10px; cursor: pointer; margin-right: 4px; }
 .nm-offer { border-top: 1px solid var(--c-stall); padding: 6px 0; }
 .nm-log p { margin: 2px 0; font-size: 0.8rem; color: var(--c-muted); }
 
@@ -95,27 +93,7 @@
   .nm-zoom-area { height: 70vh; }
 }
 
-/* Inputs */
-.nm-coin-input { display: flex; align-items: center; gap: 6px; margin: 8px 0; }
-.nm-coin-label { min-width: 72px; }
-.nm-coin-input input {
-  width: 80px; text-align: center; font: inherit; font-variant-numeric: tabular-nums;
-  background: var(--c-bg); color: var(--c-text); border: 1px solid var(--c-muted); border-radius: 8px; padding: 6px 8px;
-  appearance: textfield; -moz-appearance: textfield;
-}
-.nm-coin-input input::-webkit-outer-spin-button,
-.nm-coin-input input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-.nm-step {
-  width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--c-muted);
-  background: var(--c-stall); color: var(--c-text); font-size: 1.1rem; cursor: pointer;
-}
-.nm-step:disabled { opacity: 0.35; cursor: default; }
-.nm-panel select {
-  font: inherit; background: var(--c-bg); color: var(--c-text);
-  border: 1px solid var(--c-muted); border-radius: 8px; padding: 6px 8px;
-}
-.nm-actions { display: flex; gap: 8px; align-items: center; }
-.nm-actions .nm-primary, .nm-actions .nm-btn { margin-top: 8px; }
+.nm-actions { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
 .nm-income { display: block; font-size: 0.75rem; color: var(--c-p2); text-align: right; }
 
 /* Toasts */
@@ -127,7 +105,6 @@
 }
 .nm-toast-deal { border-left-color: var(--c-p2); }
 .nm-toast-declined { border-left-color: var(--c-p0); }
-.nm-toast-x { background: none; border: 0; color: var(--c-muted); font-size: 1.2rem; cursor: pointer; }
 @keyframes nm-slide { from { transform: translateX(20px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .nm-toast { animation: none; } }
 
@@ -175,7 +152,6 @@ button.nm-tag { cursor: pointer; }
 /* Other players' hands */
 .nm-player-hand { grid-column: 2 / -1; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
 .nm-mini { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.85rem; }
-.nm-btn-small { padding: 2px 8px; font-size: 0.8rem; }
 
 /* Waiting on me: hand panel pulses until I click Done */
 .nm-waiting { animation: nm-pulse 1.6s ease-in-out infinite; }
@@ -193,5 +169,6 @@ button.nm-tag { cursor: pointer; }
 
 /* Room options (lobby) */
 .nm-timer-setup { border: 1px solid var(--c-stall); border-radius: 10px; margin: 10px 0; padding: 8px 12px; display: grid; gap: 6px; }
-.nm-timer-mode, .nm-timer-sec { display: flex; align-items: center; gap: 8px; }
-.nm-timer-sec input { width: 80px; font: inherit; background: var(--c-bg); color: var(--c-text); border: 1px solid var(--c-muted); border-radius: 8px; padding: 4px 8px; }
+
+.nm-timer-mode { display: flex; align-items: center; gap: 8px; }
+.nm-hand .ui-btn { margin-top: 8px; }

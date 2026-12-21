@@ -37,10 +37,11 @@ src/games/                 one folder per game, flat catalog of peers
     status/                status bar, rules, players, supply, tonight, log
     alerts/                toasts + chime: offers, deals, phase changes
     (tests in __tests__/ next to the code they cover)
-src/lib/                   generic, domain-free (log, createT i18n, assertNever)
+src/ui/                    design system: tokens (ui.css), Button, IconButton, NumberStepper, Select, Pressable
+src/lib/                   generic, domain-free (log, createT i18n, assertNever, playChime)
 docs/adr/                  decisions
 ```
-Layers: `app → games → lib`. A game never imports `app`. Games never import each other.
+Layers: `app → games → ui / lib`. Raw `<button>` is banned outside `src/ui/` (lint): use a primitive. A game never imports `app`. Games never import each other.
 
 ## Add a game
 1. `src/games/<kebab-id>/` with `game.ts`, `constants.ts`, `types.ts`, `Board.tsx`, `index.ts`, `client.ts`.
@@ -50,7 +51,8 @@ Layers: `app → games → lib`. A game never imports `app`. Games never import 
 
 ## Commands
 `npm run dev:server` + `npm run dev:client` (http://localhost:5173) · `npm run check` (tsc + tests) ·
-`npm run build` · `npm start` (prod, reads `.env`) · `archlint` (personal lint gate, local only).
+`npm run build` · `npm start` (prod, reads `.env`) · `npm run check:browser [-- --timer]` (headless Chrome
+scenarios on :8123) · `archlint` (personal lint gate, local only).
 
 ## Conventions: project overrides
 - **i18n:** no strings in components. Each module owns `messages.ts` (`createT` from `@/lib`, typed keys);
