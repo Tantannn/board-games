@@ -1,0 +1,89 @@
+import { afterEach, describe, expect, it } from 'vitest';
+import { Client } from 'boardgame.io/client';
+import { Local } from 'boardgame.io/multiplayer';
+import { NightMarket } from './game';
+import { NIGHTS, VENDORS_PER_NIGHT } from './rules';
+import type { NightMarketMoves, NightMarketState, VendorType } from './types';
+
+type TestClient = ReturnType<typeof Client>;
+let running: TestClient[] = [];
+afterEach(() => {
+  running.forEach((c) => c.stop());
+  running = [];
+});
+
+// boardgame.io types moves loosely; the shape is fixed by game.ts.
+const movesOf = (c: TestClient) => c.moves as unknown as NightMarketMoves;
+const mv = (clients: readonly TestClient[], i: number): NightMarketMoves => {
+  const c = clients[i];
+  if (!c) throw new Error(`no client ${i}`);
+  return movesOf(c);
+};
+
+// Three local clients sharing one in-memory match (unique id per test).
+let matchSeq = 0;
+const setup = () => {
+  const multiplayer = Local();
+  const matchID = `m${matchSeq++}`;
+  const clients = ['0', '1', '2'].map((playerID) =>
+    Client({ game: NightMarket, numPlayers: 3, multiplayer, playerID, matchID }),
+  );
+  clients.forEach((c) => c.start());
+  running = clients;
+  const state = () => clients[0]?.getState()?.G as NightMarketState;
+  const all = (fn: (c: (typeof clients)[number]) => void) => clients.forEach(fn);
+  return { clients, state, all };
+};
+
+const ownedEmptyStall = (G: NightMarketState, pid: string): number =>
+  G.stalls.findIndex((s) => s.owner === pid && s.vendor === null);
+
+describe('NightMarket flow', () => {
+  it('deals stalls and vendors to every player on setup', () => {
+    const { state } = setup();
+    for (const p of Object.values(state().players)) expect(p.vendors).toHaveLength(VENDORS_PER_NIGHT);
+    expect(ownedEmptyStall(state(), '2')).toBeGreaterThanOrEqual(0);
+  });
+
+  it('runs an accepted trade and swaps the goods', () => {
+    const { clients, state } = setup();
+    const stall = ownedEmptyStall(state(), '0');
+    mv(clients, 0).proposeTrade('1', { stalls: [stall], vendors: [], coins: 0 }, { stalls: [], vendors: [], coins: 200 });
+    const offer = state().offers[0];
+    expect(offer).toBeDefined();
+    mv(clients, 1).respondOffer(offer?.id ?? -1, true);
+    expect(state().stalls[stall]?.owner).toBe('1');
+    expect(state().players['0']?.coins).toBe(5200);
+    expect(state().offers).toHaveLength(0);
+  });
+
+  it('only lets the target respond to an offer', () => {
+    const { clients, state } = setup();
+    mv(clients, 0).proposeTrade('1', { stalls: [], vendors: [], coins: 100 }, { stalls: [], vendors: [], coins: 0 });
+    mv(clients, 2).respondOffer(state().offers[0]?.id ?? -1, true);
+    expect(state().offers).toHaveLength(1);
+  });
+
+  it('moves trade → place → next night when everyone is ready, paying income', () => {
+    const { clients, state, all } = setup();
+    all((c) => movesOf(c).toggleReady());
+    expect(state().stage).toBe('place');
+
+    const G = state();
+    const stall = ownedEmptyStall(G, '0');
+    const vendor = G.players['0']?.vendors[0] as VendorType;
+    mv(clients, 0).placeVendor(stall, vendor);
+    expect(state().stalls[stall]?.vendor).toBe(vendor);
+
+    all((c) => movesOf(c).toggleReady());
+    expect(state().night).toBe(2);
+    expect(state().stage).toBe('trade');
+    expect(state().players['0']?.coins).toBeGreaterThan(5000);
+  });
+
+  it('ends after the last night with a winner', () => {
+    const { clients, all } = setup();
+    for (let n = 0; n < NIGHTS * 2; n++) all((c) => movesOf(c).toggleReady());
+    expect(clients[0]?.getState()?.ctx.gameover).toHaveProperty('winner');
+  });
+});

@@ -1,0 +1,12 @@
+# Render Blueprint: New → Blueprint → pick this repo.
+services:
+  - type: web
+    name: board-games
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22"

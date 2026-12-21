@@ -8,16 +8,14 @@ Private multiplayer board games for friends (boardgame.io + React + TS).
     npm run dev:client   # terminal 2, open http://localhost:5173
 
 ## Deploy free (Render)
-1. Push this folder to a GitHub repo.
-2. Render → New Web Service → pick repo.
-   - Build: `npm install && npm run build`
-   - Start: `npm start`
-3. Open the Render URL, create a room, share the link.
+1. Render → New → Blueprint → pick this repo (uses `render.yaml`).
+2. Open the Render URL, create a room, share the link.
+Env vars: none needed when the server serves the client (see `.env.example`).
 Free tier sleeps after ~15 min idle (first load ~30 s) and keeps matches in memory only.
 
 ## Add a game
 1. `src/games/<id>/` with `game.ts` (boardgame.io Game) + `Board.tsx`.
-2. Register logic in `src/games/index.ts`, logic + board in `src/games/catalog.ts`.
+2. Register logic in `src/games/serverGames.ts`, logic + board in `src/games/catalog.ts`.
 
 ## Night Market rules (original)
 5 nights on a 12x8 market. Each night: stalls + 3 vendor tiles dealt, players trade

@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Strict TS flags stay on
+        run: |
+          node -e "const o=require('./tsconfig.json').compilerOptions;
+          const need=['strict','noUncheckedIndexedAccess','exactOptionalPropertyTypes','noImplicitOverride'];
+          const off=need.filter(k=>o[k]!==true); if(off.length){console.error('Flags off:',off);process.exit(1)}"
+      - run: npx tsc --noEmit
+      - run: npx vitest run
+      - run: npm run build
