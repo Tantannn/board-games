@@ -22,9 +22,9 @@ describe('MARKET', () => {
     expect(new Set(MARKET_MAP.map((r) => r.length)).size).toBe(1);
   });
 
-  it('has 6 blocks and 92 stalls', () => {
+  it('has 6 blocks and 95 stalls', () => {
     expect(new Set(MARKET.blockOf).size).toBe(6);
-    expect(MARKET.blockOf).toHaveLength(92);
+    expect(MARKET.blockOf).toHaveLength(95);
   });
 
   it('never links stalls across blocks', () => {

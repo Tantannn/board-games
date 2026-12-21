@@ -25,14 +25,14 @@ export const VENDOR_ICON = {
 // Groups only connect inside one block. Stalls are numbered block by block.
 export const MARKET_MAP = [
   'AAA...BBBB....CCC',
-  'AAAA..B..B...CCCC',
+  'AAAA..BBBB...CCCC',
   '.AAAA.BBBBB.CCCC.',
   '.AAA.....BB.CCC..',
   '..AA.....BB.CC...',
   '.................',
   'DDDDD..EEE..FF...',
-  'D.D.D..EEE..FFF..',
-  'D.D.D.EEEEE.FFFFF',
+  'DDDD...EEE..FFF..',
+  'DDD...EEEEE.FFFFF',
   'DDDDD..EEE....FFF',
   '...............FF',
 ] as const;
