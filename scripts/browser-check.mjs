@@ -105,6 +105,27 @@ const scenarios = {
     check('take back returns the card', (await handCount()) === before);
   },
 
+  async zoom(browser) {
+    const { matchID, seats } = await createRoom();
+    const page = await openSeat(browser, matchID, seats[0], { width: 390, height: 844 });
+    const width = () => page.$eval('.nm-grid', (e) => e.getBoundingClientRect().width);
+    const before = await width();
+    at('zoom in twice');
+    const plus = await page.$$('.nm-zoom-controls button');
+    await plus[2].click();
+    await plus[2].click();
+    await new Promise((r) => setTimeout(r, 300));
+    const after = await width();
+    check('zoom + makes the board bigger', after > before * 1.8, `${Math.round(before)} -> ${Math.round(after)}px`);
+    const scrollable = await page.$eval('.nm-board-wrap', (e) => e.scrollWidth > e.clientWidth);
+    check('zoomed board can be panned', scrollable);
+    await page.screenshot({ path: `${OUT}/zoom-phone.png` });
+    at('fit');
+    await plus[1].click();
+    await new Promise((r) => setTimeout(r, 300));
+    check('Fit returns to full view', Math.abs((await width()) - before) < 2);
+  },
+
   async timer(browser) {
     const seconds = { trade: 15, place: 15 };
     const auto = await createRoom({ timer: { mode: 'advance', seconds } });

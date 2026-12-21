@@ -4,6 +4,7 @@ import { useGameAlerts } from './alerts/useGameAlerts';
 import type { BoardProps } from 'boardgame.io/react';
 import { OffersList } from './trading/OffersList';
 import { StallGrid } from './market/StallGrid';
+import { ZoomableBoard } from './market/ZoomableBoard';
 import { TradePanel } from './trading/TradePanel';
 
 import { VendorCards } from './cards/VendorCards';
@@ -86,10 +87,10 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
       <AlertToasts alerts={alerts} names={names} onDismiss={dismiss} />
 
       <main className="nm-main">
-        <div className="nm-board-wrap">
+        <ZoomableBoard>
           <StallGrid stalls={G.stalls} highlighted={highlighted} fresh={fresh} undoable={undoable} names={names}
             onStallClick={handleStallClick} />
-        </div>
+        </ZoomableBoard>
 
         <aside className="nm-side">
           {playing && (

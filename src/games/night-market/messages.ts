@@ -111,6 +111,9 @@ const en = {
   stallsLeft: 'Unclaimed stalls: {n}',
   supplyOf: '{n}/{total}',
   tradeWith: 'Trade',
+  zoomIn: 'Zoom in',
+  zoomOut: 'Zoom out',
+  zoomFit: 'Fit',
 } as const;
 
 export const t = createT(en);
