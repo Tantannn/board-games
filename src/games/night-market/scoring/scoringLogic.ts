@@ -32,8 +32,7 @@ export const findGroups = (stalls: readonly Stall[]): VendorGroup[] => {
     const stack = [i];
     seen.add(i);
     let size = 0;
-    while (stack.length > 0) {
-      const cur = stack.pop() as number;
+    for (let cur = stack.pop(); cur !== undefined; cur = stack.pop()) {
       size++;
       for (const n of neighbours(cur)) {
         const s = stalls[n];

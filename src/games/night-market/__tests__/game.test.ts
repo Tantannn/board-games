@@ -87,3 +87,14 @@ describe('NightMarket flow', () => {
     expect(clients[0]?.getState()?.ctx.gameover).toHaveProperty('winner');
   });
 });
+
+describe('NightMarket move validation', () => {
+  it('rejects malformed trade payloads from a client', () => {
+    const { clients, state } = setup();
+    const raw = clients[0]?.moves as unknown as Record<string, (...args: unknown[]) => void>;
+    raw.proposeTrade?.('1', { stalls: 'all' }, null);
+    raw.proposeTrade?.('1', { stalls: [], vendors: ['gold'], coins: 1 }, { stalls: [], vendors: [], coins: 0 });
+    raw.placeVendor?.('0', 'tea');
+    expect(state().offers).toHaveLength(0);
+  });
+});

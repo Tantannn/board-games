@@ -4,8 +4,8 @@ import {
   GRID_COLS, GRID_ROWS, NIGHTS, START_COINS, VENDOR_COPIES, VENDOR_TYPES, VENDORS_PER_NIGHT,
 } from './constants';
 import { nightlyIncome } from './scoring/scoringLogic';
-import { holds, isEmptyBundle, transfer } from './trading/tradeLogic';
-import type { Bundle, NightMarketState, VendorType } from './types';
+import { holds, isBundle, isEmptyBundle, isVendorType, transfer } from './trading/tradeLogic';
+import type { NightMarketState, VendorType } from './types';
 
 interface RandomApi { Shuffle: <T>(deck: T[]) => T[] }
 
@@ -71,18 +71,20 @@ export const NightMarket: Game<NightMarketState> = {
   turn: { activePlayers: ActivePlayers.ALL },
 
   moves: {
-    proposeTrade: ({ G, playerID }, to: string, give: Bundle, get: Bundle) => {
+    proposeTrade: ({ G, playerID }, to: unknown, give: unknown, get: unknown) => {
+      if (typeof to !== 'string' || !isBundle(give) || !isBundle(get)) return INVALID_MOVE;
       if (G.stage !== 'trade' || to === playerID || !G.players[to]) return INVALID_MOVE;
       if (isEmptyBundle(give) && isEmptyBundle(get)) return INVALID_MOVE;
       if (!holds(G, playerID, give) || !holds(G, to, get)) return INVALID_MOVE;
       G.offers.push({ id: G.nextOfferId++, from: playerID, to, give, get });
     },
 
-    cancelOffer: ({ G, playerID }, id: number) => {
+    cancelOffer: ({ G, playerID }, id: unknown) => {
       G.offers = G.offers.filter((o) => !(o.id === id && o.from === playerID));
     },
 
-    respondOffer: ({ G, playerID }, id: number, accept: boolean) => {
+    respondOffer: ({ G, playerID }, id: unknown, accept: unknown) => {
+      if (typeof accept !== 'boolean') return INVALID_MOVE;
       const offer = G.offers.find((o) => o.id === id && o.to === playerID);
       if (!offer) return INVALID_MOVE;
       G.offers = G.offers.filter((o) => o.id !== id);
@@ -94,7 +96,8 @@ export const NightMarket: Game<NightMarketState> = {
       G.log.push(`P${offer.from} and P${offer.to} made a deal.`);
     },
 
-    placeVendor: ({ G, playerID }, stall: number, vendor: VendorType) => {
+    placeVendor: ({ G, playerID }, stall: unknown, vendor: unknown) => {
+      if (typeof stall !== 'number' || !isVendorType(vendor)) return INVALID_MOVE;
       const s = G.stalls[stall];
       const hand = G.players[playerID]?.vendors;
       if (G.stage !== 'place' || !s || !hand || s.owner !== playerID || s.vendor) return INVALID_MOVE;

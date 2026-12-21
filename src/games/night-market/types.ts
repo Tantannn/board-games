@@ -1,6 +1,6 @@
-export type VendorType =
-  | 'noodles' | 'tea' | 'skewers' | 'dumplings'
-  | 'lanterns' | 'fruit' | 'toys' | 'jewelry';
+import type { VendorType } from './constants';
+
+export type { VendorType };
 
 export interface Stall {
   owner: string | null;
