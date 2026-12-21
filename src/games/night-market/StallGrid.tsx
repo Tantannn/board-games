@@ -1,4 +1,4 @@
-import { GRID_COLS, VENDOR_ICON } from './rules';
+import { GRID_COLS, VENDOR_ICON } from './constants';
 import type { Stall } from './types';
 
 interface StallGridProps {

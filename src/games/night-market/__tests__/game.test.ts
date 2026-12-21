@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { Client } from 'boardgame.io/client';
 import { Local } from 'boardgame.io/multiplayer';
-import { NightMarket } from './game';
-import { NIGHTS, VENDORS_PER_NIGHT } from './rules';
-import type { NightMarketMoves, NightMarketState, VendorType } from './types';
+import { NightMarket } from '../game';
+import { NIGHTS, VENDORS_PER_NIGHT } from '../constants';
+import type { NightMarketMoves, NightMarketState, VendorType } from '../types';
 
 type TestClient = ReturnType<typeof Client>;
 let running: TestClient[] = [];

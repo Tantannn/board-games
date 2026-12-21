@@ -21,4 +21,4 @@ Free tier sleeps after ~15 min idle (first load ~30 s) and keeps matches in memo
 5 nights on a 12x8 market. Each night: stalls + 3 vendor tiles dealt, players trade
 (structured offers: stalls/vendors/coins), then place vendors on own stalls.
 Income per connected same-owner same-vendor group: full sets pay 1500/stall, leftovers 400/stall.
-Set sizes 3-6 by vendor type. Most coins after night 5 wins. Numbers in `rules.ts`.
+Set sizes 3-6 by vendor type. Most coins after night 5 wins. Numbers in `constants.ts`.

@@ -1,4 +1,4 @@
-import { VENDOR_ICON } from '../rules';
+import { VENDOR_ICON } from '../constants';
 import type { Bundle, TradeOffer } from '../types';
 
 interface OffersListProps {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { NightMarketState } from '../types';
-import { holds, transfer } from './tradeLogic';
+import type { NightMarketState } from '../../types';
+import { holds, transfer } from '../tradeLogic';
 
 const makeState = (): NightMarketState => ({
   night: 1,

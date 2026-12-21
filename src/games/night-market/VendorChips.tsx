@@ -1,4 +1,4 @@
-import { VENDOR_ICON, VENDOR_TARGET } from './rules';
+import { VENDOR_ICON, VENDOR_TARGET } from './constants';
 import type { VendorType } from './types';
 
 interface VendorChipsProps {

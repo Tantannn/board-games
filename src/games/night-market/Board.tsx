@@ -5,7 +5,7 @@ import { StallGrid } from './StallGrid';
 import { TradePanel } from './trading/TradePanel';
 import { VendorChips } from './VendorChips';
 import { emptyDraft, toggleStall } from './trading/draftLogic';
-import { NIGHTS } from './rules';
+import { NIGHTS } from './constants';
 import type { MarketStage, NightMarketMoves, NightMarketState } from './types';
 import './board.css';
 

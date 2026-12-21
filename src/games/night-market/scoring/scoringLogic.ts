@@ -1,4 +1,4 @@
-import { COMPLETE_RATE, GRID_COLS, GRID_ROWS, PARTIAL_RATE, VENDOR_TARGET } from '../rules';
+import { COMPLETE_RATE, GRID_COLS, GRID_ROWS, PARTIAL_RATE, VENDOR_TARGET } from '../constants';
 import type { Stall, VendorType } from '../types';
 
 export interface VendorGroup {
