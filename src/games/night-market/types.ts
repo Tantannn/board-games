@@ -37,7 +37,8 @@ export interface Draw {
 export type LogEvent =
   | { kind: 'dealt'; night: number; stalls: number; vendors: number }
   | { kind: 'income'; night: number; amounts: Record<string, number> }
-  | { kind: 'deal'; a: string; b: string };
+  | { kind: 'deal'; a: string; b: string }
+  | { kind: 'declined'; from: string; to: string };
 
 export interface NightMarketState {
   night: number;

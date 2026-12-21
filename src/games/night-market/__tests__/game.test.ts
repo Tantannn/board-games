@@ -87,7 +87,7 @@ describe('NightMarket flow', () => {
   it('ends after the last night with a winner', () => {
     const { clients, all } = setup();
     for (let n = 0; n < NIGHTS * 2; n++) all((c) => movesOf(c).toggleReady());
-    expect(clients[0]?.getState()?.ctx.gameover).toHaveProperty('winner');
+    expect(clients[0]?.getState()?.ctx.gameover).toHaveProperty('winners');
   });
 });
 

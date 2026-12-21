@@ -4,6 +4,7 @@ import {
   NIGHTS, START_COINS, VENDOR_COPIES, VENDOR_TYPES, VENDORS_PER_NIGHT,
 } from './constants';
 import { MARKET } from './market/marketLayout';
+import { findWinners } from './scoring/rankLogic';
 import { nightlyIncome } from './scoring/scoringLogic';
 import { holds, isBundle, isEmptyBundle, isVendorType, transfer } from './trading/tradeLogic';
 import type { NightMarketState, VendorType } from './types';
@@ -93,7 +94,10 @@ export const NightMarket: Game<NightMarketState> = {
       const offer = G.offers.find((o) => o.id === id && o.to === playerID);
       if (!offer) return INVALID_MOVE;
       G.offers = G.offers.filter((o) => o.id !== id);
-      if (!accept) return;
+      if (!accept) {
+        G.log.push({ kind: 'declined', from: offer.from, to: offer.to });
+        return;
+      }
       if (!holds(G, offer.from, offer.give) || !holds(G, offer.to, offer.get)) return;
       transfer(G, offer.from, offer.to, offer.give);
       transfer(G, offer.to, offer.from, offer.get);
@@ -124,9 +128,6 @@ export const NightMarket: Game<NightMarketState> = {
 
   endIf: ({ G, ctx }) => {
     if (G.night <= NIGHTS) return undefined;
-    const ranked = [...ctx.playOrder].sort(
-      (a, b) => (G.players[b]?.coins ?? 0) - (G.players[a]?.coins ?? 0),
-    );
-    return { winner: ranked[0] };
+    return { winners: findWinners(G, ctx.playOrder) };
   },
 };

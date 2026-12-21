@@ -2,7 +2,7 @@ import { createT } from '@/lib';
 
 const en = {
   title: 'Night Market',
-  gameOver: 'Game over: {name} wins!',
+  gameOver: 'Game over! Winner: {name}',
   nightStatus: 'Night {night}/{total} · {stage}',
   'stage.trade': 'Trading',
   'stage.place': 'Opening stalls',
@@ -17,6 +17,7 @@ const en = {
   'log.dealt': 'Night {night}: {stalls} stalls and {vendors} vendors dealt each.',
   'log.income': 'Night {night} income: {list}',
   'log.deal': '{a} and {b} made a deal.',
+  'log.declined': "{to} declined {from}'s offer.",
   none: 'none',
   vendorTitle: '{vendor} (set of {size})',
   stallLabel: 'Stall {n}, block {block}',
@@ -72,6 +73,18 @@ const en = {
   setSize: 'Full set',
   food: 'Food',
   legendNew: 'New tonight',
+  incomeTonight: '+{n} tonight',
+  'rules.8': 'Example ({food}, set of {size}): touching groups of 2 / 3 / 4 pay {ex2} / {ex3} / {ex4} coins per night.',
+  'rules.9': 'Income is paid at the end of every night, so groups built early pay many times.',
+  'rules.10': 'Winner: most coins after night {nights}. Tie: more stalls owned wins. Still tied: shared win.',
+  clearOffer: 'Clear',
+  coinsLess: 'Less coins',
+  coinsMore: 'More coins',
+  coinsOf: 'of {max}',
+  'alert.offer': '{name} sent you an offer!',
+  'alert.deal': 'Deal done with {name}.',
+  'alert.declined': '{name} declined your offer.',
+  dismiss: 'Dismiss',
 } as const;
 
 export const t = createT(en);

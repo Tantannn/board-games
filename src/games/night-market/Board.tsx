@@ -3,6 +3,8 @@ import type { BoardProps } from 'boardgame.io/react';
 import { OffersList } from './trading/OffersList';
 import { StallGrid } from './market/StallGrid';
 import { TradePanel } from './trading/TradePanel';
+import { TradeToasts } from './trading/TradeToasts';
+import { useTradeAlerts } from './trading/useTradeAlerts';
 import { VendorChips } from './VendorChips';
 import { emptyDraft, toggleStall } from './trading/draftLogic';
 import { t } from './messages';
@@ -13,7 +15,17 @@ import { TonightPanel } from './status/TonightPanel';
 import type { NightMarketMoves, NightMarketState } from './types';
 import './board.css';
 
+// gameover comes from game.ts endIf: { winners: string[] }.
+const winnersText = (gameover: unknown, names: Readonly<Record<string, string>>): string => {
+  const ids = typeof gameover === 'object' && gameover !== null && 'winners' in gameover && Array.isArray(gameover.winners)
+    ? gameover.winners.map(String)
+    : [];
+  return ids.map((id) => names[id] ?? id).join(' & ');
+};
+
 export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardProps<NightMarketState>) => {
+  const { alerts, dismiss } = useTradeAlerts(G.offers, G.log, playerID ?? '');
+
   const [draft, setDraft] = useState(emptyDraft);
   const [pickedVendorAt, setPickedVendorAt] = useState<number | null>(null);
 
@@ -26,7 +38,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
   const mine = G.players[me];
   const highlighted = new Set(G.stage === 'trade' ? [...draft.give.stalls, ...draft.get.stalls] : []);
   const fresh = new Set(G.lastDraw[me]?.stalls ?? []);
-  const winnerName = ctx.gameover ? (names[String(ctx.gameover.winner)] ?? '') : null;
+  const winnerName = ctx.gameover ? winnersText(ctx.gameover, names) : null;
   const playing = mine !== undefined && winnerName === null;
 
   const handleStallClick = (i: number) => {
@@ -51,6 +63,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
   return (
     <div className="nm-root">
       <StatusBar night={G.night} stage={G.stage} winnerName={winnerName} />
+      <TradeToasts alerts={alerts} names={names} onDismiss={dismiss} />
 
       <main className="nm-main">
         <div className="nm-board-wrap">

@@ -1,5 +1,6 @@
 import { VendorChips } from '../VendorChips';
-import { addVendor, removeVendorAt, type TradeDraft } from './draftLogic';
+import { CoinInput } from './CoinInput';
+import { addVendor, emptyDraft, removeVendorAt, type TradeDraft } from './draftLogic';
 import { t } from '../messages';
 import type { NightMarketState } from '../types';
 
@@ -42,8 +43,8 @@ export const TradePanel = ({ G, me, names, draft, onChange, onSend }: TradePanel
         const v = mine.vendors[at];
         if (v) onChange({ ...draft, give: addVendor(draft.give, v) });
       }} />
-      <label>{t('coins')} <input type="number" min={0} max={mine.coins} step={100} value={draft.give.coins}
-        onChange={(e) => onChange({ ...draft, give: { ...draft.give, coins: Number(e.target.value) } })} /></label>
+      <CoinInput value={draft.give.coins} max={mine.coins}
+        onChange={(coins) => onChange({ ...draft, give: { ...draft.give, coins } })} />
 
       {theirs && (
         <>
@@ -54,11 +55,14 @@ export const TradePanel = ({ G, me, names, draft, onChange, onSend }: TradePanel
             const v = theirs.vendors[at];
             if (v) onChange({ ...draft, get: addVendor(draft.get, v) });
           }} />
-          <label>{t('coins')} <input type="number" min={0} max={theirs.coins} step={100} value={draft.get.coins}
-            onChange={(e) => onChange({ ...draft, get: { ...draft.get, coins: Number(e.target.value) } })} /></label>
+          <CoinInput value={draft.get.coins} max={theirs.coins}
+            onChange={(coins) => onChange({ ...draft, get: { ...draft.get, coins } })} />
         </>
       )}
-      <button type="button" className="nm-primary" disabled={draft.to === null} onClick={onSend}>{t('sendOffer')}</button>
+      <div className="nm-actions">
+        <button type="button" className="nm-primary" disabled={draft.to === null} onClick={onSend}>{t('sendOffer')}</button>
+        <button type="button" className="nm-btn" onClick={() => onChange(emptyDraft())}>{t('clearOffer')}</button>
+      </div>
     </section>
   );
 };
