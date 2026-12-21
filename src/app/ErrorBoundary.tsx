@@ -1,4 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
+import { log } from '@/lib';
 
 interface ErrorBoundaryProps {
   readonly children: ReactNode;
@@ -17,7 +18,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
   }
 
   override componentDidCatch(error: Error, info: ErrorInfo): void {
-    console.error('UI crashed', error, info.componentStack);
+    log.error('UI crashed', error, info.componentStack);
   }
 
   override render(): ReactNode {
