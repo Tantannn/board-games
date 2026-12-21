@@ -21,6 +21,8 @@ const makeState = (): NightMarketState => ({
   log: [],
   lastDraw: {},
   placedTonight: [],
+  timer: { mode: 'off', seconds: { trade: 180, place: 60 } },
+  phaseEndsAt: null,
 });
 
 describe('holds', () => {

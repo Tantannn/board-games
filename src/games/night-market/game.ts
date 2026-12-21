@@ -6,6 +6,7 @@ import {
 import { MARKET } from './market/marketLayout';
 import { findWinners } from './scoring/rankLogic';
 import { nightlyIncome } from './scoring/scoringLogic';
+import { parseTimer, phaseDeadline, TIME_UP_SKEW_MS } from './timer/timerLogic';
 import { holds, isBundle, isEmptyBundle, isVendorType, transfer } from './trading/tradeLogic';
 import type { NightMarketState, VendorType } from './types';
 
@@ -30,11 +31,13 @@ const dealNight = (G: NightMarketState, random: RandomApi, ids: readonly string[
   G.log.push({ kind: 'dealt', night: G.night, stalls: per, vendors: VENDORS_PER_NIGHT });
 };
 
-const advance = (G: NightMarketState, random: RandomApi, ids: readonly string[]): void => {
+// Ends the current phase for everyone. `nowMs` is server time (moves that call this are server-only).
+const advance = (G: NightMarketState, random: RandomApi, ids: readonly string[], nowMs: number): void => {
   G.ready = [];
   if (G.stage === 'trade') {
     G.stage = 'place';
     G.offers = [];
+    G.phaseEndsAt = phaseDeadline(G.timer, 'place', nowMs);
     return;
   }
   G.placedTonight = [];
@@ -46,6 +49,7 @@ const advance = (G: NightMarketState, random: RandomApi, ids: readonly string[])
   G.log.push({ kind: 'income', night: G.night, amounts: Object.fromEntries(ids.map((id) => [id, income[id] ?? 0])) });
   G.night++;
   G.stage = 'trade';
+  G.phaseEndsAt = G.night <= NIGHTS ? phaseDeadline(G.timer, 'trade', nowMs) : null;
   if (G.night <= NIGHTS) dealNight(G, random, ids);
 };
 
@@ -54,7 +58,8 @@ export const NightMarket: Game<NightMarketState> = {
   minPlayers: 2,
   maxPlayers: 8,
 
-  setup: ({ ctx, random }) => {
+  setup: ({ ctx, random }, setupData?: unknown) => {
+    const timer = parseTimer(setupData);
     const players: NightMarketState['players'] = {};
     for (const id of ctx.playOrder) players[id] = { coins: START_COINS, vendors: [] };
     const G: NightMarketState = {
@@ -71,6 +76,8 @@ export const NightMarket: Game<NightMarketState> = {
       log: [],
       lastDraw: {},
       placedTonight: [],
+      timer,
+      phaseEndsAt: phaseDeadline(timer, 'trade', Date.now()),
     };
     dealNight(G, random, ctx.playOrder);
     return G;
@@ -129,13 +136,27 @@ export const NightMarket: Game<NightMarketState> = {
       G.placedTonight = G.placedTonight.filter((i) => i !== stall);
     },
 
-    toggleReady: ({ G, ctx, playerID, random }) => {
-      if (G.ready.includes(playerID)) {
-        G.ready = G.ready.filter((p) => p !== playerID);
-        return;
-      }
-      G.ready.push(playerID);
-      if (G.ready.length === ctx.numPlayers) advance(G, random, ctx.playOrder);
+    toggleReady: {
+      client: false,
+      move: ({ G, ctx, playerID, random }) => {
+        if (G.ready.includes(playerID)) {
+          G.ready = G.ready.filter((p) => p !== playerID);
+          return;
+        }
+        G.ready.push(playerID);
+        if (G.ready.length === ctx.numPlayers) advance(G, random, ctx.playOrder, Date.now());
+      },
+    },
+
+    // Any client may call this when its clock shows 0; the server checks the deadline itself.
+    timeUp: {
+      client: false,
+      move: ({ G, ctx, random }) => {
+        const now = Date.now();
+        if (G.timer.mode !== 'advance' || G.phaseEndsAt === null) return INVALID_MOVE;
+        if (now < G.phaseEndsAt - TIME_UP_SKEW_MS) return INVALID_MOVE;
+        advance(G, random, ctx.playOrder, now);
+      },
     },
   },
 

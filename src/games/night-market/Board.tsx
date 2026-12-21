@@ -79,7 +79,8 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
 
   return (
     <div className="nm-root">
-      <StatusBar night={G.night} stage={G.stage} winnerName={winnerName} />
+      <StatusBar night={G.night} stage={G.stage} winnerName={winnerName} endsAt={G.phaseEndsAt}
+        timerMode={G.timer.mode} onTimeUp={playing ? () => moves.timeUp() : undefined} />
       <AlertToasts alerts={alerts} names={names} onDismiss={dismiss} />
 
       <main className="nm-main">

@@ -5,7 +5,7 @@ import { t } from '../messages';
 import { groupIncome } from '../scoring/scoringLogic';
 
 const RULE_KEYS = [
-  'rules.1', 'rules.2', 'rules.3', 'rules.4', 'rules.5', 'rules.6', 'rules.8', 'rules.9', 'rules.10', 'rules.7',
+  'rules.1', 'rules.2', 'rules.3', 'rules.4', 'rules.5', 'rules.6', 'rules.8', 'rules.9', 'rules.10', 'rules.11', 'rules.7',
 ] as const;
 const EXAMPLE = 'tea' as const satisfies VendorType;
 const EXAMPLE_SIZE = VENDOR_TARGET[EXAMPLE];

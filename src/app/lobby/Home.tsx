@@ -17,15 +17,21 @@ interface HomeProps {
 export const Home = ({ onCreated }: HomeProps) => {
   const [gameId, setGameId] = useState(CATALOG[0]?.id ?? '');
   const [numPlayers, setNumPlayers] = useState(4);
+  const [setupData, setSetupData] = useState<unknown>(undefined);
   const [request, setRequest] = useState<RequestState>(IDLE);
 
   const entry = CATALOG.find((c) => c.id === gameId);
+  const SetupForm = entry?.setupForm;
+  const roomSetup = setupData ?? entry?.defaultSetupData;
 
   const create = async () => {
     if (!entry || request.status === 'pending') return;
     setRequest(PENDING);
     try {
-      const { matchID } = await lobby.createMatch(entry.id, { numPlayers: clampPlayers(numPlayers, entry) });
+      const { matchID } = await lobby.createMatch(entry.id, {
+        numPlayers: clampPlayers(numPlayers, entry),
+        setupData: roomSetup,
+      });
       onCreated(entry.id, matchID);
     } catch (e) {
       setRequest(failed(e, t('createFailed')));
@@ -37,7 +43,10 @@ export const Home = ({ onCreated }: HomeProps) => {
       <h1>{t('appTitle')}</h1>
       <section className="app-panel">
         <label>{t('game')}{' '}
-          <select value={gameId} onChange={(e) => setGameId(e.target.value)}>
+          <select value={gameId} onChange={(e) => {
+            setGameId(e.target.value);
+            setSetupData(undefined);
+          }}>
             {CATALOG.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}
           </select>
         </label>{' '}
@@ -48,6 +57,7 @@ export const Home = ({ onCreated }: HomeProps) => {
               onBlur={() => setNumPlayers(clampPlayers(numPlayers, entry))} />
           </label>
         )}{' '}
+        {SetupForm && <SetupForm value={roomSetup} onChange={setSetupData} />}
         <button type="button" className="app-primary" disabled={request.status === 'pending'} onClick={() => void create()}>
           {request.status === 'pending' ? t('creating') : t('createRoom')}
         </button>

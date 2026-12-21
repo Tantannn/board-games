@@ -1,4 +1,5 @@
 import type { VendorType } from './constants';
+import type { TimerSettings } from './timer/timerLogic';
 
 export type { VendorType };
 
@@ -54,6 +55,9 @@ export interface NightMarketState {
   lastDraw: Record<string, Draw>;
   /** Stalls filled during the current place phase: still undoable until the night is scored. */
   placedTonight: number[];
+  timer: TimerSettings;
+  /** Server epoch ms when the current phase's clock hits 0; null when the timer is off or the game is over. */
+  phaseEndsAt: number | null;
 }
 
 // Client-side signatures of the moves in game.ts.
@@ -64,4 +68,5 @@ export interface NightMarketMoves {
   placeVendor: (stall: number, vendor: VendorType) => void;
   takeBackVendor: (stall: number) => void;
   toggleReady: () => void;
+  timeUp: () => void;
 }

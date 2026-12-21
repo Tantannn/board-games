@@ -2,7 +2,14 @@ import type { ComponentType } from 'react';
 import type { Game } from 'boardgame.io';
 import type { BoardProps } from 'boardgame.io/react';
 import { NightMarket } from './night-market';
-import { Board as NightMarketBoard, t as nightMarketT } from './night-market/client';
+import {
+  Board as NightMarketBoard, DEFAULT_TIMER, t as nightMarketT, TimerSetupForm,
+} from './night-market/client';
+
+export interface SetupFormProps {
+  readonly value: unknown;
+  readonly onChange: (setupData: unknown) => void;
+}
 
 export interface CatalogEntry {
   id: string;
@@ -11,6 +18,9 @@ export interface CatalogEntry {
   board: ComponentType<BoardProps>;
   minPlayers: number;
   maxPlayers: number;
+  /** Optional room options; the game parses setupData itself. */
+  setupForm?: ComponentType<SetupFormProps>;
+  defaultSetupData?: unknown;
 }
 
 // Client list: add each new game's logic + board here.
@@ -22,5 +32,7 @@ export const CATALOG: readonly CatalogEntry[] = [
     board: NightMarketBoard as ComponentType<BoardProps>,
     minPlayers: 2,
     maxPlayers: 8,
+    setupForm: TimerSetupForm,
+    defaultSetupData: { timer: DEFAULT_TIMER },
   },
 ];
