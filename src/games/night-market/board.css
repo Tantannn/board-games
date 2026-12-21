@@ -1,0 +1,26 @@
+/* Uses app tokens from src/app/app.css */
+.nm-root { padding: 12px; }
+.nm-header { display: flex; gap: 16px; align-items: baseline; }
+.nm-layout { display: flex; gap: 16px; flex-wrap: wrap; }
+.nm-grid { display: grid; gap: 3px; flex: 1 1 560px; max-width: 760px; align-self: start; }
+.nm-stall {
+  aspect-ratio: 1; position: relative; border: 3px solid transparent; border-radius: 6px;
+  background: var(--c-stall); color: inherit; font-size: 1.4rem; cursor: pointer;
+}
+.nm-stall-num { position: absolute; top: 1px; left: 3px; font-size: 0.55rem; color: var(--c-muted); }
+.nm-picked { outline: 3px dashed var(--c-accent); }
+.nm-owner-0 { border-color: var(--c-p0); } .nm-owner-1 { border-color: var(--c-p1); }
+.nm-owner-2 { border-color: var(--c-p2); } .nm-owner-3 { border-color: var(--c-p3); }
+.nm-owner-4 { border-color: var(--c-p4); } .nm-owner-5 { border-color: var(--c-p5); }
+.nm-owner-6 { border-color: var(--c-p6); } .nm-owner-7 { border-color: var(--c-p7); }
+.nm-player { border-left: 6px solid; border-top: 0; border-right: 0; border-bottom: 0; padding-left: 6px; margin: 4px 0; }
+.nm-side { flex: 0 1 340px; display: flex; flex-direction: column; gap: 10px; }
+.nm-panel { background: var(--c-panel); border-radius: 8px; padding: 8px 12px; }
+.nm-panel h3, .nm-panel h4 { margin: 4px 0; }
+.nm-muted { color: var(--c-muted); font-size: 0.85rem; margin: 4px 0; }
+.nm-chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; }
+.nm-chip { font-size: 1.2rem; background: var(--c-stall); border: 2px solid transparent; border-radius: 6px; cursor: pointer; }
+.nm-chip-on { border-color: var(--c-accent); }
+.nm-primary { margin-top: 8px; background: var(--c-accent); border: 0; border-radius: 6px; padding: 6px 12px; font-weight: 600; cursor: pointer; }
+.nm-offer { border-top: 1px solid var(--c-stall); padding: 4px 0; }
+.nm-log p { margin: 2px 0; font-size: 0.8rem; color: var(--c-muted); }
