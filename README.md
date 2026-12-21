@@ -19,7 +19,7 @@ See `CLAUDE.md` (structure, checklist) and `docs/adr/`.
 2. Register logic in `src/games/serverGames.ts`, logic + board in `src/games/catalog.ts`.
 
 ## Night Market rules (original)
-5 nights on a 12x8 market. Each night: stalls + 3 vendor tiles dealt, players trade
+6 nights on a market of 6 blocks (92 stalls) split by alleys. Each night: stalls + 3 vendor tiles dealt, players trade
 (structured offers: stalls/vendors/coins), then place vendors on own stalls.
-Income per connected same-owner same-vendor group: full sets pay 1500/stall, leftovers 400/stall.
-Set sizes 3-6 by vendor type. Most coins after night 5 wins. Numbers in `constants.ts`.
+Income per connected same-owner same-vendor group (inside one block): full sets pay 1500/stall, leftovers 400/stall.
+Set sizes 3-6 by vendor type. Most coins after night 6 wins. Numbers and the market map (`MARKET_MAP`) in `constants.ts`.

@@ -1,10 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { GRID_COLS, GRID_ROWS } from '../../constants';
-import { findGroups, groupIncome } from '../scoringLogic';
+import { parseLayout } from '../../market/marketLayout';
 import type { Stall } from '../../types';
+import { findGroups, groupIncome } from '../scoringLogic';
 
-const emptyGrid = (): Stall[] =>
-  Array.from({ length: GRID_COLS * GRID_ROWS }, () => ({ owner: null, vendor: null }));
+const empty = (n: number): Stall[] => Array.from({ length: n }, () => ({ owner: null, vendor: null }));
 
 describe('groupIncome', () => {
   it('pays partial rate below target', () => expect(groupIncome(2, 3)).toBe(800));
@@ -13,21 +12,21 @@ describe('groupIncome', () => {
 });
 
 describe('findGroups', () => {
-  it('joins orthogonal same-owner same-vendor stalls only', () => {
-    const g = emptyGrid();
+  it('joins same-owner same-vendor neighbours only', () => {
+    // stalls: A0 A1 A2 (row 0), A3 (row 1 under A1)
+    const { neighbours } = parseLayout(['AAA', '.A.']);
+    const g = empty(4);
     g[0] = { owner: '0', vendor: 'tea' };
     g[1] = { owner: '0', vendor: 'tea' };
-    g[GRID_COLS + 1] = { owner: '0', vendor: 'tea' };
+    g[3] = { owner: '0', vendor: 'tea' };
     g[2] = { owner: '1', vendor: 'tea' };
-    g[GRID_COLS + 2] = { owner: '0', vendor: 'noodles' };
-    const sizes = findGroups(g).map((x) => `${x.owner}:${x.vendor}:${x.size}`).sort();
-    expect(sizes).toEqual(['0:noodles:1', '0:tea:3', '1:tea:1']);
+    const sizes = findGroups(g, neighbours).map((x) => `${x.owner}:${x.vendor}:${x.size}`).sort();
+    expect(sizes).toEqual(['0:tea:3', '1:tea:1']);
   });
 
-  it('does not wrap across row edges', () => {
-    const g = emptyGrid();
-    g[GRID_COLS - 1] = { owner: '0', vendor: 'tea' };
-    g[GRID_COLS] = { owner: '0', vendor: 'tea' };
-    expect(findGroups(g)).toHaveLength(2);
+  it('does not join across an alley or into another block', () => {
+    const { neighbours } = parseLayout(['A.A', 'AB.']);
+    const g = empty(4).map(() => ({ owner: '0', vendor: 'tea' as const }));
+    expect(findGroups(g, neighbours).map((x) => x.size).sort()).toEqual([1, 1, 2]);
   });
 });

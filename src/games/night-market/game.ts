@@ -1,8 +1,9 @@
 import type { Game } from 'boardgame.io';
 import { ActivePlayers, INVALID_MOVE } from 'boardgame.io/core';
 import {
-  GRID_COLS, GRID_ROWS, NIGHTS, START_COINS, VENDOR_COPIES, VENDOR_TYPES, VENDORS_PER_NIGHT,
+  NIGHTS, START_COINS, VENDOR_COPIES, VENDOR_TYPES, VENDORS_PER_NIGHT,
 } from './constants';
+import { MARKET } from './market/marketLayout';
 import { nightlyIncome } from './scoring/scoringLogic';
 import { holds, isBundle, isEmptyBundle, isVendorType, transfer } from './trading/tradeLogic';
 import type { NightMarketState, VendorType } from './types';
@@ -32,7 +33,7 @@ const advance = (G: NightMarketState, random: RandomApi, ids: readonly string[])
     G.offers = [];
     return;
   }
-  const income = nightlyIncome(G.stalls);
+  const income = nightlyIncome(G.stalls, MARKET.neighbours);
   for (const id of ids) {
     const p = G.players[id];
     if (p) p.coins += income[id] ?? 0;
@@ -54,7 +55,7 @@ export const NightMarket: Game<NightMarketState> = {
     const G: NightMarketState = {
       night: 1,
       stage: 'trade',
-      stalls: Array.from({ length: GRID_COLS * GRID_ROWS }, () => ({ owner: null, vendor: null })),
+      stalls: MARKET.blockOf.map(() => ({ owner: null, vendor: null })),
       players,
       vendorBag: random.Shuffle(
         VENDOR_TYPES.flatMap((v) => Array<VendorType>(VENDOR_COPIES).fill(v)),

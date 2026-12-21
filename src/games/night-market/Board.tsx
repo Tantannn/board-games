@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { BoardProps } from 'boardgame.io/react';
 import { OffersList } from './trading/OffersList';
-import { StallGrid } from './StallGrid';
+import { StallGrid } from './market/StallGrid';
 import { TradePanel } from './trading/TradePanel';
 import { VendorChips } from './VendorChips';
 import { emptyDraft, toggleStall } from './trading/draftLogic';

@@ -24,3 +24,4 @@
 .nm-primary { margin-top: 8px; background: var(--c-accent); border: 0; border-radius: 6px; padding: 6px 12px; font-weight: 600; cursor: pointer; }
 .nm-offer { border-top: 1px solid var(--c-stall); padding: 4px 0; }
 .nm-log p { margin: 2px 0; font-size: 0.8rem; color: var(--c-muted); }
+.nm-alley { aspect-ratio: 1; }
