@@ -3,8 +3,8 @@ import { ActivePlayers, INVALID_MOVE } from 'boardgame.io/core';
 import {
   GRID_COLS, GRID_ROWS, NIGHTS, START_COINS, VENDOR_COPIES, VENDOR_TYPES, VENDORS_PER_NIGHT,
 } from './rules';
-import { nightlyIncome } from './scoring';
-import { holds, isEmptyBundle, transfer } from './trade';
+import { nightlyIncome } from './scoring/scoringLogic';
+import { holds, isEmptyBundle, transfer } from './trading/tradeLogic';
 import type { Bundle, NightMarketState, VendorType } from './types';
 
 interface RandomApi { Shuffle: <T>(deck: T[]) => T[] }

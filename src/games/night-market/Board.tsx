@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import type { BoardProps } from 'boardgame.io/react';
-import { OffersList } from './OffersList';
+import { OffersList } from './trading/OffersList';
 import { StallGrid } from './StallGrid';
-import { TradePanel } from './TradePanel';
+import { TradePanel } from './trading/TradePanel';
 import { VendorChips } from './VendorChips';
-import { emptyDraft, toggleStall } from './draft';
+import { emptyDraft, toggleStall } from './trading/draftLogic';
 import { NIGHTS } from './rules';
 import type { MarketStage, NightMarketMoves, NightMarketState } from './types';
 import './board.css';

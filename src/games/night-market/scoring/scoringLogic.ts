@@ -1,5 +1,5 @@
-import { COMPLETE_RATE, GRID_COLS, GRID_ROWS, PARTIAL_RATE, VENDOR_TARGET } from './rules';
-import type { Stall, VendorType } from './types';
+import { COMPLETE_RATE, GRID_COLS, GRID_ROWS, PARTIAL_RATE, VENDOR_TARGET } from '../rules';
+import type { Stall, VendorType } from '../types';
 
 export interface VendorGroup {
   owner: string;

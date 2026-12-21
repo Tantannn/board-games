@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { GRID_COLS, GRID_ROWS } from './rules';
-import { findGroups, groupIncome } from './scoring';
-import type { Stall } from './types';
+import { GRID_COLS, GRID_ROWS } from '../rules';
+import { findGroups, groupIncome } from './scoringLogic';
+import type { Stall } from '../types';
 
 const emptyGrid = (): Stall[] =>
   Array.from({ length: GRID_COLS * GRID_ROWS }, () => ({ owner: null, vendor: null }));

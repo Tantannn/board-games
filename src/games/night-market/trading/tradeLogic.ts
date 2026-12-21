@@ -1,4 +1,4 @@
-import type { Bundle, NightMarketState } from './types';
+import type { Bundle, NightMarketState } from '../types';
 
 export const isEmptyBundle = (b: Bundle): boolean =>
   b.stalls.length === 0 && b.vendors.length === 0 && b.coins === 0;

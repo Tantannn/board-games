@@ -1,4 +1,4 @@
-import type { Bundle, VendorType } from './types';
+import type { Bundle, VendorType } from '../types';
 
 export interface TradeDraft {
   to: string | null;

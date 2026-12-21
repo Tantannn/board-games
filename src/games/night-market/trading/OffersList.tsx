@@ -1,5 +1,5 @@
-import { VENDOR_ICON } from './rules';
-import type { Bundle, TradeOffer } from './types';
+import { VENDOR_ICON } from '../rules';
+import type { Bundle, TradeOffer } from '../types';
 
 interface OffersListProps {
   offers: readonly TradeOffer[];

@@ -1,6 +1,6 @@
-import { VendorChips } from './VendorChips';
-import { addVendor, removeVendorAt, type TradeDraft } from './draft';
-import type { NightMarketState } from './types';
+import { VendorChips } from '../VendorChips';
+import { addVendor, removeVendorAt, type TradeDraft } from './draftLogic';
+import type { NightMarketState } from '../types';
 
 interface TradePanelProps {
   G: NightMarketState;
