@@ -19,6 +19,7 @@ const makeState = (): NightMarketState => ({
   nextOfferId: 1,
   ready: [],
   log: [],
+  lastDraw: {},
 });
 
 describe('holds', () => {

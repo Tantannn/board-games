@@ -1,6 +1,6 @@
 import { assertNever } from '@/lib';
-import { t } from './messages';
-import type { LogEvent } from './types';
+import { t } from '../messages';
+import type { LogEvent } from '../types';
 
 export const describeLog = (e: LogEvent, names: Readonly<Record<string, string>>): string => {
   switch (e.kind) {

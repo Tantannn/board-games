@@ -33,11 +33,11 @@ export const OffersList = ({ offers, me, names, onRespond, onCancel }: OffersLis
           </p>
           {o.to === me ? (
             <>
-              <button type="button" onClick={() => onRespond(o.id, true)}>{t('accept')}</button>
-              <button type="button" onClick={() => onRespond(o.id, false)}>{t('decline')}</button>
+              <button type="button" className="nm-btn" onClick={() => onRespond(o.id, true)}>{t('accept')}</button>
+              <button type="button" className="nm-btn" onClick={() => onRespond(o.id, false)}>{t('decline')}</button>
             </>
           ) : (
-            <button type="button" onClick={() => onCancel(o.id)}>{t('cancel')}</button>
+            <button type="button" className="nm-btn" onClick={() => onCancel(o.id)}>{t('cancel')}</button>
           )}
         </div>
       ))}

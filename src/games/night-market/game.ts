@@ -17,11 +17,14 @@ const dealNight = (G: NightMarketState, random: RandomApi, ids: readonly string[
   );
   const per = Math.floor(free.length / (ids.length * nightsLeft));
   ids.forEach((id, k) => {
-    for (const i of free.slice(k * per, (k + 1) * per)) {
+    const stalls = free.slice(k * per, (k + 1) * per).sort((a, b) => a - b);
+    for (const i of stalls) {
       const s = G.stalls[i];
       if (s) s.owner = id;
     }
-    G.players[id]?.vendors.push(...G.vendorBag.splice(0, VENDORS_PER_NIGHT));
+    const vendors = G.vendorBag.splice(0, VENDORS_PER_NIGHT);
+    G.players[id]?.vendors.push(...vendors);
+    G.lastDraw[id] = { stalls, vendors };
   });
   G.log.push({ kind: 'dealt', night: G.night, stalls: per, vendors: VENDORS_PER_NIGHT });
 };
@@ -64,6 +67,7 @@ export const NightMarket: Game<NightMarketState> = {
       nextOfferId: 1,
       ready: [],
       log: [],
+      lastDraw: {},
     };
     dealNight(G, random, ctx.playOrder);
     return G;

@@ -28,6 +28,11 @@ export interface PlayerState {
 
 export type MarketStage = 'trade' | 'place';
 
+export interface Draw {
+  stalls: number[];
+  vendors: VendorType[];
+}
+
 // Server stores events, not text: the client renders them in the viewer's language.
 export type LogEvent =
   | { kind: 'dealt'; night: number; stalls: number; vendors: number }
@@ -44,6 +49,8 @@ export interface NightMarketState {
   nextOfferId: number;
   ready: string[];
   log: LogEvent[];
+  /** What each player drew at the start of the current night. */
+  lastDraw: Record<string, Draw>;
 }
 
 // Client-side signatures of the moves in game.ts.

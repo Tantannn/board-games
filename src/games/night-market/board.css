@@ -1,27 +1,85 @@
 /* Uses app tokens from src/app/app.css */
-.nm-root { padding: 12px; }
-.nm-header { display: flex; gap: 16px; align-items: baseline; }
-.nm-layout { display: flex; gap: 16px; flex-wrap: wrap; }
-.nm-grid { display: grid; gap: 3px; flex: 1 1 560px; max-width: 760px; align-self: start; }
-.nm-stall {
-  aspect-ratio: 1; position: relative; border: 3px solid transparent; border-radius: 6px;
-  background: var(--c-stall); color: inherit; font-size: 1.4rem; cursor: pointer;
+.nm-root { height: 100dvh; display: flex; flex-direction: column; }
+
+/* Status bar */
+.nm-status {
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  padding: 8px 16px; background: var(--c-panel); border-bottom: 1px solid var(--c-stall);
 }
-.nm-stall-num { position: absolute; top: 1px; left: 3px; font-size: 0.55rem; color: var(--c-muted); }
-.nm-picked { outline: 3px dashed var(--c-accent); }
-.nm-owner-0 { border-color: var(--c-p0); } .nm-owner-1 { border-color: var(--c-p1); }
-.nm-owner-2 { border-color: var(--c-p2); } .nm-owner-3 { border-color: var(--c-p3); }
-.nm-owner-4 { border-color: var(--c-p4); } .nm-owner-5 { border-color: var(--c-p5); }
-.nm-owner-6 { border-color: var(--c-p6); } .nm-owner-7 { border-color: var(--c-p7); }
-.nm-player { border-left: 6px solid; border-top: 0; border-right: 0; border-bottom: 0; padding-left: 6px; margin: 4px 0; }
-.nm-side { flex: 0 1 340px; display: flex; flex-direction: column; gap: 10px; }
-.nm-panel { background: var(--c-panel); border-radius: 8px; padding: 8px 12px; }
-.nm-panel h3, .nm-panel h4 { margin: 4px 0; }
+.nm-title { font-size: 1.2rem; margin: 0; color: var(--c-accent); }
+.nm-night { font-weight: 600; }
+.nm-phases { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.nm-phases li { padding: 2px 10px; border-radius: 999px; background: var(--c-stall); color: var(--c-muted); font-size: 0.8rem; }
+.nm-phases .nm-phase-on { background: var(--c-accent); color: var(--c-bg); font-weight: 700; }
+.nm-status-actions { margin-left: auto; display: flex; gap: 8px; }
+
+/* Main layout: board fills the space, sidebar scrolls */
+.nm-main {
+  flex: 1; min-height: 0; display: grid; gap: 12px; padding: 12px;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+}
+.nm-board-wrap { min-width: 0; min-height: 0; display: grid; place-items: center; container-type: size; }
+.nm-side { min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+
+/* Market grid: largest size that fits, keeps the map's aspect ratio */
+.nm-grid {
+  display: grid; gap: 3px;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  grid-template-rows: repeat(var(--rows), 1fr);
+  width: min(100cqw, 100cqh * var(--cols) / var(--rows));
+  aspect-ratio: var(--cols) / var(--rows);
+}
+.nm-alley { background: repeating-linear-gradient(45deg, transparent 0 6px, var(--c-panel) 6px 8px); opacity: 0.35; }
+.nm-stall {
+  position: relative; display: grid; place-items: center; padding: 0;
+  border: 2px solid var(--c-stall); border-radius: 6px;
+  background: var(--c-stall); color: inherit; cursor: pointer;
+  font-size: clamp(10px, 3.2cqh, 30px);
+}
+.nm-stall:hover { filter: brightness(1.25); }
+.nm-stall-num { position: absolute; top: 1px; left: 3px; font-size: 0.4em; color: var(--c-muted); }
+.nm-owned { border-color: var(--owner); background: color-mix(in srgb, var(--owner) 35%, var(--c-stall)); }
+.nm-owned .nm-stall-num { color: var(--c-text); }
+.nm-picked { outline: 3px dashed var(--c-accent); outline-offset: 1px; }
+.nm-fresh::after {
+  content: ''; position: absolute; top: 3px; right: 3px; width: 0.25em; height: 0.25em;
+  border-radius: 50%; background: var(--c-accent);
+}
+
+/* Player colours: one variable, used by stalls, swatches and list */
+.nm-owner-0 { --owner: var(--c-p0); } .nm-owner-1 { --owner: var(--c-p1); }
+.nm-owner-2 { --owner: var(--c-p2); } .nm-owner-3 { --owner: var(--c-p3); }
+.nm-owner-4 { --owner: var(--c-p4); } .nm-owner-5 { --owner: var(--c-p5); }
+.nm-owner-6 { --owner: var(--c-p6); } .nm-owner-7 { --owner: var(--c-p7); }
+
+/* Panels */
+.nm-panel { background: var(--c-panel); border-radius: 10px; padding: 10px 14px; }
+.nm-panel h3, .nm-panel h4 { margin: 2px 0 6px; }
+.nm-hand { border: 1px solid var(--c-accent); }
 .nm-muted { color: var(--c-muted); font-size: 0.85rem; margin: 4px 0; }
+.nm-players { list-style: none; margin: 0; padding: 0; }
+.nm-player { display: grid; grid-template-columns: 14px 1fr auto auto 14px; gap: 8px; align-items: center; padding: 4px 0; }
+.nm-swatch { width: 14px; height: 14px; border-radius: 4px; background: var(--owner); }
+.nm-coins { font-variant-numeric: tabular-nums; }
 .nm-chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; }
-.nm-chip { font-size: 1.2rem; background: var(--c-stall); border: 2px solid transparent; border-radius: 6px; cursor: pointer; }
+.nm-chip { font-size: 1.4rem; background: var(--c-stall); border: 2px solid transparent; border-radius: 8px; padding: 2px 6px; cursor: pointer; }
+.nm-chip:disabled { cursor: default; }
 .nm-chip-on { border-color: var(--c-accent); }
-.nm-primary { margin-top: 8px; background: var(--c-accent); border: 0; border-radius: 6px; padding: 6px 12px; font-weight: 600; cursor: pointer; }
-.nm-offer { border-top: 1px solid var(--c-stall); padding: 4px 0; }
+.nm-primary { margin-top: 8px; background: var(--c-accent); color: var(--c-bg); border: 0; border-radius: 8px; padding: 8px 14px; font-weight: 700; cursor: pointer; }
+.nm-btn { background: var(--c-stall); color: var(--c-text); border: 1px solid var(--c-muted); border-radius: 8px; padding: 4px 10px; cursor: pointer; margin-right: 4px; }
+.nm-offer { border-top: 1px solid var(--c-stall); padding: 6px 0; }
 .nm-log p { margin: 2px 0; font-size: 0.8rem; color: var(--c-muted); }
-.nm-alley { aspect-ratio: 1; }
+
+/* Rules dialog */
+.nm-dialog { max-width: 560px; border: 0; border-radius: 12px; background: var(--c-panel); color: var(--c-text); padding: 20px 24px; }
+.nm-dialog::backdrop { background: color-mix(in srgb, var(--c-bg) 75%, transparent); }
+.nm-rules li { margin: 6px 0; }
+.nm-sets { border-collapse: collapse; margin: 8px 0 12px; }
+.nm-sets td, .nm-sets th { padding: 2px 16px 2px 0; text-align: left; }
+
+/* Small screens: stack board above sidebar, page scrolls */
+@media (max-width: 900px) {
+  .nm-root { height: auto; }
+  .nm-main { grid-template-columns: 1fr; }
+  .nm-board-wrap { height: 70vh; }
+}

@@ -43,6 +43,9 @@ describe('NightMarket flow', () => {
     const { state } = setup();
     for (const p of Object.values(state().players)) expect(p.vendors).toHaveLength(VENDORS_PER_NIGHT);
     expect(ownedEmptyStall(state(), '2')).toBeGreaterThanOrEqual(0);
+    const draw = state().lastDraw['2'];
+    expect(draw?.vendors).toHaveLength(VENDORS_PER_NIGHT);
+    for (const i of draw?.stalls ?? []) expect(state().stalls[i]?.owner).toBe('2');
   });
 
   it('runs an accepted trade and swaps the goods', () => {

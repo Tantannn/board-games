@@ -5,12 +5,13 @@ import { StallGrid } from './market/StallGrid';
 import { TradePanel } from './trading/TradePanel';
 import { VendorChips } from './VendorChips';
 import { emptyDraft, toggleStall } from './trading/draftLogic';
-import { NIGHTS } from './constants';
-import { describeLog } from './describeLog';
 import { t } from './messages';
+import { LogPanel } from './status/LogPanel';
+import { PlayersPanel } from './status/PlayersPanel';
+import { StatusBar } from './status/StatusBar';
+import { TonightPanel } from './status/TonightPanel';
 import type { NightMarketMoves, NightMarketState } from './types';
 import './board.css';
-
 
 export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardProps<NightMarketState>) => {
   const [draft, setDraft] = useState(emptyDraft);
@@ -24,7 +25,9 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
   const me = playerID ?? '';
   const mine = G.players[me];
   const highlighted = new Set(G.stage === 'trade' ? [...draft.give.stalls, ...draft.get.stalls] : []);
-  const ranked = Object.entries(G.players).sort(([, a], [, b]) => b.coins - a.coins);
+  const fresh = new Set(G.lastDraw[me]?.stalls ?? []);
+  const winnerName = ctx.gameover ? (names[String(ctx.gameover.winner)] ?? '') : null;
+  const playing = mine !== undefined && winnerName === null;
 
   const handleStallClick = (i: number) => {
     const s = G.stalls[i];
@@ -47,30 +50,16 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
 
   return (
     <div className="nm-root">
-      <header className="nm-header">
-        <h2>{t('title')}</h2>
-        <span>
-          {ctx.gameover
-            ? t('gameOver', { name: names[String(ctx.gameover.winner)] ?? '' })
-            : t('nightStatus', { night: G.night, total: NIGHTS, stage: t(`stage.${G.stage}`) })}
-        </span>
-      </header>
+      <StatusBar night={G.night} stage={G.stage} winnerName={winnerName} />
 
-      <div className="nm-layout">
-        <StallGrid stalls={G.stalls} highlighted={highlighted} names={names} onStallClick={handleStallClick} />
+      <main className="nm-main">
+        <div className="nm-board-wrap">
+          <StallGrid stalls={G.stalls} highlighted={highlighted} fresh={fresh} names={names} onStallClick={handleStallClick} />
+        </div>
 
         <aside className="nm-side">
-          <section className="nm-panel">
-            <h3>{t('players')}</h3>
-            {ranked.map(([id, p]) => (
-              <div key={id} className={`nm-player nm-owner-${id}`}>
-                {t('playerCoins', { name: names[id] ?? id, coins: p.coins })} {G.ready.includes(id) ? '✓' : ''}
-              </div>
-            ))}
-          </section>
-
-          {mine && !ctx.gameover && (
-            <section className="nm-panel">
+          {playing && (
+            <section className="nm-panel nm-hand">
               <h3>{t('yourVendors')}</h3>
               {G.stage === 'place' && <p className="nm-muted">{t('placeHint')}</p>}
               <VendorChips
@@ -84,20 +73,19 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
             </section>
           )}
 
-          {mine && G.stage === 'trade' && !ctx.gameover && (
+          {playing && G.stage === 'trade' && (
             <>
+              <TonightPanel draw={G.lastDraw[me]} />
               <OffersList offers={G.offers} me={me} names={names}
                 onRespond={(id, ok) => moves.respondOffer(id, ok)} onCancel={(id) => moves.cancelOffer(id)} />
               <TradePanel G={G} me={me} names={names} draft={draft} onChange={setDraft} onSend={sendOffer} />
             </>
           )}
 
-          <section className="nm-panel nm-log">
-            <h3>{t('log')}</h3>
-            {G.log.slice(-6).map((e, k) => <p key={k}>{describeLog(e, names)}</p>)}
-          </section>
+          <PlayersPanel G={G} me={me} names={names} />
+          <LogPanel log={G.log} names={names} />
         </aside>
-      </div>
+      </main>
     </div>
   );
 };
