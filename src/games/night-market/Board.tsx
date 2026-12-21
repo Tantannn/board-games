@@ -1,18 +1,20 @@
 import { useState } from 'react';
+import { TradeToasts } from './alerts/TradeToasts';
+import { useTradeAlerts } from './alerts/useTradeAlerts';
 import type { BoardProps } from 'boardgame.io/react';
 import { OffersList } from './trading/OffersList';
 import { StallGrid } from './market/StallGrid';
 import { TradePanel } from './trading/TradePanel';
-import { TradeToasts } from './trading/TradeToasts';
-import { useTradeAlerts } from './trading/useTradeAlerts';
-import { VendorChips } from './VendorChips';
+
+import { VendorCards } from './cards/VendorCards';
 import { emptyDraft, toggleStall } from './trading/draftLogic';
 import { t } from './messages';
 import { LogPanel } from './status/LogPanel';
 import { PlayersPanel } from './status/PlayersPanel';
 import { StatusBar } from './status/StatusBar';
+import { SupplyPanel } from './status/SupplyPanel';
 import { TonightPanel } from './status/TonightPanel';
-import type { NightMarketMoves, NightMarketState } from './types';
+import type { NightMarketMoves, NightMarketState, VendorType } from './types';
 import './board.css';
 
 // gameover comes from game.ts endIf: { winners: string[] }.
@@ -27,7 +29,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
   const { alerts, dismiss } = useTradeAlerts(G.offers, G.log, playerID ?? '');
 
   const [draft, setDraft] = useState(emptyDraft);
-  const [pickedVendorAt, setPickedVendorAt] = useState<number | null>(null);
+  const [pickedVendor, setPickedVendor] = useState<VendorType | null>(null);
 
   // boardgame.io types moves loosely; the shape is fixed by game.ts.
   const moves = rawMoves as unknown as NightMarketMoves;
@@ -40,15 +42,16 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
   const fresh = new Set(G.lastDraw[me]?.stalls ?? []);
   const winnerName = ctx.gameover ? winnersText(ctx.gameover, names) : null;
   const playing = mine !== undefined && winnerName === null;
+  const myStalls = G.stalls.filter((s) => s.owner === me);
 
   const handleStallClick = (i: number) => {
     const s = G.stalls[i];
     if (!s || !mine || s.vendor) return;
     if (G.stage === 'place') {
-      const v = pickedVendorAt === null ? undefined : mine.vendors[pickedVendorAt];
-      if (s.owner !== me || !v) return;
-      moves.placeVendor(i, v);
-      setPickedVendorAt(null);
+      if (s.owner !== me || pickedVendor === null || !mine.vendors.includes(pickedVendor)) return;
+      moves.placeVendor(i, pickedVendor);
+      // Keep the card selected while more copies remain, for fast placing.
+      if (mine.vendors.filter((v) => v === pickedVendor).length <= 1) setPickedVendor(null);
       return;
     }
     if (s.owner === me) setDraft({ ...draft, give: toggleStall(draft.give, i) });
@@ -73,12 +76,20 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
         <aside className="nm-side">
           {playing && (
             <section className="nm-panel nm-hand">
-              <h3>{t('yourVendors')}</h3>
+              <h3>{t('yourHand')}</h3>
+              <p className="nm-muted">
+                {t('handStats', {
+                  stalls: myStalls.length,
+                  empty: myStalls.filter((s) => s.vendor === null).length,
+                  vendors: mine.vendors.length,
+                })}
+              </p>
               {G.stage === 'place' && <p className="nm-muted">{t('placeHint')}</p>}
-              <VendorChips
+              <VendorCards
                 vendors={mine.vendors}
-                selectedAt={pickedVendorAt}
-                onPick={G.stage === 'place' ? setPickedVendorAt : undefined}
+                selected={pickedVendor}
+                emptyText={t('handEmpty')}
+                onPick={G.stage === 'place' ? setPickedVendor : undefined}
               />
               <button type="button" className="nm-primary" onClick={() => moves.toggleReady()}>
                 {G.ready.includes(me) ? t('notReady') : t(`done.${G.stage}`)}
@@ -96,6 +107,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
           )}
 
           <PlayersPanel G={G} me={me} names={names} />
+          <SupplyPanel G={G} />
           <LogPanel log={G.log} names={names} />
         </aside>
       </main>

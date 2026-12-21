@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { clampCoins } from '../draftLogic';
+import { clampCoins, emptyBundle, removeVendor } from '../draftLogic';
 
 describe('clampCoins', () => {
   it.each([
@@ -10,4 +10,11 @@ describe('clampCoins', () => {
     [12.6, 1000, 13],
     [10, -1, 0],
   ])('clampCoins(%d, %d) = %d', (n, max, out) => expect(clampCoins(n, max)).toBe(out));
+});
+
+describe('removeVendor', () => {
+  it('removes one copy of the type', () => {
+    const b = { ...emptyBundle(), vendors: ['tea', 'fruit', 'tea'] as const };
+    expect(removeVendor({ ...b, vendors: [...b.vendors] }, 'tea').vendors).toEqual(['fruit', 'tea']);
+  });
 });

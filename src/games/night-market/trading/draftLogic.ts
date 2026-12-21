@@ -21,7 +21,7 @@ export const clampCoins = (n: number, max: number): number =>
 
 export const addVendor = (b: Bundle, v: VendorType): Bundle => ({ ...b, vendors: [...b.vendors, v] });
 
-export const removeVendorAt = (b: Bundle, at: number): Bundle => ({
-  ...b,
-  vendors: b.vendors.filter((_, k) => k !== at),
-});
+export const removeVendor = (b: Bundle, v: VendorType): Bundle => {
+  const at = b.vendors.indexOf(v);
+  return at < 0 ? b : { ...b, vendors: b.vendors.filter((_, k) => k !== at) };
+};

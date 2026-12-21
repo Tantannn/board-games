@@ -29,9 +29,14 @@ src/games/                 one folder per game, flat catalog of peers
   night-market/
     index.ts               server-safe barrel (game logic)
     client.ts              client barrel (Board)
-    game.ts constants.ts (MARKET_MAP) types.ts Board.tsx …
-    market/                layout parser + StallGrid view
-    trading/ scoring/      concepts: logic next to its UI, tests in __tests__/
+    game.ts constants.ts (MARKET_MAP) types.ts messages.ts Board.tsx
+    market/                map parser + StallGrid view
+    cards/                 food cards + stall tags (shared by trading and status)
+    trading/               offer logic + offer builder UI
+    scoring/               income + ranking logic
+    status/                status bar, rules, players, supply, tonight, log
+    alerts/                trade toasts + chime hook
+    (tests in __tests__/ next to the code they cover)
 src/lib/                   generic, domain-free (log, createT i18n, assertNever)
 docs/adr/                  decisions
 ```

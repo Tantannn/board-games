@@ -1,4 +1,5 @@
 import { VENDOR_ICON } from '../constants';
+import { countVendors } from '../cards/vendorLogic';
 import { t } from '../messages';
 import type { Bundle, TradeOffer } from '../types';
 
@@ -13,7 +14,7 @@ interface OffersListProps {
 const describe = (b: Bundle): string => {
   const parts = [
     b.stalls.length ? t('bundleStalls', { list: b.stalls.map((s) => s + 1).join(',') }) : '',
-    b.vendors.map((v) => VENDOR_ICON[v]).join(''),
+    countVendors(b.vendors).map((g) => `${VENDOR_ICON[g.vendor]} ${t(`vendor.${g.vendor}`)} ×${g.count}`).join(', '),
     b.coins ? t('bundleCoins', { n: b.coins }) : '',
   ].filter(Boolean);
   return parts.join(' + ') || t('nothing');

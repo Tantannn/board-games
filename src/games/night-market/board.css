@@ -61,10 +61,6 @@
 .nm-player { display: grid; grid-template-columns: 14px 1fr auto auto 14px; gap: 8px; align-items: center; padding: 4px 0; }
 .nm-swatch { width: 14px; height: 14px; border-radius: 4px; background: var(--owner); }
 .nm-coins { font-variant-numeric: tabular-nums; }
-.nm-chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; }
-.nm-chip { font-size: 1.4rem; background: var(--c-stall); border: 2px solid transparent; border-radius: 8px; padding: 2px 6px; cursor: pointer; }
-.nm-chip:disabled { cursor: default; }
-.nm-chip-on { border-color: var(--c-accent); }
 .nm-primary { margin-top: 8px; background: var(--c-accent); color: var(--c-bg); border: 0; border-radius: 8px; padding: 8px 14px; font-weight: 700; cursor: pointer; }
 .nm-btn { background: var(--c-stall); color: var(--c-text); border: 1px solid var(--c-muted); border-radius: 8px; padding: 4px 10px; cursor: pointer; margin-right: 4px; }
 .nm-offer { border-top: 1px solid var(--c-stall); padding: 6px 0; }
@@ -119,3 +115,41 @@
 .nm-toast-x { background: none; border: 0; color: var(--c-muted); font-size: 1.2rem; cursor: pointer; }
 @keyframes nm-slide { from { transform: translateX(20px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .nm-toast { animation: none; } }
+
+
+/* Food cards: grouped, labelled */
+.nm-cards { list-style: none; margin: 6px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; }
+.nm-card {
+  width: 100%; display: grid; grid-template-columns: auto 1fr; grid-template-areas: 'icon name' 'icon count' 'set set';
+  column-gap: 6px; align-items: center; text-align: left;
+  padding: 6px 8px; border-radius: 10px; border: 2px solid transparent;
+  background: var(--c-stall); color: var(--c-text); font: inherit; cursor: pointer;
+}
+.nm-card:disabled { cursor: default; }
+.nm-card:not(:disabled):hover { border-color: var(--c-muted); }
+.nm-card-on { border-color: var(--c-accent); background: color-mix(in srgb, var(--c-accent) 20%, var(--c-stall)); }
+.nm-card-icon { grid-area: icon; font-size: 1.6rem; }
+.nm-card-name { grid-area: name; font-size: 0.8rem; text-transform: capitalize; }
+.nm-card-count { grid-area: count; font-weight: 700; }
+.nm-card-set { grid-area: set; font-size: 0.7rem; color: var(--c-muted); }
+
+/* Offer builder */
+.nm-offer-to { display: block; margin-bottom: 8px; }
+.nm-offer-side { border-radius: 10px; padding: 8px 10px; margin: 8px 0; border: 1px solid var(--side); background: color-mix(in srgb, var(--side) 8%, transparent); }
+.nm-offer-give { --side: var(--c-p0); }
+.nm-offer-get { --side: var(--c-p2); }
+.nm-offer-side h4 { color: var(--side); }
+.nm-offer-row { display: grid; grid-template-columns: 52px 1fr; gap: 6px; align-items: start; }
+.nm-offer-label { font-size: 0.8rem; color: var(--c-muted); padding-top: 6px; }
+.nm-tags { list-style: none; margin: 4px 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.nm-tag {
+  display: inline-block; padding: 2px 8px; border-radius: 999px; font: inherit; font-size: 0.85rem;
+  background: var(--c-stall); color: var(--c-text); border: 1px solid var(--c-muted);
+}
+button.nm-tag { cursor: pointer; }
+
+/* Supply */
+.nm-supply { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.nm-supply li { display: flex; gap: 4px; align-items: center; background: var(--c-stall); border-radius: 8px; padding: 2px 6px; }
+.nm-supply-n { font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.nm-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
