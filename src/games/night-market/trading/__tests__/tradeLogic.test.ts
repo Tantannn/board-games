@@ -23,6 +23,7 @@ const makeState = (): NightMarketState => ({
   placedTonight: [],
   timer: { mode: 'off', seconds: { trade: 180, place: 60 } },
   phaseEndsAt: null,
+  left: [],
 });
 
 describe('holds', () => {

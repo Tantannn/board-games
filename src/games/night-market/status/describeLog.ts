@@ -14,6 +14,8 @@ export const describeLog = (e: LogEvent, names: Readonly<Record<string, string>>
       return t('log.deal', { a: names[e.a] ?? e.a, b: names[e.b] ?? e.b });
     case 'declined':
       return t('log.declined', { to: names[e.to] ?? e.to, from: names[e.from] ?? e.from });
+    case 'left':
+      return t('log.left', { name: names[e.player] ?? e.player });
     default:
       return assertNever(e);
   }

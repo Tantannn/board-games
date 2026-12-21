@@ -4,7 +4,9 @@ import { t } from '../messages';
 import type { MarketStage } from '../types';
 import { PhaseClock } from '../timer/PhaseClock';
 import type { TimerMode } from '../timer/timerLogic';
+import { QuitButton } from '../session/QuitButton';
 import { RulesDialog } from './RulesDialog';
+import { Button } from '@/ui';
 
 const PHASES = ['draw', 'trade', 'place', 'income'] as const;
 
@@ -15,6 +17,8 @@ interface StatusBarProps {
   readonly endsAt: number | null;
   readonly timerMode: TimerMode;
   readonly onTimeUp?: (() => void) | undefined;
+  /** Only for seated players still in the game. */
+  readonly onQuit?: (() => void) | undefined;
 }
 
 const toggleFullscreen = () => {
@@ -24,7 +28,7 @@ const toggleFullscreen = () => {
   action.catch((e: unknown) => log.error('Fullscreen failed', e));
 };
 
-export const StatusBar = ({ night, stage, winnerName, endsAt, timerMode, onTimeUp }: StatusBarProps) => (
+export const StatusBar = ({ night, stage, winnerName, endsAt, timerMode, onTimeUp, onQuit }: StatusBarProps) => (
   <header className="nm-status">
     <h1 className="nm-title">{t('title')}</h1>
     {winnerName === null ? (
@@ -44,7 +48,8 @@ export const StatusBar = ({ night, stage, winnerName, endsAt, timerMode, onTimeU
     )}
     <div className="nm-status-actions">
       <RulesDialog />
-      <button type="button" className="nm-btn" onClick={toggleFullscreen}>⛶ {t('fullscreen')}</button>
+      <Button onClick={toggleFullscreen}>⛶ {t('fullscreen')}</Button>
+      {onQuit && <QuitButton onQuit={onQuit} />}
     </div>
   </header>
 );

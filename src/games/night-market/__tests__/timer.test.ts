@@ -76,8 +76,8 @@ describe('phase timer', () => {
     vi.setSystemTime(T0 + 10 * 60_000);
     moves(0).timeUp();
     expect(state().stage).toBe('trade');
-    moves(0).toggleReady();
-    moves(1).toggleReady();
+    moves(0).setReady(true);
+    moves(1).setReady(true);
     expect(state().stage).toBe('place');
   });
 });

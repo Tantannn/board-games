@@ -1,0 +1,197 @@
+/* Uses tokens from src/ui/ui.css */
+.sh-root { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+.sh-status {
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  padding: 8px 16px; background: var(--c-panel); border-bottom: 1px solid var(--c-stall);
+}
+.sh-title { font-size: 1.2rem; margin: 0; color: var(--c-accent); letter-spacing: 0.15em; }
+.sh-spacer { flex: 1; }
+.sh-muted { color: var(--c-muted); font-size: 0.85rem; }
+.sh-main {
+  flex: 1; min-height: 0; display: grid; gap: 8px; padding: 8px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.sh-table, .sh-side { min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; scrollbar-width: thin; }
+.sh-panel { background: var(--c-panel); border-radius: 10px; padding: 8px 10px; }
+.sh-panel h3, .sh-panel h4 { margin: 4px 0 6px; }
+.sh-active { outline: 2px solid var(--c-accent); }
+.sh-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; }
+.sh-roles { list-style: none; margin: 6px 0; padding: 0; display: grid; gap: 6px; }
+.sh-link { color: var(--c-accent); }
+
+.sh-players { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.sh-player { background: var(--c-stall); border-radius: 8px; padding: 5px 8px; }
+.sh-player-active { outline: 2px solid var(--c-accent); }
+.sh-player-left { opacity: 0.5; }
+.sh-player-head { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.sh-badge { background: var(--c-accent); color: var(--c-bg); border-radius: 999px; padding: 0 8px; font-size: 0.7rem; font-weight: 700; }
+
+button.sh-card { cursor: pointer; }
+.sh-card-on { background: color-mix(in srgb, var(--sh-tone) 30%, var(--c-stall)); box-shadow: 0 0 0 2px var(--c-accent); }
+.sh-card-cost { flex: none; aspect-ratio: 1; display: grid; place-items: center; background: var(--sh-tone, var(--c-muted)); color: var(--c-bg); border-radius: 50%; width: 1.5em; font-size: 0.8rem; font-weight: 700; }
+.sh-type-command { --sh-tone: var(--c-p3); }
+.sh-type-science { --sh-tone: var(--c-p1); }
+.sh-type-industrial { --sh-tone: var(--c-p2); }
+.sh-type-tactical { --sh-tone: var(--c-p0); }
+.sh-type-experimental { --sh-tone: var(--c-p4); }
+
+.sh-log { list-style: none; margin: 0; padding: 0; max-height: 380px; overflow-y: auto; font-size: 0.9rem; display: grid; gap: 3px; scrollbar-width: thin; }
+.sh-scores { width: 100%; border-collapse: collapse; }
+.sh-scores th, .sh-scores td { padding: 4px 8px; text-align: right; }
+.sh-scores th:first-child { text-align: left; }
+.sh-winner { color: var(--c-accent); font-weight: 700; }
+
+@media (max-width: 800px) {
+  .sh-main { grid-template-columns: 1fr; overflow-y: auto; }
+  .sh-table, .sh-side { overflow: visible; }
+}
+
+/* Tiles: one grid for hand, stations and scanned cards */
+.sh-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 5px; margin: 4px 0; }
+.sh-card {
+  display: flex; flex-direction: column; gap: 3px; align-items: stretch; text-align: left; min-width: 0;
+  padding: 4px 7px; border-radius: 8px; border: 2px solid var(--sh-tone, var(--c-muted));
+  background: var(--c-stall); color: var(--c-text); font: inherit;
+}
+.sh-card-top { display: flex; align-items: center; gap: 6px; }
+.sh-card-name { font-weight: 700; font-size: 0.85rem; min-width: 0; }
+.sh-card-type { font-size: 0.65rem; color: var(--sh-tone, var(--c-muted)); text-transform: uppercase; letter-spacing: 0.05em; }
+.sh-card-text { font-size: 0.7rem; line-height: 1.25; color: var(--c-muted); }
+.sh-card-cost { flex: none; }
+.sh-station-item { display: flex; flex-direction: column; gap: 3px; align-items: stretch; }
+.sh-station { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.sh-build-preview { display: grid; grid-template-columns: minmax(0, 220px) 1fr; gap: 10px; align-items: center; }
+
+/* Roles */
+.sh-roles { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px; }
+.sh-role {
+  width: 100%; height: 100%; display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; text-align: left;
+  padding: 4px 8px; border-radius: 8px; border: 2px solid transparent; font: inherit; cursor: pointer;
+  background: var(--c-stall); color: var(--c-text);
+}
+.sh-role:hover { border-color: var(--c-accent); }
+.sh-role-num {
+  align-self: center; width: 1.5em; height: 1.5em; font-size: 0.85rem; display: grid; place-items: center;
+  border-radius: 50%; background: var(--c-accent); color: var(--c-bg); font-weight: 800;
+}
+.sh-role-name { font-weight: 700; font-size: 0.85rem; align-self: center; }
+.sh-role-text { grid-column: 1 / -1; font-size: 0.68rem; line-height: 1.2; color: var(--c-muted); }
+
+/* Player colours, as in Night Market */
+.sh-owner-0 { --owner: var(--c-p0); } .sh-owner-1 { --owner: var(--c-p1); }
+.sh-owner-2 { --owner: var(--c-p2); } .sh-owner-3 { --owner: var(--c-p3); }
+.sh-owner-4 { --owner: var(--c-p4); } .sh-owner-5 { --owner: var(--c-p5); }
+.sh-owner-6 { --owner: var(--c-p6); } .sh-owner-7 { --owner: var(--c-p7); }
+.sh-player { border-left: 6px solid var(--owner); }
+.sh-swatch { width: 12px; height: 12px; border-radius: 4px; background: var(--owner); align-self: center; }
+.sh-credits { font-variant-numeric: tabular-nums; font-weight: 700; }
+
+/* Phase clock */
+.sh-clock { font-variant-numeric: tabular-nums; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--c-stall); }
+.sh-clock-warn { color: var(--c-p3); }
+.sh-clock-over { color: var(--c-text); background: var(--c-p0); }
+.sh-timer-setup { border: 1px solid var(--c-stall); border-radius: 10px; margin: 10px 0; padding: 8px 12px; display: grid; gap: 6px; }
+.sh-timer-mode { display: flex; align-items: center; gap: 8px; }
+
+/* Collapsible player: header is the summary */
+.sh-fold > summary { cursor: pointer; list-style: none; }
+.sh-fold > summary::-webkit-details-marker { display: none; }
+.sh-fold > summary::before { content: '▸'; color: var(--c-muted); }
+.sh-fold[open] > summary::before { content: '▾'; }
+
+/* Whose turn */
+.sh-banner {
+  display: inline-flex; align-items: center; gap: 8px; padding: 3px 12px; border-radius: 999px; font-weight: 700;
+  background: var(--c-stall); border: 2px solid var(--c-accent);
+}
+.sh-banner-me { background: var(--c-accent); color: var(--c-bg); animation: sh-pulse 1.4s ease-in-out infinite; }
+.sh-banner-role { font-weight: 500; font-size: 0.8rem; opacity: 0.85; }
+.sh-turn-tag { background: var(--c-accent); color: var(--c-bg); border-radius: 999px; padding: 0 8px; font-size: 0.75rem; font-weight: 700; }
+.sh-player-active { outline: 3px solid var(--c-accent); background: color-mix(in srgb, var(--c-accent) 14%, var(--c-stall)); animation: sh-pulse 1.8s ease-in-out infinite; }
+@keyframes sh-pulse { 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--c-accent) 40%, transparent); } }
+
+/* Toasts */
+.sh-toasts { position: fixed; top: 64px; right: 16px; z-index: 10; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; max-width: min(380px, 90vw); }
+.sh-toast {
+  font: inherit; color: inherit; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px;
+  background: var(--c-panel); border-left: 5px solid var(--c-accent); box-shadow: 0 6px 20px var(--c-bg);
+  animation: sh-slide 0.2s ease-out;
+}
+.sh-toast-icon { font-size: 1.8rem; }
+.sh-toast-role { background: var(--c-accent); color: var(--c-bg); border-radius: 999px; padding: 0 8px; margin-right: 6px; font-size: 0.75rem; }
+.sh-toast-eliminated, .sh-toast-destroyed, .sh-toast-hacked, .sh-toast-skipped { border-left-color: var(--c-p0); }
+.sh-toast-built, .sh-toast-complete { border-left-color: var(--c-p2); }
+.sh-toast-called { border-left-color: var(--c-p1); }
+@keyframes sh-slide { from { transform: translateX(20px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .sh-toast, .sh-banner-me, .sh-player-active { animation: none; } }
+
+/* Zoom: small magnifier on every tile + big read-only dialog */
+.sh-card-wrap { position: relative; min-width: 0; display: flex; flex-direction: column; }
+.sh-card-wrap > .sh-card, .sh-card-wrap > .sh-role { flex: 1; }
+.sh-zoom {
+  position: absolute; top: 3px; right: 3px; width: 1.6em; height: 1.6em; display: grid; place-items: center;
+  border: 0; border-radius: 50%; background: color-mix(in srgb, var(--c-bg) 70%, transparent); color: var(--c-text);
+  font-size: 0.7rem; cursor: pointer; opacity: 0.6;
+}
+.sh-zoom:hover, .sh-zoom:focus-visible { opacity: 1; }
+.sh-card-top, .sh-role-name { padding-right: 1.4em; }
+.sh-inspect { max-width: 480px; width: 90vw; border: 3px solid var(--sh-tone, var(--c-accent)); }
+.sh-inspect h2 { font-size: 2rem; margin: 4px 0 12px; }
+.sh-inspect-type { color: var(--sh-tone, var(--c-accent)); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; margin: 0; }
+.sh-inspect-text { font-size: 1.25rem; line-height: 1.45; }
+
+/* Log: coloured rows, role calls and rounds are headers */
+.sh-log-row {
+  --log-tone: var(--c-muted);
+  display: flex; align-items: center; gap: 8px; padding: 3px 8px; border-radius: 6px;
+  border-left: 4px solid var(--log-tone); background: color-mix(in srgb, var(--log-tone) 10%, var(--c-stall));
+}
+.sh-log-icon { flex: none; }
+.sh-log-role { flex: none; background: var(--log-tone); color: var(--c-bg); border-radius: 999px; padding: 0 7px; font-size: 0.7rem; font-weight: 700; }
+.sh-log-head { margin-top: 6px; padding: 6px 8px; font-weight: 700; background: color-mix(in srgb, var(--log-tone) 28%, var(--c-stall)); }
+.sh-log-draft { --log-tone: var(--c-accent); }
+.sh-log-called { --log-tone: var(--c-p1); }
+.sh-log-gather, .sh-log-income, .sh-log-built, .sh-log-complete, .sh-log-chip { --log-tone: var(--c-p2); }
+.sh-log-eliminated, .sh-log-skipped, .sh-log-hacked, .sh-log-hackSet, .sh-log-destroyed, .sh-log-left { --log-tone: var(--c-p0); }
+.sh-log-swapped, .sh-log-redrew, .sh-log-theater { --log-tone: var(--c-p4); }
+
+/* Big toast: eliminations and skipped turns, centred so nobody misses them */
+.sh-toast-big { font-size: 1.2rem; padding: 16px 22px; border-left-width: 8px; }
+.sh-toast-big .sh-toast-icon { font-size: 2.8rem; }
+.sh-toasts:has(.sh-toast-big) { top: 35%; right: 50%; transform: translateX(50%); max-width: min(560px, 92vw); }
+.sh-toast-more { margin-left: 8px; font-size: 0.75rem; color: var(--c-muted); }
+
+.sh-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+.sh-slot { display: grid; gap: 2px; font-size: 0.8rem; color: var(--c-muted); }
+.sh-tribute { border-color: var(--c-p0); }
+
+/* Your turn: big role header + highlighted ability box */
+.sh-turnhead { display: flex; align-items: center; gap: 12px; }
+.sh-turnhead-icon { font-size: 2.6rem; line-height: 1; }
+.sh-turnhead h3 { margin: 0; font-size: 1.6rem; }
+.sh-turnhead-kicker { margin: 0; color: var(--c-accent); font-weight: 800; letter-spacing: 0.08em; font-size: 0.8rem; }
+.sh-turnhead-text { font-size: 1rem; line-height: 1.4; margin: 8px 0 10px; padding: 8px 10px; border-radius: 8px; background: var(--c-stall); }
+.sh-step { margin: 12px 0 4px; color: var(--c-accent); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.8rem; }
+.sh-ability { border: 2px dashed var(--c-accent); border-radius: 10px; padding: 8px 10px; margin-bottom: 10px; }
+.sh-ability:empty { display: none; }
+
+/* Tighter ability box; roomier stations */
+.sh-ability { padding: 6px 8px; }
+.sh-ability > div > p:first-child, .sh-ability > p:first-child { margin-top: 0; }
+.sh-ability p { margin: 4px 0; }
+.sh-ability .sh-roles { margin: 4px 0 0; }
+.sh-station { gap: 12px; margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--c-stall); }
+.sh-station-item { gap: 6px; }
+
+/* Always-reserved rows so players line up whether or not they have roles or sectors */
+.sh-player-roles { margin: 8px 0 0; min-height: 1.4em; color: var(--c-muted); font-size: 0.85rem; }
+.sh-station { min-height: 3.2rem; align-content: start; }
+.sh-station-empty { align-self: center; grid-column: 1 / -1; text-align: center; padding: 10px; border: 1px dashed var(--c-stall); border-radius: 8px; }
+
+.sh-role-on { border-color: var(--c-accent); background: color-mix(in srgb, var(--c-accent) 18%, var(--c-stall)); }
+.sh-endturn { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--c-stall); }
+
+.sh-ability { padding: 16px 10px 10px; }
+.sh-confirm { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+
+.sh-chip-out { background: var(--c-p0); color: var(--c-text); border-radius: 999px; padding: 2px 12px; font-weight: 700; font-size: 0.85rem; }

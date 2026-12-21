@@ -1,0 +1,105 @@
+import { GATHER_CREDITS, GATHER_SCAN, INCOME_TYPE, MINE_BONUS, ROLE, SCANNER_SCAN, slotOf, type RoleId } from '../../constants';
+import { t } from '../../messages';
+import { hasSector, incomeCount } from '../../sectors/sectorLogic';
+import type { StarholdMoves, StarholdView, TurnState } from '../../types';
+import { AbilityPanel, hasAbilityControls } from './AbilityPanel';
+import { ROLE_ICON } from '../cards/roleIcons';
+import { SectorCard } from '../cards/SectorCard';
+import { Button } from '@/ui';
+
+interface TurnPanelProps {
+  readonly G: StarholdView;
+  readonly me: string;
+  readonly call: RoleId;
+  readonly turn: TurnState;
+  readonly names: Readonly<Record<string, string>>;
+  readonly selected: readonly number[];
+  readonly stationPick: readonly number[];
+  readonly moves: StarholdMoves;
+  readonly onSpent: () => void;
+}
+
+// The acting player's controls, in the order of a turn: gather, construct, ability.
+export const TurnPanel = ({ G, me, call, turn, names, selected, stationPick, moves, onSpent }: TurnPanelProps) => {
+  const player = G.players[me];
+  if (!player) return null;
+  const station = player.station;
+  const incomeType = call in INCOME_TYPE ? INCOME_TYPE[call as keyof typeof INCOME_TYPE] : null;
+  const card = selected[0];
+
+  if (turn.pending.length > 0) {
+    return (
+      <section className="sh-panel sh-active">
+        <p>{t('keepOne')}</p>
+        <div className="sh-cards">
+          {turn.pending.map((c, i) => <SectorCard key={`${c}-${i}`} id={c} onClick={() => moves.keepCard(i)} />)}
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section className="sh-panel sh-active">
+      <header className="sh-turnhead">
+        <span className="sh-turnhead-icon" aria-hidden="true">{ROLE_ICON[call]}</span>
+        <div>
+          <p className="sh-turnhead-kicker">{t('yourTurnKicker', { n: slotOf(call) })}</p>
+          <h3>{t(`role.${call}`)}</h3>
+        </div>
+      </header>
+      <p className="sh-turnhead-text">{t(`role.${call}.text`)}</p>
+      {G.tribute !== null && <p className="sh-muted">{t('tributeWait', { name: names[G.tribute.payer] ?? G.tribute.payer })}</p>}
+
+      <h4 className="sh-step">{t('step.gather')}</h4>
+      <div className="sh-row">
+        {call === ROLE.starScout ? (
+          <>
+            <Button variant="primary" size="lg" disabled={turn.gathered} onClick={() => moves.scout('credits')}>{t('scoutCredits')}</Button>
+            <Button variant="primary" size="lg" disabled={turn.gathered} onClick={() => moves.scout('cards')}>{t('scoutCards')}</Button>
+          </>
+        ) : (
+          <>
+            <Button variant="primary" size="lg" disabled={turn.gathered} onClick={() => moves.gather('credits')}>
+              {t('gatherCredits', { n: GATHER_CREDITS + (hasSector(station, 'asteroidMine') ? MINE_BONUS : 0) })}
+            </Button>
+            <Button variant="primary" size="lg" disabled={turn.gathered} onClick={() => moves.gather('cards')}>
+              {t('gatherCards', {
+                n: hasSector(station, 'deepSpaceScanner') ? SCANNER_SCAN : GATHER_SCAN,
+                keep: hasSector(station, 'dataArchive') ? 'all' : 1,
+              })}
+            </Button>
+          </>
+        )}
+        {incomeType !== null && (
+          <Button size="lg" disabled={turn.used.includes('income')} onClick={() => moves.collectIncome()}>
+            {t('collectIncome', { type: t(`type.${incomeType}`) })} (+{incomeCount(station, incomeType)})
+          </Button>
+        )}
+      </div>
+
+      {hasAbilityControls(call) && (
+        <>
+          <h4 className="sh-step">{t('step.ability')}</h4>
+          <div className="sh-ability">
+            <AbilityPanel G={G} me={me} call={call} turn={turn} names={names} selected={selected} stationPick={stationPick} moves={moves} onDone={onSpent} />
+          </div>
+        </>
+      )}
+      <div className="sh-row">
+        {hasSector(station, 'matterConverter') && (
+          <Button size="sm" disabled={turn.used.includes('matterConverter') || card === undefined}
+            onClick={() => { if (card !== undefined) moves.matterConvert(card); onSpent(); }}>{t('matterConvert')}</Button>
+        )}
+        {hasSector(station, 'xenoVault') && (
+          <Button size="sm" disabled={turn.used.includes('xenoVault') || card === undefined}
+            onClick={() => { if (card !== undefined) moves.tuck(card); onSpent(); }}>{t('tuck')}</Button>
+        )}
+        {hasSector(station, 'nanoFabricator') && (
+          <Button size="sm" disabled={turn.used.includes('nanoFabricator') || player.credits < 2}
+            onClick={() => moves.fabricate()}>{t('fabricate')}</Button>
+        )}
+      </div>
+
+    </section>
+  );
+};

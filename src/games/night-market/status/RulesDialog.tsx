@@ -3,6 +3,7 @@ import type { VendorType } from '../types';
 import { COMPLETE_RATE, NIGHTS, PARTIAL_RATE, VENDOR_ICON, VENDOR_TARGET, VENDOR_TYPES, VENDORS_PER_NIGHT } from '../constants';
 import { t } from '../messages';
 import { groupIncome } from '../scoring/scoringLogic';
+import { Button } from '@/ui';
 
 const RULE_KEYS = [
   'rules.1', 'rules.2', 'rules.3', 'rules.4', 'rules.5', 'rules.6', 'rules.8', 'rules.9', 'rules.10', 'rules.11', 'rules.7',
@@ -23,7 +24,7 @@ export const RulesDialog = () => {
 
   return (
     <>
-      <button type="button" className="nm-btn" onClick={() => ref.current?.showModal()}>📖 {t('rules')}</button>
+      <Button onClick={() => ref.current?.showModal()}>📖 {t('rules')}</Button>
       <dialog ref={ref} className="nm-dialog" aria-labelledby="nm-rules-title">
         <h2 id="nm-rules-title">{t('rules.title')}</h2>
         <ol className="nm-rules">
@@ -38,7 +39,7 @@ export const RulesDialog = () => {
           </tbody>
         </table>
         <form method="dialog">
-          <button type="submit" className="nm-primary">{t('close')}</button>
+          <Button variant="primary" type="submit">{t('close')}</Button>
         </form>
       </dialog>
     </>

@@ -3,6 +3,7 @@ import { VENDOR_ICON } from '../constants';
 import { t } from '../messages';
 import type { Stall } from '../types';
 import { MARKET } from './marketLayout';
+import { Pressable } from '@/ui';
 
 interface StallGridProps {
   readonly stalls: readonly Stall[];
@@ -33,9 +34,8 @@ export const StallGrid = ({ stalls, highlighted, fresh, undoable, names, onStall
       const s = i === null ? undefined : stalls[i];
       if (i === null || !s) return <div key={`alley-${cell}`} className="nm-alley" aria-hidden="true" />;
       return (
-        <button
+        <Pressable
           key={i}
-          type="button"
           className={stallClass(s, highlighted.has(i), fresh.has(i), undoable.has(i))}
           title={undoable.has(i) ? t('takeBack') : undefined}
           aria-label={stallLabel(i, s, names) + (undoable.has(i) ? `. ${t('takeBack')}` : '')}
@@ -44,7 +44,7 @@ export const StallGrid = ({ stalls, highlighted, fresh, undoable, names, onStall
           <span className="nm-stall-num">{i + 1}</span>
           {/* key by vendor: the icon remounts (and pops) when a vendor lands */}
           <span key={s.vendor ?? 'empty'} className="nm-stall-icon">{s.vendor ? VENDOR_ICON[s.vendor] : ''}</span>
-        </button>
+        </Pressable>
       );
     })}
   </div>

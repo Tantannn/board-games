@@ -1,0 +1,89 @@
+import { ROLE, SECTOR_BY_ID } from '../../constants';
+import { t } from '../../messages';
+import { buildCost, hasSector } from '../../sectors/sectorLogic';
+import type { BuildPayment, StarholdMoves, StarholdView } from '../../types';
+import { SectorCard } from '../cards/SectorCard';
+import { Button } from '@/ui';
+
+interface BuildPanelProps {
+  readonly G: StarholdView;
+  readonly me: string;
+  readonly selected: readonly number[];
+  readonly moves: StarholdMoves;
+  readonly onSpent: () => void;
+}
+
+type Why = 'pick' | 'wait' | 'gather' | 'limit' | 'afford' | 'ok' | 'noBuild';
+
+// Always visible: shows what the selected card costs and why it can or cannot be built right now.
+export const BuildPanel = ({ G, me, selected, moves, onSpent }: BuildPanelProps) => {
+  const player = G.players[me];
+  const stage = G.stage;
+  const turn = stage.kind === 'turn' && stage.actor === me ? stage.turn : null;
+  const index = selected[0];
+  const card = index === undefined ? undefined : G.hand[index];
+  if (!player) return null;
+
+  const cost = card === undefined ? 0 : buildCost(card, player.station);
+  const extra = selected.slice(1);
+  const coveCards = card === 'smugglersCove' ? extra : [];
+  const toPay = Math.max(0, cost - coveCards.length);
+  const freeBuild = card === 'shuttleBay';
+
+  const reason = (): Why => {
+    if (card === undefined) return 'pick';
+    if (turn === null) return 'wait';
+    if (stage.kind === 'turn' && stage.call === ROLE.starScout) return 'noBuild';
+    if (!turn.gathered) return 'gather';
+    if (turn.built >= turn.buildLimit && !freeBuild) return 'limit';
+    return player.credits < toPay ? 'afford' : 'ok';
+  };
+  const why = reason();
+  const act = (payment: BuildPayment) => {
+    if (index === undefined) return;
+    moves.build(index, payment);
+    onSpent();
+  };
+  const open = turn !== null && turn.gathered && card !== undefined && (turn.built < turn.buildLimit || freeBuild);
+
+  return (
+    <section className={`sh-panel ${turn ? 'sh-active' : ''}`}>
+      <h3>
+        {t('build.title')}
+        {turn && <span className="sh-muted"> {t('buildLimit', { built: turn.built, limit: turn.buildLimit })}</span>}
+      </h3>
+      {card !== undefined && (
+        <div className="sh-build-preview">
+          <SectorCard id={card} selected />
+          <p>{t('build.cost', { cost: toPay, credits: player.credits })}</p>
+        </div>
+      )}
+      <p className="sh-muted">{t(`build.${why}`)}</p>
+      {card === 'smugglersCove' && <p className="sh-muted">{t('build.cove')}</p>}
+      <div className="sh-row">
+        <Button variant="primary" disabled={!open || player.credits < toPay}
+          onClick={() => act({ kind: 'pay', cards: coveCards })}>
+          {t('build')}{card !== undefined && ` (${toPay})`}
+        </Button>
+        {hasSector(player.station, 'naniteScaffold') && (
+          <Button disabled={!open} onClick={() => act({ kind: 'scaffold' })}>{t('buildScaffold')}</Button>
+        )}
+        {card === 'cryoCrypt' && player.station.map((s, i) => (
+          <Button key={`${s}-${i}`} size="sm" disabled={!open}
+            onClick={() => act({ kind: 'sacrifice', sector: i })}>
+            {t('buildCrypt', { sector: t(`sector.${s}`) })}
+          </Button>
+        ))}
+      </div>
+      {turn && (
+        <div className="sh-endturn">
+          <Button variant="primary" size="lg" disabled={!turn.gathered || G.tribute !== null || turn.pending.length > 0}
+            onClick={() => moves.endTurn()}>{t('endTurn')}</Button>
+        </div>
+      )}
+      {card !== undefined && SECTOR_BY_ID[card].cost !== cost && (
+        <p className="sh-muted">{t('build.discount')}</p>
+      )}
+    </section>
+  );
+};

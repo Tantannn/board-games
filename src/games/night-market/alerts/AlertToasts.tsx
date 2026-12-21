@@ -1,6 +1,7 @@
 import { assertNever } from '@/lib';
 import { t } from '../messages';
 import type { GameAlert } from './useGameAlerts';
+import { IconButton } from '@/ui';
 
 interface AlertToastsProps {
   readonly alerts: readonly GameAlert[];
@@ -13,6 +14,9 @@ const alertText = (a: GameAlert, names: Readonly<Record<string, string>>): strin
     case 'offer':
     case 'deal':
     case 'declined':
+    case 'left':
+    case 'offline':
+    case 'online':
       return t(`alert.${a.kind}`, { name: names[a.playerId] ?? a.playerId });
     case 'place':
       return t('alert.place');
@@ -28,7 +32,7 @@ export const AlertToasts = ({ alerts, names, onDismiss }: AlertToastsProps) => (
     {alerts.map((a) => (
       <div key={a.id} className={`nm-toast nm-toast-${a.kind}`}>
         <span>{alertText(a, names)}</span>
-        <button type="button" className="nm-toast-x" aria-label={t('dismiss')} onClick={() => onDismiss(a.id)}>×</button>
+        <IconButton tone="plain" label={t('dismiss')} onClick={() => onDismiss(a.id)}>×</IconButton>
       </div>
     ))}
   </div>

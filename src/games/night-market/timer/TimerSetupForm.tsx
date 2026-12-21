@@ -1,6 +1,7 @@
+import { NumberStepper } from '@/ui';
 import { t } from '../messages';
 import type { MarketStage } from '../types';
-import { clampPhaseSec, MAX_PHASE_SEC, MIN_PHASE_SEC, parseTimer, TIMER_MODES, type TimerSettings } from './timerLogic';
+import { MAX_PHASE_SEC, MIN_PHASE_SEC, parseTimer, TIMER_MODES, type TimerSettings } from './timerLogic';
 
 interface TimerSetupFormProps {
   readonly value: unknown;
@@ -26,15 +27,10 @@ export const TimerSetupForm = ({ value, onChange }: TimerSetupFormProps) => {
         </label>
       ))}
       {timer.mode !== 'off' && STAGES.map((stage) => (
-        <label key={stage} className="nm-timer-sec">
-          {t(`timer.${stage}`)}{' '}
-          <input type="number" min={MIN_PHASE_SEC} max={MAX_PHASE_SEC} step={15} value={timer.seconds[stage]}
-            onChange={(e) => update({ ...timer, seconds: { ...timer.seconds, [stage]: Number(e.target.value) } })}
-            onBlur={(e) => update({
-              ...timer,
-              seconds: { ...timer.seconds, [stage]: clampPhaseSec(Number(e.target.value), timer.seconds[stage]) },
-            })} />
-        </label>
+        <NumberStepper key={stage} label={t(`timer.${stage}`)} value={timer.seconds[stage]}
+          min={MIN_PHASE_SEC} max={MAX_PHASE_SEC} step={15}
+          lessLabel={t('timer.less')} moreLabel={t('timer.more')}
+          onChange={(sec) => update({ ...timer, seconds: { ...timer.seconds, [stage]: sec } })} />
       ))}
     </fieldset>
   );

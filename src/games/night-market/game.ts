@@ -12,6 +12,12 @@ import type { NightMarketState, VendorType } from './types';
 
 interface RandomApi { Shuffle: <T>(deck: T[]) => T[] }
 
+// Seated players who have not quit.
+const activeIds = (G: NightMarketState, ids: readonly string[]): string[] => ids.filter((id) => !G.left.includes(id));
+
+const allDone = (G: NightMarketState, ids: readonly string[]): boolean =>
+  activeIds(G, ids).every((id) => G.ready.includes(id));
+
 const dealNight = (G: NightMarketState, random: RandomApi, ids: readonly string[]): void => {
   const nightsLeft = NIGHTS - G.night + 1;
   const free = random.Shuffle(
@@ -50,7 +56,7 @@ const advance = (G: NightMarketState, random: RandomApi, ids: readonly string[],
   G.night++;
   G.stage = 'trade';
   G.phaseEndsAt = G.night <= NIGHTS ? phaseDeadline(G.timer, 'trade', nowMs) : null;
-  if (G.night <= NIGHTS) dealNight(G, random, ids);
+  if (G.night <= NIGHTS) dealNight(G, random, activeIds(G, ids));
 };
 
 export const NightMarket: Game<NightMarketState> = {
@@ -78,6 +84,7 @@ export const NightMarket: Game<NightMarketState> = {
       placedTonight: [],
       timer,
       phaseEndsAt: phaseDeadline(timer, 'trade', Date.now()),
+      left: [],
     };
     dealNight(G, random, ctx.playOrder);
     return G;
@@ -87,18 +94,21 @@ export const NightMarket: Game<NightMarketState> = {
 
   moves: {
     proposeTrade: ({ G, playerID }, to: unknown, give: unknown, get: unknown) => {
+      if (G.left.includes(playerID)) return INVALID_MOVE;
       if (typeof to !== 'string' || !isBundle(give) || !isBundle(get)) return INVALID_MOVE;
-      if (G.stage !== 'trade' || to === playerID || !G.players[to]) return INVALID_MOVE;
+      if (G.stage !== 'trade' || to === playerID || !G.players[to] || G.left.includes(to)) return INVALID_MOVE;
       if (isEmptyBundle(give) && isEmptyBundle(get)) return INVALID_MOVE;
       if (!holds(G, playerID, give) || !holds(G, to, get)) return INVALID_MOVE;
       G.offers.push({ id: G.nextOfferId++, from: playerID, to, give, get });
     },
 
     cancelOffer: ({ G, playerID }, id: unknown) => {
+      if (G.left.includes(playerID)) return INVALID_MOVE;
       G.offers = G.offers.filter((o) => !(o.id === id && o.from === playerID));
     },
 
     respondOffer: ({ G, playerID }, id: unknown, accept: unknown) => {
+      if (G.left.includes(playerID)) return INVALID_MOVE;
       if (typeof accept !== 'boolean') return INVALID_MOVE;
       const offer = G.offers.find((o) => o.id === id && o.to === playerID);
       if (!offer) return INVALID_MOVE;
@@ -115,6 +125,7 @@ export const NightMarket: Game<NightMarketState> = {
     },
 
     placeVendor: ({ G, playerID }, stall: unknown, vendor: unknown) => {
+      if (G.left.includes(playerID)) return INVALID_MOVE;
       if (typeof stall !== 'number' || !isVendorType(vendor)) return INVALID_MOVE;
       const s = G.stalls[stall];
       const hand = G.players[playerID]?.vendors;
@@ -127,6 +138,7 @@ export const NightMarket: Game<NightMarketState> = {
     },
 
     takeBackVendor: ({ G, playerID }, stall: unknown) => {
+      if (G.left.includes(playerID)) return INVALID_MOVE;
       if (typeof stall !== 'number' || G.stage !== 'place' || !G.placedTonight.includes(stall)) return INVALID_MOVE;
       const s = G.stalls[stall];
       const hand = G.players[playerID]?.vendors;
@@ -136,15 +148,18 @@ export const NightMarket: Game<NightMarketState> = {
       G.placedTonight = G.placedTonight.filter((i) => i !== stall);
     },
 
-    toggleReady: {
+    // Idempotent (set, not toggle) so the client can safely resend a move the server dropped as stale.
+    setReady: {
       client: false,
-      move: ({ G, ctx, playerID, random }) => {
-        if (G.ready.includes(playerID)) {
+      move: ({ G, ctx, playerID, random }, ready: unknown) => {
+        if (typeof ready !== 'boolean' || G.left.includes(playerID)) return INVALID_MOVE;
+        if (!ready) {
           G.ready = G.ready.filter((p) => p !== playerID);
           return;
         }
+        if (G.ready.includes(playerID)) return;
         G.ready.push(playerID);
-        if (G.ready.length === ctx.numPlayers) advance(G, random, ctx.playOrder, Date.now());
+        if (allDone(G, ctx.playOrder)) advance(G, random, ctx.playOrder, Date.now());
       },
     },
 
@@ -158,10 +173,26 @@ export const NightMarket: Game<NightMarketState> = {
         advance(G, random, ctx.playOrder, now);
       },
     },
+
+    quit: {
+      client: false,
+      move: ({ G, ctx, playerID, random }) => {
+        if (G.left.includes(playerID)) return INVALID_MOVE;
+        G.left.push(playerID);
+        G.ready = G.ready.filter((p) => p !== playerID);
+        G.offers = G.offers.filter((o) => o.from !== playerID && o.to !== playerID);
+        G.log.push({ kind: 'left', player: playerID });
+        // The phase may have been waiting only on the quitter.
+        if (activeIds(G, ctx.playOrder).length > 0 && allDone(G, ctx.playOrder)) {
+          advance(G, random, ctx.playOrder, Date.now());
+        }
+      },
+    },
   },
 
   endIf: ({ G, ctx }) => {
-    if (G.night <= NIGHTS) return undefined;
-    return { winners: findWinners(G, ctx.playOrder) };
+    const stillIn = activeIds(G, ctx.playOrder);
+    if (G.night <= NIGHTS && stillIn.length > 0) return undefined;
+    return { winners: findWinners(G, stillIn) };
   },
 };

@@ -39,7 +39,8 @@ export type LogEvent =
   | { kind: 'dealt'; night: number; stalls: number; vendors: number }
   | { kind: 'income'; night: number; amounts: Record<string, number> }
   | { kind: 'deal'; a: string; b: string }
-  | { kind: 'declined'; from: string; to: string };
+  | { kind: 'declined'; from: string; to: string }
+  | { kind: 'left'; player: string };
 
 export interface NightMarketState {
   night: number;
@@ -58,6 +59,8 @@ export interface NightMarketState {
   timer: TimerSettings;
   /** Server epoch ms when the current phase's clock hits 0; null when the timer is off or the game is over. */
   phaseEndsAt: number | null;
+  /** Players who quit: always count as Done, get no new deals, cannot win. */
+  left: string[];
 }
 
 // Client-side signatures of the moves in game.ts.
@@ -67,6 +70,7 @@ export interface NightMarketMoves {
   respondOffer: (id: number, accept: boolean) => void;
   placeVendor: (stall: number, vendor: VendorType) => void;
   takeBackVendor: (stall: number) => void;
-  toggleReady: () => void;
+  setReady: (ready: boolean) => void;
   timeUp: () => void;
+  quit: () => void;
 }

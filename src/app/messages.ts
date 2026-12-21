@@ -4,6 +4,8 @@ const en = {
   appTitle: 'Board Games',
   game: 'Game',
   players: 'Players',
+  fewerPlayers: 'Fewer players',
+  morePlayers: 'More players',
   createRoom: 'Create room',
   creating: 'Creating…',
   createFailed: 'Could not create room',

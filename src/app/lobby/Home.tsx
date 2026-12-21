@@ -4,6 +4,7 @@ import { CATALOG, type CatalogEntry } from '@/games';
 import { failed, IDLE, PENDING, type RequestState } from './requestState';
 import { t } from '../messages';
 import { SERVER_URL } from './serverUrl';
+import { Button, NumberStepper, Select } from '@/ui';
 
 const lobby = new LobbyClient({ server: SERVER_URL });
 
@@ -43,24 +44,21 @@ export const Home = ({ onCreated }: HomeProps) => {
       <h1>{t('appTitle')}</h1>
       <section className="app-panel">
         <label>{t('game')}{' '}
-          <select value={gameId} onChange={(e) => {
+          <Select value={gameId} onChange={(e) => {
             setGameId(e.target.value);
             setSetupData(undefined);
           }}>
             {CATALOG.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}
-          </select>
+          </Select>
         </label>{' '}
         {entry && (
-          <label>{t('players')}{' '}
-            <input type="number" min={entry.minPlayers} max={entry.maxPlayers} value={numPlayers}
-              onChange={(e) => setNumPlayers(Number(e.target.value))}
-              onBlur={() => setNumPlayers(clampPlayers(numPlayers, entry))} />
-          </label>
+          <NumberStepper label={t('players')} value={numPlayers} min={entry.minPlayers} max={entry.maxPlayers}
+            lessLabel={t('fewerPlayers')} moreLabel={t('morePlayers')} onChange={setNumPlayers} />
         )}{' '}
         {SetupForm && <SetupForm value={roomSetup} onChange={setSetupData} />}
-        <button type="button" className="app-primary" disabled={request.status === 'pending'} onClick={() => void create()}>
+        <Button variant="primary" disabled={request.status === 'pending'} onClick={() => void create()}>
           {request.status === 'pending' ? t('creating') : t('createRoom')}
-        </button>
+        </Button>
         {request.status === 'error' && <p role="alert">{request.message}</p>}
       </section>
     </main>
