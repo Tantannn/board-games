@@ -32,3 +32,8 @@
 .ui-stepper-suffix { color: var(--c-muted); font-size: 0.85rem; }
 
 .ui-select { font: inherit; background: var(--c-bg); color: var(--c-text); border: 1px solid var(--c-muted); border-radius: 8px; padding: 6px 8px; }
+
+.ui-dialog { max-width: 420px; border: 0; border-radius: 12px; background: var(--c-panel); color: var(--c-text); padding: 20px 24px; }
+.ui-dialog::backdrop { background: color-mix(in srgb, var(--c-bg) 75%, transparent); }
+.ui-dialog h2 { margin-top: 0; }
+.ui-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }

@@ -14,6 +14,9 @@ const alertText = (a: GameAlert, names: Readonly<Record<string, string>>): strin
     case 'offer':
     case 'deal':
     case 'declined':
+    case 'left':
+    case 'offline':
+    case 'online':
       return t(`alert.${a.kind}`, { name: names[a.playerId] ?? a.playerId });
     case 'place':
       return t('alert.place');

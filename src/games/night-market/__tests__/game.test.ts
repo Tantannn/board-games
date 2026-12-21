@@ -145,3 +145,55 @@ describe('NightMarket take back', () => {
     expect(state().placedTonight).toEqual([]);
   });
 });
+
+describe('NightMarket quit', () => {
+  it('removes the quitter from waiting, offers and future deals', () => {
+    const { clients, state } = setup();
+    mv(clients, 0).proposeTrade('2', { stalls: [], vendors: [], coins: 100 }, { stalls: [], vendors: [], coins: 0 });
+    expect(state().offers).toHaveLength(1);
+
+    mv(clients, 2).quit();
+    expect(state().left).toEqual(['2']);
+    expect(state().offers).toHaveLength(0);
+    expect(state().log.at(-1)).toEqual({ kind: 'left', player: '2' });
+
+    // Only the two remaining players need to be Done.
+    mv(clients, 0).setReady(true);
+    mv(clients, 1).setReady(true);
+    expect(state().stage).toBe('place');
+
+    const handBefore = state().players['2']?.vendors.length;
+    mv(clients, 0).setReady(true);
+    mv(clients, 1).setReady(true);
+    expect(state().night).toBe(2);
+    expect(state().players['2']?.vendors).toHaveLength(handBefore ?? -1); // no new deal
+    expect(state().lastDraw['0']?.vendors).toHaveLength(VENDORS_PER_NIGHT);
+  });
+
+  it('advances immediately if the phase was waiting only on the quitter', () => {
+    const { clients, state } = setup();
+    mv(clients, 0).setReady(true);
+    mv(clients, 1).setReady(true);
+    mv(clients, 2).quit();
+    expect(state().stage).toBe('place');
+  });
+
+  it('ignores moves from a player who quit and blocks offers to them', () => {
+    const { clients, state } = setup();
+    mv(clients, 1).quit();
+    mv(clients, 1).setReady(true);
+    expect(state().ready).toEqual([]);
+    mv(clients, 0).proposeTrade('1', { stalls: [], vendors: [], coins: 100 }, { stalls: [], vendors: [], coins: 0 });
+    expect(state().offers).toHaveLength(0);
+  });
+
+  it('ends the game when everyone has quit, and a quitter cannot win', () => {
+    const { clients } = setup();
+    mv(clients, 0).quit();
+    mv(clients, 1).quit();
+    const gameover = () => clients[2]?.getState()?.ctx.gameover as { winners: string[] } | undefined;
+    expect(gameover()).toBeUndefined();
+    mv(clients, 2).quit();
+    expect(gameover()?.winners).toEqual([]);
+  });
+});

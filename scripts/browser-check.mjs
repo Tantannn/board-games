@@ -126,6 +126,31 @@ const scenarios = {
     check('Fit returns to full view', Math.abs((await width()) - before) < 2);
   },
 
+  async session(browser) {
+    const { matchID, seats } = await createRoom();
+    const a = await openSeat(browser, matchID, seats[0]);
+    let b = await openSeat(browser, matchID, seats[1]);
+    const toasts = (p) => p.$$eval('.nm-toast span', (els) => els.map((e) => e.textContent).join(' | '));
+    at('B closes the tab');
+    await b.browserContext().close();
+    await a.waitForSelector('.nm-badge-off', { timeout: 10_000 });
+    check('offline badge shown', true);
+    check('disconnect toast shown', (await toasts(a)).includes('disconnected'), await toasts(a));
+    at('B reopens the link');
+    b = await openSeat(browser, matchID, seats[1]);
+    await a.waitForFunction(() => !document.querySelector('.nm-badge-off'), { timeout: 10_000 });
+    check('reconnect toast shown', (await toasts(a)).includes('is back'), await toasts(a));
+    at('A quits via the confirm dialog');
+    const actions = await a.$$('.nm-status-actions > .ui-btn'); // direct children: dialogs hold buttons too
+    await actions[actions.length - 1].click();
+    await a.waitForSelector('dialog.ui-dialog[open]');
+    await a.click('dialog.ui-dialog[open] .ui-btn-primary');
+    await b.waitForFunction(() => document.body.textContent.includes('quit the game'), { timeout: 10_000 });
+    check('others are told about the quit', true);
+    check('quitter sees they left', await a.evaluate(() => document.body.textContent.includes('You left this game')));
+    await b.screenshot({ path: `${OUT}/session-quit.png` });
+  },
+
   async timer(browser) {
     const seconds = { trade: 15, place: 15 };
     const auto = await createRoom({ timer: { mode: 'advance', seconds } });

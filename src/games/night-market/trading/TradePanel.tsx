@@ -27,7 +27,7 @@ export const TradePanel = ({ G, me, names, draft, onChange, onSend }: TradePanel
         <Select value={draft.to ?? ''}
           onChange={(e) => onChange({ ...draft, to: e.target.value || null, get: emptyBundle() })}>
           <option value="">{t('choosePlayer')}</option>
-          {Object.keys(G.players).filter((id) => id !== me).map((id) => (
+          {Object.keys(G.players).filter((id) => id !== me && !G.left.includes(id)).map((id) => (
             <option key={id} value={id}>{names[id] ?? id}</option>
           ))}
         </Select>

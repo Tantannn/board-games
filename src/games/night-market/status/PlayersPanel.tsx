@@ -9,11 +9,12 @@ interface PlayersPanelProps {
   readonly G: NightMarketState;
   readonly me: string;
   readonly names: Readonly<Record<string, string>>;
+  readonly presence: Readonly<Record<string, boolean>>;
   /** Set during the trade phase: start an offer to that player. */
   readonly onTradeWith?: ((id: string) => void) | undefined;
 }
 
-export const PlayersPanel = ({ G, me, names, onTradeWith }: PlayersPanelProps) => {
+export const PlayersPanel = ({ G, me, names, presence, onTradeWith }: PlayersPanelProps) => {
   const stallCount = (id: string) => G.stalls.filter((s) => s.owner === id).length;
   const ranked = Object.entries(G.players).sort(([, a], [, b]) => b.coins - a.coins);
   const income = nightlyIncome(G.stalls, MARKET.neighbours);
@@ -23,10 +24,12 @@ export const PlayersPanel = ({ G, me, names, onTradeWith }: PlayersPanelProps) =
       <h3>{t('players')}</h3>
       <ul className="nm-players">
         {ranked.map(([id, p]) => (
-          <li key={id} className={`nm-player nm-owner-${id}`}>
+          <li key={id} className={`nm-player nm-owner-${id} ${G.left.includes(id) ? 'nm-player-left' : ''}`}>
             <span className="nm-swatch" aria-hidden="true" />
             <span className="nm-player-name">
               {names[id] ?? id} {id === me && <span className="nm-muted">{t('you')}</span>}
+              {G.left.includes(id) && <span className="nm-badge">{t('leftTag')}</span>}
+              {!G.left.includes(id) && presence[id] === false && <span className="nm-badge nm-badge-off">🔌 {t('offline')}</span>}
             </span>
             <span className="nm-muted">{t('stallsOwned', { n: stallCount(id) })}</span>
             <span className="nm-coins">
@@ -36,7 +39,7 @@ export const PlayersPanel = ({ G, me, names, onTradeWith }: PlayersPanelProps) =
             <span aria-hidden="true">{G.ready.includes(id) ? '✓' : ''}</span>
             <span className="nm-player-hand">
               <VendorMini vendors={p.vendors} />
-              {onTradeWith && id !== me && (
+              {onTradeWith && id !== me && !G.left.includes(id) && (
                 <Button size="sm" onClick={() => onTradeWith(id)}>
                   {t('tradeWith')}
                 </Button>

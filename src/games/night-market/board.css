@@ -172,3 +172,11 @@ button.nm-tag { cursor: pointer; }
 
 .nm-timer-mode { display: flex; align-items: center; gap: 8px; }
 .nm-hand .ui-btn { margin-top: 8px; }
+
+/* Session: quit / offline */
+.nm-player-left { opacity: 0.45; }
+.nm-badge { font-size: 0.7rem; padding: 1px 6px; border-radius: 999px; background: var(--c-stall); color: var(--c-muted); }
+.nm-badge-off { color: var(--c-p3); }
+.nm-toast-left, .nm-toast-offline { border-left-color: var(--c-p3); }
+.nm-toast-online { border-left-color: var(--c-p2); }
+.nm-link { color: var(--c-accent); }

@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { playChime } from '@/lib';
+import { presenceChanges, type Presence } from '../session/presenceLogic';
 import type { LogEvent, MarketStage, TradeOffer } from '../types';
 
 export type GameAlert =
-  | { readonly id: string; readonly kind: 'offer' | 'deal' | 'declined'; readonly playerId: string }
+  | { readonly id: string; readonly kind: 'offer' | 'deal' | 'declined' | 'left' | 'offline' | 'online'; readonly playerId: string }
   | { readonly id: string; readonly kind: 'place' }
   | { readonly id: string; readonly kind: 'night'; readonly night: number };
 
@@ -13,6 +14,7 @@ interface AlertSource {
   readonly night: number;
   readonly stage: MarketStage;
   readonly over: boolean;
+  readonly presence: Presence;
 }
 
 const ALERT_MS = 5000;
@@ -23,6 +25,7 @@ const PHASE_NOTES = [523, 659, 784] as const;
 const alertFromLog = (e: LogEvent, me: string, id: string): GameAlert | null => {
   if (e.kind === 'deal' && (e.a === me || e.b === me)) return { id, kind: 'deal', playerId: e.a === me ? e.b : e.a };
   if (e.kind === 'declined' && e.from === me) return { id, kind: 'declined', playerId: e.to };
+  if (e.kind === 'left' && e.player !== me) return { id, kind: 'left', playerId: e.player };
   return null;
 };
 
@@ -31,11 +34,13 @@ const phaseAlert = ({ night, stage }: AlertSource): GameAlert =>
 
 // Server state arrives over the socket; turns changes that need `me` into toasts + a chime.
 export const useGameAlerts = (src: AlertSource, me: string) => {
-  const { offers, log, night, stage, over } = src;
+  const { offers, log, night, stage, over, presence } = src;
 
   const seenOfferIds = useRef<ReadonlySet<number> | null>(null);
   const seenLogLength = useRef(log.length);
   const seenPhase = useRef(`${night}:${stage}`);
+  const seenPresence = useRef<Presence | null>(null);
+  const everOnline = useRef(new Set<string>());
 
   const [alerts, setAlerts] = useState<readonly GameAlert[]>([]);
 
@@ -56,12 +61,18 @@ export const useGameAlerts = (src: AlertSource, me: string) => {
     const phase = `${night}:${stage}`;
     const phaseChanged = phase !== seenPhase.current && !over;
     seenPhase.current = phase;
-    if (phaseChanged) fresh.push(phaseAlert({ offers, log, night, stage, over }));
+    if (phaseChanged) fresh.push(phaseAlert({ offers, log, night, stage, over, presence }));
+
+    for (const c of presenceChanges(seenPresence.current, presence, everOnline.current)) {
+      if (c.id !== me) fresh.push({ id: `presence-${c.id}-${Date.now()}`, kind: c.online ? 'online' : 'offline', playerId: c.id });
+    }
+    seenPresence.current = presence;
+    for (const [id, online] of Object.entries(presence)) if (online) everOnline.current.add(id);
 
     if (fresh.length === 0) return;
     playChime(phaseChanged ? PHASE_NOTES : TRADE_NOTES);
     setAlerts((current) => [...current, ...fresh].slice(-MAX_ALERTS));
-  }, [offers, log, night, stage, over, me]);
+  }, [offers, log, night, stage, over, presence, me]);
 
   useEffect(() => {
     if (alerts.length === 0) return undefined;

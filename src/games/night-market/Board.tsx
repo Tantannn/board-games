@@ -15,6 +15,7 @@ import { PlayersPanel } from './status/PlayersPanel';
 import { StatusBar } from './status/StatusBar';
 import { SupplyPanel } from './status/SupplyPanel';
 import { TonightPanel } from './status/TonightPanel';
+import { presenceFromMatch } from './session/presenceLogic';
 import { useReadyIntent } from './useReadyIntent';
 import type { NightMarketMoves, NightMarketState, Stall, VendorType } from './types';
 import './board.css';
@@ -29,8 +30,10 @@ const winnersText = (gameover: unknown, names: Readonly<Record<string, string>>)
 };
 
 export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardProps<NightMarketState>) => {
-  const { alerts, dismiss } = useGameAlerts(
-    { offers: G.offers, log: G.log, night: G.night, stage: G.stage, over: Boolean(ctx.gameover) },
+  const { alerts, dismiss } = useGameAlerts({
+    offers: G.offers, log: G.log, night: G.night, stage: G.stage, over: Boolean(ctx.gameover),
+    presence: presenceFromMatch(matchData),
+  },
     playerID ?? '',
   );
 
@@ -48,7 +51,9 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
   const highlighted = new Set(G.stage === 'trade' ? [...draft.give.stalls, ...draft.get.stalls] : []);
   const fresh = new Set(G.lastDraw[me]?.stalls ?? []);
   const winnerName = ctx.gameover ? winnersText(ctx.gameover, names) : null;
-  const playing = mine !== undefined && winnerName === null;
+  const presence = presenceFromMatch(matchData);
+  const iLeft = G.left.includes(me);
+  const playing = mine !== undefined && winnerName === null && !iLeft;
   const myStalls = G.stalls.filter((s) => s.owner === me);
   const undoable = new Set(G.stage === 'place' ? G.placedTonight.filter((i) => G.stalls[i]?.owner === me) : []);
 
@@ -84,7 +89,8 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
   return (
     <div className="nm-root">
       <StatusBar night={G.night} stage={G.stage} winnerName={winnerName} endsAt={G.phaseEndsAt}
-        timerMode={G.timer.mode} onTimeUp={playing ? () => moves.timeUp() : undefined} />
+        timerMode={G.timer.mode} onTimeUp={playing ? () => moves.timeUp() : undefined}
+        onQuit={playing ? () => moves.quit() : undefined} />
       <AlertToasts alerts={alerts} names={names} onDismiss={dismiss} />
 
       <main className="nm-main">
@@ -126,7 +132,13 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
             </>
           )}
 
-          <PlayersPanel G={G} me={me} names={names}
+          {iLeft && (
+            <section className="nm-panel">
+              <p>{t('youLeft')}</p>
+              <a className="nm-link" href="/">{t('backHome')}</a>
+            </section>
+          )}
+          <PlayersPanel G={G} me={me} names={names} presence={presence}
             onTradeWith={playing && G.stage === 'trade' ? (id) => setDraft({ ...emptyDraft(), to: id }) : undefined} />
           <SupplyPanel G={G} />
           <LogPanel log={G.log} names={names} />
