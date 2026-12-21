@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { CATALOG } from '@/games';
 import { ErrorBoundary } from './ErrorBoundary';
-import { Home } from './Home';
-import { Room } from './Room';
+import { Home, Room } from './lobby';
 
 const readUrl = () => {
   const q = new URLSearchParams(window.location.search);
