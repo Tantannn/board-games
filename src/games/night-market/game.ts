@@ -23,7 +23,7 @@ const dealNight = (G: NightMarketState, random: RandomApi, ids: readonly string[
     }
     G.players[id]?.vendors.push(...G.vendorBag.splice(0, VENDORS_PER_NIGHT));
   });
-  G.log.push(`Night ${G.night}: ${per} stalls and ${VENDORS_PER_NIGHT} vendors dealt each.`);
+  G.log.push({ kind: 'dealt', night: G.night, stalls: per, vendors: VENDORS_PER_NIGHT });
 };
 
 const advance = (G: NightMarketState, random: RandomApi, ids: readonly string[]): void => {
@@ -38,7 +38,7 @@ const advance = (G: NightMarketState, random: RandomApi, ids: readonly string[])
     const p = G.players[id];
     if (p) p.coins += income[id] ?? 0;
   }
-  G.log.push(`Night ${G.night} income: ${ids.map((id) => `P${id} +${income[id] ?? 0}`).join(', ')}`);
+  G.log.push({ kind: 'income', night: G.night, amounts: Object.fromEntries(ids.map((id) => [id, income[id] ?? 0])) });
   G.night++;
   G.stage = 'trade';
   if (G.night <= NIGHTS) dealNight(G, random, ids);
@@ -94,7 +94,7 @@ export const NightMarket: Game<NightMarketState> = {
       transfer(G, offer.from, offer.to, offer.give);
       transfer(G, offer.to, offer.from, offer.get);
       G.ready = G.ready.filter((p) => p !== offer.from && p !== offer.to);
-      G.log.push(`P${offer.from} and P${offer.to} made a deal.`);
+      G.log.push({ kind: 'deal', a: offer.from, b: offer.to });
     },
 
     placeVendor: ({ G, playerID }, stall: unknown, vendor: unknown) => {

@@ -32,7 +32,7 @@ src/games/                 one folder per game, flat catalog of peers
     game.ts constants.ts (MARKET_MAP) types.ts Board.tsx …
     market/                layout parser + StallGrid view
     trading/ scoring/      concepts: logic next to its UI, tests in __tests__/
-src/lib/                   generic, domain-free (log)
+src/lib/                   generic, domain-free (log, createT i18n, assertNever)
 docs/adr/                  decisions
 ```
 Layers: `app → games → lib`. A game never imports `app`. Games never import each other.
@@ -48,7 +48,8 @@ Layers: `app → games → lib`. A game never imports `app`. Games never import 
 `npm run build` · `npm start` (prod, reads `.env`) · `archlint` (personal lint gate, local only).
 
 ## Conventions: project overrides
-- **No i18n:** English-only private app; user-facing strings stay inline.
+- **i18n:** no strings in components. Each module owns `messages.ts` (`createT` from `@/lib`, typed keys);
+  game state stores events (`LogEvent`), never display text. Only `en` today; add a locale = same keys.
 - **Seat credentials in `localStorage`:** boardgame.io per-match seat secrets, not login tokens.
   Revisit at step 3 (accounts): move to HttpOnly cookie / server session.
 - **No router / query cache yet:** two screens, URL params `?game=&match=` read in `App`.

@@ -1,14 +1,21 @@
 import { VENDOR_ICON } from '../constants';
+import { t } from '../messages';
 import type { Stall } from '../types';
 import { MARKET } from './marketLayout';
 
 interface StallGridProps {
   readonly stalls: readonly Stall[];
   readonly highlighted: ReadonlySet<number>;
+  readonly names: Readonly<Record<string, string>>;
   readonly onStallClick: (i: number) => void;
 }
 
-export const StallGrid = ({ stalls, highlighted, onStallClick }: StallGridProps) => (
+const stallLabel = (i: number, s: Stall, names: Readonly<Record<string, string>>): string =>
+  t('stallLabel', { n: i + 1, block: MARKET.blockOf[i] ?? '' }) +
+  (s.owner === null ? '' : t('stallOwner', { name: names[s.owner] ?? s.owner })) +
+  (s.vendor ? t('stallVendor', { vendor: t(`vendor.${s.vendor}`) }) : '');
+
+export const StallGrid = ({ stalls, highlighted, names, onStallClick }: StallGridProps) => (
   <div className="nm-grid" style={{ gridTemplateColumns: `repeat(${MARKET.cols}, 1fr)` }}>
     {MARKET.cells.map((i, cell) => {
       const s = i === null ? undefined : stalls[i];
@@ -18,7 +25,7 @@ export const StallGrid = ({ stalls, highlighted, onStallClick }: StallGridProps)
           key={i}
           type="button"
           className={`nm-stall ${s.owner === null ? '' : `nm-owner-${s.owner}`} ${highlighted.has(i) ? 'nm-picked' : ''}`}
-          aria-label={`Stall ${i + 1}, block ${MARKET.blockOf[i]}${s.owner === null ? '' : `, player ${s.owner}`}${s.vendor ? `, ${s.vendor}` : ''}`}
+          aria-label={stallLabel(i, s, names)}
           onClick={() => onStallClick(i)}
         >
           <span className="nm-stall-num">{i + 1}</span>

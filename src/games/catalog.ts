@@ -2,7 +2,7 @@ import type { ComponentType } from 'react';
 import type { Game } from 'boardgame.io';
 import type { BoardProps } from 'boardgame.io/react';
 import { NightMarket } from './night-market';
-import { Board as NightMarketBoard } from './night-market/client';
+import { Board as NightMarketBoard, t as nightMarketT } from './night-market/client';
 
 export interface CatalogEntry {
   id: string;
@@ -17,7 +17,7 @@ export interface CatalogEntry {
 export const CATALOG: readonly CatalogEntry[] = [
   {
     id: 'night-market',
-    title: 'Night Market',
+    title: nightMarketT('title'),
     game: NightMarket as Game,
     board: NightMarketBoard as ComponentType<BoardProps>,
     minPlayers: 2,

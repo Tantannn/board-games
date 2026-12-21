@@ -1,5 +1,6 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
 import { log } from '@/lib';
+import { t } from './messages';
 
 interface ErrorBoundaryProps {
   readonly children: ReactNode;
@@ -26,10 +27,10 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     return (
       <main className="app-root">
         <section className="app-panel" role="alert">
-          <h2>Something broke.</h2>
+          <h2>{t('crashTitle')}</h2>
           <p>{this.state.error.message}</p>
           <button type="button" className="app-primary" onClick={() => window.location.reload()}>
-            Reload
+            {t('reload')}
           </button>
         </section>
       </main>

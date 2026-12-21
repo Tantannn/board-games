@@ -5,6 +5,7 @@ import { Client } from 'boardgame.io/react';
 import type { CatalogEntry } from '@/games';
 import { failed, IDLE, PENDING, type RequestState } from './requestState';
 import { loadSeat, saveSeat, type Seat } from './seat';
+import { t } from '../messages';
 import { SERVER_URL } from './serverUrl';
 
 const lobby = new LobbyClient({ server: SERVER_URL });
@@ -27,12 +28,12 @@ export const Room = ({ entry, matchID }: RoomProps) => {
     if (request.status === 'pending') return;
     setRequest(PENDING);
     try {
-      const res = await lobby.joinMatch(entry.id, matchID, { playerName: name.trim() || 'Player' });
+      const res = await lobby.joinMatch(entry.id, matchID, { playerName: name.trim() || t('defaultPlayerName') });
       const s = { playerID: res.playerID, credentials: res.playerCredentials };
       saveSeat(matchID, s);
       setSeat(s);
     } catch (e) {
-      setRequest(failed(e, 'Room full or not found'));
+      setRequest(failed(e, t('joinFailed')));
     }
   };
 
@@ -42,10 +43,10 @@ export const Room = ({ entry, matchID }: RoomProps) => {
     <main className="app-root">
       <h1>{entry.title}</h1>
       <section className="app-panel">
-        <p>Share this link with friends: <code>{window.location.href}</code></p>
-        <label>Your name <input value={name} onChange={(e) => setName(e.target.value)} /></label>{' '}
+        <p>{t('shareLink')} <code>{window.location.href}</code></p>
+        <label>{t('yourName')} <input value={name} onChange={(e) => setName(e.target.value)} /></label>{' '}
         <button type="button" className="app-primary" disabled={request.status === 'pending'} onClick={() => void join()}>
-          {request.status === 'pending' ? 'Joining…' : 'Join'}
+          {request.status === 'pending' ? t('joining') : t('join')}
         </button>
         {request.status === 'error' && <p role="alert">{request.message}</p>}
       </section>

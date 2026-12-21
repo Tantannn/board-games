@@ -1,4 +1,5 @@
 import { VENDOR_ICON } from '../constants';
+import { t } from '../messages';
 import type { Bundle, TradeOffer } from '../types';
 
 interface OffersListProps {
@@ -11,11 +12,11 @@ interface OffersListProps {
 
 const describe = (b: Bundle): string => {
   const parts = [
-    b.stalls.length ? `stalls ${b.stalls.map((s) => s + 1).join(',')}` : '',
+    b.stalls.length ? t('bundleStalls', { list: b.stalls.map((s) => s + 1).join(',') }) : '',
     b.vendors.map((v) => VENDOR_ICON[v]).join(''),
-    b.coins ? `${b.coins} coins` : '',
+    b.coins ? t('bundleCoins', { n: b.coins }) : '',
   ].filter(Boolean);
-  return parts.join(' + ') || 'nothing';
+  return parts.join(' + ') || t('nothing');
 };
 
 export const OffersList = ({ offers, me, names, onRespond, onCancel }: OffersListProps) => {
@@ -23,20 +24,20 @@ export const OffersList = ({ offers, me, names, onRespond, onCancel }: OffersLis
 
   return (
     <section className="nm-panel">
-      <h3>Offers</h3>
-      {relevant.length === 0 && <p className="nm-muted">No open offers.</p>}
+      <h3>{t('offers')}</h3>
+      {relevant.length === 0 && <p className="nm-muted">{t('noOffers')}</p>}
       {relevant.map((o) => (
         <div key={o.id} className="nm-offer">
           <p>
-            <b>{names[o.from]}</b> gives {describe(o.give)} ⇄ <b>{names[o.to]}</b> gives {describe(o.get)}
+            {t('offerLine', { from: names[o.from] ?? o.from, give: describe(o.give), to: names[o.to] ?? o.to, get: describe(o.get) })}
           </p>
           {o.to === me ? (
             <>
-              <button type="button" onClick={() => onRespond(o.id, true)}>Accept</button>
-              <button type="button" onClick={() => onRespond(o.id, false)}>Decline</button>
+              <button type="button" onClick={() => onRespond(o.id, true)}>{t('accept')}</button>
+              <button type="button" onClick={() => onRespond(o.id, false)}>{t('decline')}</button>
             </>
           ) : (
-            <button type="button" onClick={() => onCancel(o.id)}>Cancel</button>
+            <button type="button" onClick={() => onCancel(o.id)}>{t('cancel')}</button>
           )}
         </div>
       ))}

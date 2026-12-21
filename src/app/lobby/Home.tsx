@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { LobbyClient } from 'boardgame.io/client';
 import { CATALOG, type CatalogEntry } from '@/games';
 import { failed, IDLE, PENDING, type RequestState } from './requestState';
+import { t } from '../messages';
 import { SERVER_URL } from './serverUrl';
 
 const lobby = new LobbyClient({ server: SERVER_URL });
@@ -27,28 +28,28 @@ export const Home = ({ onCreated }: HomeProps) => {
       const { matchID } = await lobby.createMatch(entry.id, { numPlayers: clampPlayers(numPlayers, entry) });
       onCreated(entry.id, matchID);
     } catch (e) {
-      setRequest(failed(e, 'Could not create room'));
+      setRequest(failed(e, t('createFailed')));
     }
   };
 
   return (
     <main className="app-root">
-      <h1>Board Games</h1>
+      <h1>{t('appTitle')}</h1>
       <section className="app-panel">
-        <label>Game{' '}
+        <label>{t('game')}{' '}
           <select value={gameId} onChange={(e) => setGameId(e.target.value)}>
             {CATALOG.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}
           </select>
         </label>{' '}
         {entry && (
-          <label>Players{' '}
+          <label>{t('players')}{' '}
             <input type="number" min={entry.minPlayers} max={entry.maxPlayers} value={numPlayers}
               onChange={(e) => setNumPlayers(Number(e.target.value))}
               onBlur={() => setNumPlayers(clampPlayers(numPlayers, entry))} />
           </label>
         )}{' '}
         <button type="button" className="app-primary" disabled={request.status === 'pending'} onClick={() => void create()}>
-          {request.status === 'pending' ? 'Creating…' : 'Create room'}
+          {request.status === 'pending' ? t('creating') : t('createRoom')}
         </button>
         {request.status === 'error' && <p role="alert">{request.message}</p>}
       </section>

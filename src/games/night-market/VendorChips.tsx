@@ -1,4 +1,5 @@
 import { VENDOR_ICON, VENDOR_TARGET } from './constants';
+import { t } from './messages';
 import type { VendorType } from './types';
 
 interface VendorChipsProps {
@@ -9,14 +10,15 @@ interface VendorChipsProps {
 
 export const VendorChips = ({ vendors, selectedAt = null, onPick }: VendorChipsProps) => (
   <div className="nm-chips">
-    {vendors.length === 0 && <span className="nm-muted">none</span>}
+    {vendors.length === 0 && <span className="nm-muted">{t('none')}</span>}
     {vendors.map((v, at) => (
       <button
         key={`${v}-${at}`}
         type="button"
         className={`nm-chip ${selectedAt === at ? 'nm-chip-on' : ''}`}
         disabled={!onPick}
-        title={`${v} (set of ${VENDOR_TARGET[v]})`}
+        title={t('vendorTitle', { vendor: t(`vendor.${v}`), size: VENDOR_TARGET[v] })}
+        aria-label={t('vendorTitle', { vendor: t(`vendor.${v}`), size: VENDOR_TARGET[v] })}
         onClick={() => onPick?.(at)}
       >
         {VENDOR_ICON[v]}
