@@ -38,10 +38,13 @@ export const incomeTypeOf = (role: RoleId): SectorType | null =>
 export const incomeCount = (station: readonly SectorId[], type: SectorType): number =>
   station.filter((s) => sectorType(s) === type || s === 'omniRelay').length;
 
+/** Printed cost, +1 for a Holo-Designer gold token (counts for Rank 8 prices as well as scoring). */
+export const upgradedCost = (id: SectorId, marks: readonly SectorId[]): number => baseCost(id) + (marks.includes(id) ? 1 : 0);
+
 /** Warmonger price: cost - 1, +1 when a Deflector Grid guards the other sectors. */
-export const destroyCost = (station: readonly SectorId[], index: number): number => {
+export const destroyCost = (station: readonly SectorId[], index: number, marks: readonly SectorId[] = []): number => {
   const target = station[index];
   if (target === undefined) return Infinity;
   const guarded = target !== 'deflectorGrid' && hasSector(station, 'deflectorGrid') ? 1 : 0;
-  return Math.max(0, baseCost(target) - 1) + guarded;
+  return Math.max(0, upgradedCost(target, marks) - 1) + guarded;
 };

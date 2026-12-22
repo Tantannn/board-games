@@ -1,21 +1,24 @@
 import { INVALID_MOVE } from 'boardgame.io/core';
 import {
-  HOLO_MAX_MARKS, ROLE, SECTOR_BY_ID, slotOf, STAR_SCOUT_GAIN, TRIBUTE_AMOUNT,
+  HOLO_MAX_MARKS, ROLE, SECTOR_BY_ID, slotOf, STAR_SCOUT_GAIN, TRIBUTE_AMOUNT, type SectorId,
 } from '../constants';
 import { activeSeats, draw, settleTribute } from '../flow/flow';
 import { isComplete } from '../sectors/sectorLogic';
 import type { StarholdState } from '../types';
-import { canUse, inDeck, isIndex, isIndexList, isRole, myTurn, removeAt, serverMove } from './guards';
+import { canUse, dropMark, inDeck, isIndex, isIndexList, isRole, myTurn, removeAt, serverMove, shielded } from './guards';
 
 
 const liveOther = (G: StarholdState, seats: readonly string[], me: string, target: unknown): target is string =>
   typeof target === 'string' && target !== me && activeSeats(G, seats).includes(target);
 
 /** Envoy price: the cost gap if the sector taken is dearer, +1 behind a Deflector Grid. */
-export const exchangeCost = (mine: string, theirs: string, theirStation: readonly string[]): number => {
-  const cost = (id: string) => SECTOR_BY_ID[id as keyof typeof SECTOR_BY_ID].cost;
+export const exchangeCost = (
+  mine: string, theirs: string, theirStation: readonly string[],
+  myMarks: readonly string[] = [], theirMarks: readonly string[] = [],
+): number => {
+  const cost = (id: string, marks: readonly string[]) => SECTOR_BY_ID[id as keyof typeof SECTOR_BY_ID].cost + (marks.includes(id) ? 1 : 0);
   const guard = theirs !== 'deflectorGrid' && theirStation.includes('deflectorGrid') ? 1 : 0;
-  return Math.max(0, cost(theirs) - cost(mine)) + guard;
+  return Math.max(0, cost(theirs, theirMarks) - cost(mine, myMarks)) + guard;
 };
 
 export const expansionMoves = {
@@ -119,12 +122,21 @@ export const expansionMoves = {
     const mine = me.station[mineIndex];
     const theirs = them.station[theirIndex];
     if (!mine || !theirs || mine === 'bunkerVault' || theirs === 'bunkerVault' || isComplete(them.station, G.goal)) return INVALID_MOVE;
-    const price = exchangeCost(mine, theirs, them.station);
+    if (shielded(G, target)) return INVALID_MOVE;
+    // Neither player may end up with two sectors of the same name (unless they own a 3D Megaprinter).
+    const clash = (station: readonly SectorId[], leaving: SectorId, arriving: SectorId) => {
+      const rest = station.filter((_, i) => i !== station.indexOf(leaving));
+      return rest.includes(arriving) && !rest.includes('megaprinter');
+    };
+    if (clash(me.station, mine, theirs) || clash(them.station, theirs, mine)) return INVALID_MOVE;
+    const price = exchangeCost(mine, theirs, them.station, me.marks, them.marks);
     if (me.credits < price) return INVALID_MOVE;
     me.credits -= price;
     them.credits += price;
     me.station[mineIndex] = theirs;
     them.station[theirIndex] = mine;
+    dropMark(G, playerID, mine);
+    dropMark(G, target, theirs);
     t.turn.used.push('ability');
     G.log.push({ kind: 'exchanged', player: playerID, target, mine, theirs, paid: price });
   }),

@@ -6,6 +6,7 @@ import type { LogEvent, MarketStage, TradeOffer } from '../types';
 export type GameAlert =
   | { readonly id: string; readonly kind: 'offer' | 'deal' | 'declined' | 'left' | 'offline' | 'online'; readonly playerId: string }
   | { readonly id: string; readonly kind: 'place' }
+  | { readonly id: string; readonly kind: 'draw' }
   | { readonly id: string; readonly kind: 'night'; readonly night: number };
 
 interface AlertSource {
@@ -13,6 +14,8 @@ interface AlertSource {
   readonly log: readonly LogEvent[];
   readonly night: number;
   readonly stage: MarketStage;
+  /** Whose turn it is to build, in the place stage. */
+  readonly builder: string | null;
   readonly over: boolean;
   readonly presence: Presence;
 }
@@ -29,23 +32,28 @@ const alertFromLog = (e: LogEvent, me: string, id: string): GameAlert | null => 
   return null;
 };
 
-const phaseAlert = ({ night, stage }: AlertSource): GameAlert =>
-  stage === 'place' ? { id: `place-${night}`, kind: 'place' } : { id: `night-${night}`, kind: 'night', night };
+// Only the moments that need me: new deeds to choose from, and my turn to build.
+const phaseAlert = ({ night, stage, builder }: AlertSource, me: string): GameAlert | null => {
+  if (stage === 'claim') return { id: `night-${night}`, kind: 'night', night };
+  if (stage === 'place' && builder === me) return { id: `place-${night}`, kind: 'place' };
+  if (stage === 'draw' && builder === me) return { id: `draw-${night}`, kind: 'draw' };
+  return null;
+};
 
 // Server state arrives over the socket; turns changes that need `me` into toasts + a chime.
 export const useGameAlerts = (src: AlertSource, me: string) => {
-  const { offers, log, night, stage, over, presence } = src;
+  const { offers, log, night, stage, builder, over, presence } = src;
 
   const seenOfferIds = useRef<ReadonlySet<number> | null>(null);
   const seenLogLength = useRef(log.length);
-  const seenPhase = useRef(`${night}:${stage}`);
+  const seenPhase = useRef(`${night}:${stage}:${builder ?? ''}`);
   const seenPresence = useRef<Presence | null>(null);
   const everOnline = useRef(new Set<string>());
 
   const [alerts, setAlerts] = useState<readonly GameAlert[]>([]);
 
   useEffect(() => {
-    const incoming = offers.filter((o) => o.to === me);
+    const incoming = offers.filter((o) => o.to === me || (o.to === null && o.from !== me));
     const prev = seenOfferIds.current;
     const fresh: GameAlert[] = prev === null ? [] : incoming
       .filter((o) => !prev.has(o.id))
@@ -58,10 +66,11 @@ export const useGameAlerts = (src: AlertSource, me: string) => {
     });
     seenLogLength.current = log.length;
 
-    const phase = `${night}:${stage}`;
+    const phase = `${night}:${stage}:${builder ?? ''}`;
     const phaseChanged = phase !== seenPhase.current && !over;
     seenPhase.current = phase;
-    if (phaseChanged) fresh.push(phaseAlert({ offers, log, night, stage, over, presence }));
+    const phaseToast = phaseChanged ? phaseAlert({ offers, log, night, stage, builder, over, presence }, me) : null;
+    if (phaseToast) fresh.push(phaseToast);
 
     for (const c of presenceChanges(seenPresence.current, presence, everOnline.current)) {
       if (c.id !== me) fresh.push({ id: `presence-${c.id}-${Date.now()}`, kind: c.online ? 'online' : 'offline', playerId: c.id });
@@ -70,9 +79,9 @@ export const useGameAlerts = (src: AlertSource, me: string) => {
     for (const [id, online] of Object.entries(presence)) if (online) everOnline.current.add(id);
 
     if (fresh.length === 0) return;
-    playChime(phaseChanged ? PHASE_NOTES : TRADE_NOTES);
+    playChime(phaseToast ? PHASE_NOTES : TRADE_NOTES);
     setAlerts((current) => [...current, ...fresh].slice(-MAX_ALERTS));
-  }, [offers, log, night, stage, over, presence, me]);
+  }, [offers, log, night, stage, builder, over, presence, me]);
 
   useEffect(() => {
     if (alerts.length === 0) return undefined;

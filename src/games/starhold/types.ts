@@ -9,6 +9,8 @@ export interface PlayerState {
   tucked: number;
   /** Holo-Designer upgrades: sectors worth +1 point each while they stay in the station. */
   marks: SectorId[];
+  /** Round in which Anomaly Zone was built (it is not wild if built in the final round). */
+  anomalyRound: number | null;
 }
 
 export type OncePerTurn = 'income' | 'ability' | 'matterConverter' | 'xenoVault' | 'nanoFabricator';

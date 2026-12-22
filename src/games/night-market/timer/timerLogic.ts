@@ -13,7 +13,7 @@ export const MAX_PHASE_SEC = 900;
 /** Server accepts "time's up" this early, to absorb client/server clock drift. */
 export const TIME_UP_SKEW_MS = 2000;
 
-export const DEFAULT_TIMER: TimerSettings = { mode: 'off', seconds: { trade: 180, place: 60 } };
+export const DEFAULT_TIMER: TimerSettings = { mode: 'off', seconds: { claim: 45, draw: 20, trade: 180, place: 60 } };
 
 export const clampPhaseSec = (n: unknown, fallback: number): number =>
   typeof n === 'number' && Number.isFinite(n)
@@ -31,6 +31,8 @@ export const parseTimer = (setupData: unknown): TimerSettings => {
   return {
     mode: timer.mode,
     seconds: {
+      claim: clampPhaseSec(seconds.claim, DEFAULT_TIMER.seconds.claim),
+      draw: clampPhaseSec(seconds.draw, DEFAULT_TIMER.seconds.draw),
       trade: clampPhaseSec(seconds.trade, DEFAULT_TIMER.seconds.trade),
       place: clampPhaseSec(seconds.place, DEFAULT_TIMER.seconds.place),
     },

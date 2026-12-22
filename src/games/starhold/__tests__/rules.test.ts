@@ -2,12 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { SECTORS, SECTOR_BY_ID, stationGoal } from '../constants';
 import { draftSteps, faceUpCount, pickOptions, planDraft, rolesPerPlayer } from '../draft/draftLogic';
 import { pickWinners, scoreStation, type ScoreInput } from '../scoring/scoringLogic';
+import { exchangeCost } from '../moves/expansionMoves';
 import {
   buildCost, checkBuildable, destroyCost, incomeCount, isComplete, stationSize,
 } from '../sectors/sectorLogic';
 
 const input = (over: Partial<ScoreInput>): ScoreInput => ({
-  station: [], hand: [], credits: 0, tucked: 0, hasChip: false, finishRank: null, marks: [], goal: 8, ...over,
+  station: [], hand: [], credits: 0, tucked: 0, hasChip: false, finishRank: null, marks: [], goal: 8, anomalyWild: true, ...over,
 });
 
 describe('deck data', () => {
@@ -130,5 +131,19 @@ describe('scoring', () => {
     expect(stationGoal(4)).toBe(7);
     expect(stationGoal(3)).toBe(8);
     expect(stationGoal(2)).toBe(8);
+  });
+});
+
+describe('CSV rule audit', () => {
+  it('Anomaly Zone is not wild when built in the final round', () => {
+    const station = ['coreSpire', 'bioLab', 'cantina', 'sensorArray', 'anomalyZone'] as const;
+    expect(scoreStation(input({ station: [...station] })).spectrum).toBe(3);
+    expect(scoreStation(input({ station: [...station], anomalyWild: false })).spectrum).toBe(0);
+  });
+
+  it('Holo-Designer gold raises the Rank 8 prices', () => {
+    expect(destroyCost(['coreSpire'], 0, ['coreSpire'])).toBe(5);
+    expect(exchangeCost('cantina', 'bioLab', ['bioLab'], [], ['bioLab'])).toBe(2);
+    expect(exchangeCost('cantina', 'coreSpire', ['coreSpire'], ['cantina'], [])).toBe(3);
   });
 });

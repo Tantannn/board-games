@@ -51,9 +51,9 @@ const post = (path, body) => fetch(BASE + path, {
 }).then((r) => r.json());
 
 const createRoom = async (setupData) => {
-  const { matchID } = await post('/games/night-market/create', { numPlayers: 2, setupData });
+  const { matchID } = await post('/games/night-market/create', { numPlayers: 3, setupData });
   const seats = [];
-  for (const playerName of ['An', 'Binh']) seats.push(await post(`/games/night-market/${matchID}/join`, { playerName }));
+  for (const playerName of ['An', 'Binh', 'Cuong']) seats.push(await post(`/games/night-market/${matchID}/join`, { playerName }));
   return { matchID, seats };
 };
 
@@ -80,29 +80,53 @@ const scenarios = {
     }
   },
 
-  async placeAndUndo(browser) {
+  async claimTradeBuild(browser) {
     const { matchID, seats } = await createRoom();
-    const [a, b] = [await openSeat(browser, matchID, seats[0]), await openSeat(browser, matchID, seats[1])];
-    at('both click Done');
-    for (const p of [a, b]) await p.$eval('.nm-hand .ui-btn-primary', (el) => el.click());
-    at('wait for Place phase');
-    await a.waitForFunction(() => document.querySelector('.nm-phase-on')?.textContent === 'Place');
-    const toast = await a.$$eval('.nm-toast span', (els) => els.map((e) => e.textContent).join(' | '));
-    check('place-phase toast shown', toast.includes('Place'), toast);
-    const handCount = () => a.$$eval('.nm-hand .nm-card-count', (els) => els.reduce((n, e) => n + Number(e.textContent.slice(1)), 0));
+    const pages = [];
+    for (const seat of seats) pages.push(await openSeat(browser, matchID, seat));
+    at('everyone picks deeds and confirms');
+    for (const p of pages) {
+      const tags = await p.$$('.nm-tag');
+      for (const tag of tags) {
+        await tag.click();
+        if (await p.$('.nm-panel .ui-btn-primary:not([disabled])')) break;
+      }
+      await p.click('.nm-panel .ui-btn-primary');
+    }
+    at('draw tiles in turn');
+    await pages[0].waitForFunction(() => document.querySelector('.nm-phase-on')?.textContent === 'Draw');
+    for (let n = 0; n < pages.length; n++) {
+      for (const p of pages) {
+        if (await p.$('.nm-draw-btn')) await p.$eval('.nm-draw-btn', (el) => el.click());
+      }
+      await new Promise((r) => setTimeout(r, 400));
+    }
+    at('wait for Trade phase');
+    await pages[0].waitForFunction(() => document.querySelector('.nm-phase-on')?.textContent === 'Trade');
+    check('plots revealed after everyone claims', (await pages[0].$$('.nm-owned')).length > 0);
+    at('all click Done trading');
+    for (const p of pages) {
+      await p.waitForFunction(() => document.querySelector('.nm-phase-on')?.textContent === 'Trade');
+      await p.waitForSelector('.nm-hand .ui-btn-primary');
+      await p.$eval('.nm-hand .ui-btn-primary', (el) => el.click());
+    }
+    await pages[0].waitForFunction(() => document.querySelector('.nm-phase-on')?.textContent === 'Build');
+    let builder = null;
+    for (let tries = 0; tries < 30 && !builder; tries++) {
+      for (const p of pages) if (await p.$('.nm-hand .nm-card:not([disabled])')) builder = p;
+      if (!builder) await new Promise((r) => setTimeout(r, 100));
+    }
+    check('exactly one builder can pick tiles', builder !== null);
+    const handCount = () => builder.$$eval('.nm-hand .nm-card-count', (els) => els.reduce((n, e) => n + Number(e.textContent.slice(1)), 0));
     const before = await handCount();
-    at('pick a card');
-    await a.click('.nm-hand .nm-card');
-    const mine = await a.$$('.nm-stall.nm-owner-0');
-    const emptyAt = await a.$$eval('.nm-stall.nm-owner-0', (els) => els.findIndex((e) => !e.querySelector('.nm-stall-icon').textContent));
-    at(`click own empty stall (index ${emptyAt})`);
+    await builder.click('.nm-hand .nm-card');
+    const mine = await builder.$$('.nm-stall.nm-fresh');
+    const emptyAt = await builder.$$eval('.nm-stall.nm-fresh', (els) => els.findIndex((e) => !e.querySelector('.nm-stall-icon').textContent));
     await mine[emptyAt].click();
-    await a.waitForSelector('.nm-undoable');
-    check('placing removes a card from hand', (await handCount()) === before - 1);
-    at('take back');
-    await a.click('.nm-undoable');
-    await a.waitForFunction(() => !document.querySelector('.nm-undoable'));
-    check('take back returns the card', (await handCount()) === before);
+    await new Promise((r) => setTimeout(r, 300));
+    check('placing removes a tile from hand', (await handCount()) === before - 1);
+    check('no undo', (await builder.$('.nm-undoable')) === null);
+    await builder.screenshot({ path: `${OUT}/build.png` });
   },
 
   async zoom(browser) {
@@ -130,6 +154,7 @@ const scenarios = {
     const { matchID, seats } = await createRoom();
     const a = await openSeat(browser, matchID, seats[0]);
     let b = await openSeat(browser, matchID, seats[1]);
+    await openSeat(browser, matchID, seats[2]); // stays online so only B toggles the offline badge
     const toasts = (p) => p.$$eval('.nm-toast span', (els) => els.map((e) => e.textContent).join(' | '));
     at('B closes the tab');
     await b.browserContext().close();
@@ -152,13 +177,13 @@ const scenarios = {
   },
 
   async timer(browser) {
-    const seconds = { trade: 15, place: 15 };
+    const seconds = { claim: 15, draw: 15, trade: 15, place: 15 };
     const auto = await createRoom({ timer: { mode: 'advance', seconds } });
     const over = await createRoom({ timer: { mode: 'overtime', seconds } });
     const [a, o] = [await openSeat(browser, auto.matchID, auto.seats[0]), await openSeat(browser, over.matchID, over.seats[0])];
     await new Promise((r) => setTimeout(r, 18_000));
     const phase = await a.$eval('.nm-phase-on', (e) => e.textContent);
-    check('auto timer ends the trade phase', phase === 'Place', phase);
+    check('auto timer ends the claim phase', phase === 'Draw', phase);
     const clock = await o.$eval('.nm-clock', (e) => e.textContent);
     check('overtime clock goes below zero', clock.includes('-'), clock);
     await o.screenshot({ path: `${OUT}/overtime.png`, clip: { x: 0, y: 0, width: 1366, height: 60 } });

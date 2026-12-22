@@ -1,11 +1,11 @@
 import { t } from '../messages';
-import type { NightMarketState } from '../types';
-import { emptyBundle, emptyDraft, type TradeDraft } from './draftLogic';
+import type { NightMarketView } from '../types';
+import { emptyBundle, emptyDraft, OPEN, type TradeDraft } from './draftLogic';
 import { OfferSide } from './OfferSide';
 import { Button, Select } from '@/ui';
 
 interface TradePanelProps {
-  readonly G: NightMarketState;
+  readonly G: NightMarketView;
   readonly me: string;
   readonly names: Readonly<Record<string, string>>;
   readonly draft: TradeDraft;
@@ -15,7 +15,8 @@ interface TradePanelProps {
 
 export const TradePanel = ({ G, me, names, draft, onChange, onSend }: TradePanelProps) => {
   const mine = G.players[me];
-  const theirs = draft.to === null ? undefined : G.players[draft.to];
+  const open = draft.to === OPEN;
+  const theirs = draft.to === null || open ? undefined : G.players[draft.to];
 
   if (!mine) return null;
 
@@ -27,20 +28,21 @@ export const TradePanel = ({ G, me, names, draft, onChange, onSend }: TradePanel
         <Select value={draft.to ?? ''}
           onChange={(e) => onChange({ ...draft, to: e.target.value || null, get: emptyBundle() })}>
           <option value="">{t('choosePlayer')}</option>
+          <option value={OPEN}>{t('everyone')}</option>
           {Object.keys(G.players).filter((id) => id !== me && !G.left.includes(id)).map((id) => (
             <option key={id} value={id}>{names[id] ?? id}</option>
           ))}
         </Select>
       </label>
 
-      {draft.to === null || !theirs ? (
+      {draft.to === null || (!theirs && !open) ? (
         <p className="nm-muted">{t('chooseFirst')}</p>
       ) : (
         <>
-          <OfferSide tone="give" title={t('giveTitle')} bundle={draft.give} hand={mine.vendors} maxCoins={mine.coins}
+          <OfferSide tone="give" title={t('giveTitle')} bundle={draft.give} hand={mine.vendors} maxCoins={mine.coins ?? undefined}
             onChange={(give) => onChange({ ...draft, give })} />
-          <OfferSide tone="get" title={t('getTitle', { name: names[draft.to] ?? draft.to })} bundle={draft.get}
-            hand={theirs.vendors} maxCoins={theirs.coins} onChange={(get) => onChange({ ...draft, get })} />
+          <OfferSide tone="get" title={open ? t('getTitleOpen') : t('getTitle', { name: names[draft.to] ?? draft.to })} bundle={draft.get}
+            hand={theirs?.vendors ?? []} maxCoins={undefined} onChange={(get) => onChange({ ...draft, get })} />
           <div className="nm-actions">
             <Button variant="primary" onClick={onSend}>{t('sendOffer')}</Button>
             <Button onClick={() => onChange(emptyDraft())}>{t('clearOffer')}</Button>

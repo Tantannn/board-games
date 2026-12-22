@@ -8,8 +8,8 @@ describe('parseTimer', () => {
   });
 
   it('keeps valid settings and clamps seconds', () => {
-    expect(parseTimer({ timer: { mode: 'advance', seconds: { trade: 5, place: 99999 } } }))
-      .toEqual({ mode: 'advance', seconds: { trade: 15, place: 900 } });
+    expect(parseTimer({ timer: { mode: 'advance', seconds: { claim: 1, draw: 1, trade: 5, place: 99999 } } }))
+      .toEqual({ mode: 'advance', seconds: { claim: 15, draw: 15, trade: 15, place: 900 } });
   });
 
   it('fills missing seconds with defaults', () => {
@@ -20,7 +20,7 @@ describe('parseTimer', () => {
 describe('phaseDeadline', () => {
   it('is null when off, now + seconds otherwise', () => {
     expect(phaseDeadline(DEFAULT_TIMER, 'trade', 1000)).toBeNull();
-    expect(phaseDeadline({ mode: 'advance', seconds: { trade: 60, place: 30 } }, 'place', 1000)).toBe(31_000);
+    expect(phaseDeadline({ mode: 'advance', seconds: { claim: 20, draw: 20, trade: 60, place: 30 } }, 'place', 1000)).toBe(31_000);
   });
 });
 

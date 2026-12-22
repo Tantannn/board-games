@@ -20,6 +20,8 @@ const alertText = (a: GameAlert, names: Readonly<Record<string, string>>): strin
       return t(`alert.${a.kind}`, { name: names[a.playerId] ?? a.playerId });
     case 'place':
       return t('alert.place');
+    case 'draw':
+      return t('alert.draw');
     case 'night':
       return t('alert.night', { night: a.night });
     default:

@@ -99,6 +99,16 @@ button.cv-tile { cursor: pointer; }
 .cv-badge { font-size: 0.75rem; padding: 1px 7px; border-radius: 999px; background: var(--c-stall); white-space: nowrap; }
 
 @media (max-width: 800px) {
-  .cv-main { grid-template-columns: 1fr; overflow-y: auto; }
-  .cv-col { overflow: visible; }
+  .cv-main { grid-template-columns: 1fr; grid-auto-rows: max-content; overflow-y: auto; }
+  /* Columns stop scrolling on their own, so their children must not shrink into each other. */
+  .cv-col { overflow: visible; min-height: auto; }
+  .cv-col > * { flex: none; }
+  .cv-status { gap: 8px 12px; padding: 6px 12px; }
+  .cv-tip { min-height: 5rem; }
+  .cv-log { max-height: 280px; }
+  .cv-tile { padding: 6px 10px; }
+  .cv-seal { width: 3rem; height: 3rem; }
+  .cv-rules { max-width: calc(100vw - 24px); }
+  .cv-flow-step { max-width: none; }
+  .cv-rule-table td { padding: 4px 3px; font-size: 0.82rem; }
 }

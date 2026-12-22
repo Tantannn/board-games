@@ -12,7 +12,8 @@ interface OfferSideProps {
   readonly bundle: Bundle;
   /** Full hand of the player this side takes cards from. */
   readonly hand: readonly VendorType[];
-  readonly maxCoins: number;
+  /** undefined = the other player's coins are secret. */
+  readonly maxCoins: number | undefined;
   readonly onChange: (b: Bundle) => void;
 }
 

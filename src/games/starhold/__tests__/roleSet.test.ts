@@ -81,7 +81,7 @@ describe('expansion rules', () => {
   });
 
   it('Holo-Designer marks score +1 each only while the sector stays', () => {
-    const base = { hand: [], credits: 0, tucked: 0, hasChip: false, finishRank: null, goal: 7 } as const;
+    const base = { hand: [], credits: 0, tucked: 0, hasChip: false, finishRank: null, goal: 7, anomalyWild: true } as const;
     expect(scoreStation({ ...base, station: ['cantina', 'bioLab'], marks: ['cantina', 'bioLab'] }).upgrades).toBe(2);
     expect(scoreStation({ ...base, station: ['cantina'], marks: ['cantina', 'bioLab'] }).upgrades).toBe(1);
   });

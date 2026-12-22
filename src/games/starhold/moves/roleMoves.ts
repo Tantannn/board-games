@@ -3,16 +3,12 @@ import { ROLE, slotOf } from '../constants';
 import { activeSeats, draw } from '../flow/flow';
 import { destroyCost, hasSector, isComplete } from '../sectors/sectorLogic';
 import type { StarholdState } from '../types';
-import { canUse, inDeck, isIndex, isIndexList, isRole, myTurn, removeAt, serverMove } from './guards';
+import { canUse, dropMark, inDeck, isIndex, isIndexList, isRole, myTurn, removeAt, serverMove, shielded } from './guards';
 
 const sectorOf = (G: StarholdState, target: unknown, index: unknown) => {
   const station = typeof target === 'string' ? G.players[target]?.station : undefined;
   return station && isIndex(index, station.length) ? station : null;
 };
-
-// Aegis Tech shields its holder's sectors, unless that role was eliminated this round.
-const shielded = (G: StarholdState, target: string): boolean =>
-  (G.picks[target] ?? []).includes(ROLE.aegisTech) && G.eliminated !== ROLE.aegisTech;
 
 export const roleMoves = {
   eliminate: serverMove(({ G, playerID }, role) => {
@@ -67,10 +63,11 @@ export const roleMoves = {
     const sector = station[index];
     if (!sector || sector === 'bunkerVault' || isComplete(station, G.goal)) return INVALID_MOVE;
     if (target !== playerID && shielded(G, target)) return INVALID_MOVE;
-    const cost = destroyCost(station, index);
+    const cost = destroyCost(station, index, G.players[target]?.marks);
     if (me.credits < cost) return INVALID_MOVE;
     me.credits -= cost;
     removeAt(station, [index]);
+    dropMark(G, target, sector);
     G.discard.push(sector);
     t.turn.used.push('ability');
     G.log.push({ kind: 'destroyed', by: playerID, target, sector, via: 'warmonger' });
@@ -87,6 +84,7 @@ export const roleMoves = {
       return INVALID_MOVE;
     }
     removeAt(station, [index]);
+    dropMark(G, target, sector);
     removeAt(me.station, [me.station.indexOf('orbitalCannon')]);
     G.discard.push(sector, 'orbitalCannon');
     G.log.push({ kind: 'destroyed', by: playerID, target, sector, via: 'cannon' });

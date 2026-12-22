@@ -8,7 +8,7 @@ interface TimerSetupFormProps {
   readonly onChange: (setupData: unknown) => void;
 }
 
-const STAGES = ['trade', 'place'] as const satisfies readonly MarketStage[];
+const STAGES = ['claim', 'draw', 'trade', 'place'] as const satisfies readonly MarketStage[];
 
 // Room options for Night Market: the lobby passes setupData through untouched.
 export const TimerSetupForm = ({ value, onChange }: TimerSetupFormProps) => {

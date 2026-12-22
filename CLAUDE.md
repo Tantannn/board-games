@@ -29,7 +29,9 @@ src/games/                 one folder per game, flat catalog of peers
   night-market/
     index.ts               server-safe barrel (game logic)
     client.ts              client barrel (Board)
-    game.ts constants.ts (MARKET_MAP) types.ts messages.ts Board.tsx
+    game.ts constants.ts (MARKET_MAP, schedules, payouts) types.ts view.ts (hides secrets) messages.ts Board.tsx
+    flow/                  night phases: claim → trade → build → earnings (3–5 players, 6 nights)
+    claim/                 plot-deed picking UI
     market/                map parser + StallGrid view
     cards/                 food cards + stall tags (shared by trading and status)
     trading/               offer logic + offer builder UI

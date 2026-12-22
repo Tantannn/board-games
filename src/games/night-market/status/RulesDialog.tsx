@@ -1,22 +1,33 @@
-import { useRef } from 'react';
-import type { VendorType } from '../types';
-import { COMPLETE_RATE, NIGHTS, PARTIAL_RATE, VENDOR_ICON, VENDOR_TARGET, VENDOR_TYPES, VENDORS_PER_NIGHT } from '../constants';
+import { useRef, type ReactNode } from 'react';
+import {
+  COMPLETE_PAYOUT, INCOMPLETE_PAYOUT, NIGHTS, SCHEDULES, START_COINS, STALL_DEFS, VENDOR_ICON,
+  VENDOR_TYPES, vendorCopies, type VendorType,
+} from '../constants';
 import { t } from '../messages';
-import { groupIncome } from '../scoring/scoringLogic';
 import { Button } from '@/ui';
 
-const RULE_KEYS = [
-  'rules.1', 'rules.2', 'rules.3', 'rules.4', 'rules.5', 'rules.6', 'rules.8', 'rules.9', 'rules.10', 'rules.11', 'rules.7',
+const STEPS = [
+  { icon: '🃏', name: 'rules.step.claim', text: 'rules.step.claim.d' },
+  { icon: '🎴', name: 'rules.step.draw', text: 'rules.step.draw.d' },
+  { icon: '🤝', name: 'rules.step.trade', text: 'rules.step.trade.d' },
+  { icon: '🏗️', name: 'rules.step.place', text: 'rules.step.place.d' },
+  { icon: '💰', name: 'rules.step.earn', text: 'rules.step.earn.d' },
 ] as const;
-const EXAMPLE = 'tea' as const satisfies VendorType;
-const EXAMPLE_SIZE = VENDOR_TARGET[EXAMPLE];
-const RULE_VARS = {
-  nights: NIGHTS, vendors: VENDORS_PER_NIGHT, complete: COMPLETE_RATE, partial: PARTIAL_RATE,
-  size: EXAMPLE_SIZE,
-  ex2: groupIncome(EXAMPLE_SIZE - 1, EXAMPLE_SIZE),
-  ex3: groupIncome(EXAMPLE_SIZE, EXAMPLE_SIZE),
-  ex4: groupIncome(EXAMPLE_SIZE + 1, EXAMPLE_SIZE),
-};
+
+const CHAIN_RULES = ['rules.chain.1', 'rules.chain.2', 'rules.chain.3', 'rules.chain.4'] as const;
+const SIZES = [1, 2, 3, 4, 5, 6] as const;
+const MAXES = [3, 4, 5, 6] as const;
+
+const Section = ({ title, children }: { title: string; children: ReactNode }) => (
+  <section className="nm-rules-sec">
+    <h3>{title}</h3>
+    {children}
+  </section>
+);
+
+const typesWithMax = (max: number): VendorType[] => VENDOR_TYPES.filter((v) => STALL_DEFS.some((d) => d.id === v && d.max === max));
+
+const cell = (n: number): string => (n > 0 ? String(n) : '–');
 
 // Native <dialog>: modal focus trap, Esc to close, focus returns to the opener.
 export const RulesDialog = () => {
@@ -25,19 +36,89 @@ export const RulesDialog = () => {
   return (
     <>
       <Button onClick={() => ref.current?.showModal()}>📖 {t('rules')}</Button>
-      <dialog ref={ref} className="nm-dialog" aria-labelledby="nm-rules-title">
+      <dialog ref={ref} className="nm-dialog nm-rules-dialog" aria-labelledby="nm-rules-title">
         <h2 id="nm-rules-title">{t('rules.title')}</h2>
-        <ol className="nm-rules">
-          {RULE_KEYS.map((k) => <li key={k}>{t(k, { ...RULE_VARS, food: t(`vendor.${EXAMPLE}`) })}</li>)}
-        </ol>
-        <table className="nm-sets">
-          <thead><tr><th>{t('food')}</th><th>{t('setSize')}</th></tr></thead>
-          <tbody>
-            {VENDOR_TYPES.map((v) => (
-              <tr key={v}><td>{VENDOR_ICON[v]} {t(`vendor.${v}`)}</td><td>{VENDOR_TARGET[v]}</td></tr>
+        <p>🏆 {t('rules.goal', { nights: NIGHTS, coins: START_COINS })}</p>
+
+        <Section title={t('rules.h.night')}>
+          <ol className="nm-steps">
+            {STEPS.map((s) => (
+              <li key={s.name} className="nm-step">
+                <span className="nm-step-icon" aria-hidden="true">{s.icon}</span>
+                <strong>{t(s.name)}</strong>
+                <span className="nm-muted">{t(s.text)}</span>
+              </li>
             ))}
-          </tbody>
-        </table>
+          </ol>
+          <p className="nm-muted">{t('rules.h.schedule')}</p>
+          <table className="nm-sets">
+            <tbody>
+              {Object.entries(SCHEDULES).map(([players, nights]) => (
+                <tr key={players}>
+                  <th scope="row">{t('rules.players', { n: players })}</th>
+                  {nights.map((s, i) => (
+                    <td key={i}>{s.deal}→{s.keep} · {s.tiles}🎴</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Section>
+
+        <Section title={t('rules.h.chain')}>
+          <ul className="nm-rules-list">
+            {CHAIN_RULES.map((k, i) => <li key={k}><span aria-hidden="true">{['🔗', '🚫', '🧩', '✂️'][i]}</span> {t(k)}</li>)}
+          </ul>
+        </Section>
+
+        <Section title={t('rules.h.pay')}>
+          <table className="nm-sets">
+            <thead>
+              <tr><th>{t('rules.size')}</th><th>{t('rules.incomplete')}</th><th>{t('rules.complete')}</th></tr>
+            </thead>
+            <tbody>
+              {SIZES.map((n) => (
+                <tr key={n}>
+                  <th scope="row">{n}</th>
+                  <td>{cell(INCOMPLETE_PAYOUT[n] ?? 0)}</td>
+                  <td>{cell(COMPLETE_PAYOUT[n] ?? 0)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Section>
+
+        <Section title={t('rules.h.types')}>
+          <table className="nm-sets">
+            <tbody>
+              {MAXES.map((max) => (
+                <tr key={max}>
+                  <th scope="row">{t('rules.max', { n: max })}</th>
+                  <td>
+                    {typesWithMax(max).map((v) => (
+                      <span key={v} className="nm-type-chip" title={`${t(`vendor.${v}`)} ×${vendorCopies(v)}`}>
+                        <span aria-hidden="true">{VENDOR_ICON[v]}</span> {t(`vendor.${v}`)}
+                      </span>
+                    ))}
+                  </td>
+                  <td className="nm-muted">×{vendorCopies(typesWithMax(max)[0] ?? 'boba')}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </Section>
+
+        <Section title={t('rules.h.trade')}>
+          <ul className="nm-rules-list">
+            <li><span aria-hidden="true">🔁</span> {t('rules.trade.1')}</li>
+            <li><span aria-hidden="true">⚡</span> {t('rules.trade.2')}</li>
+          </ul>
+        </Section>
+
+        <Section title={t('rules.h.win')}>
+          <p>🥇 {t('rules.win.1', { nights: NIGHTS })}</p>
+        </Section>
+
         <form method="dialog">
           <Button variant="primary" type="submit">{t('close')}</Button>
         </form>

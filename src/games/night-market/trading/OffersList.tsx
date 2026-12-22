@@ -12,7 +12,7 @@ interface OffersListProps {
   readonly onCancel: (id: number) => void;
 }
 
-const describe = (b: Bundle): string => {
+export const describeBundle = (b: Bundle): string => {
   const parts = [
     b.stalls.length ? t('bundleStalls', { list: b.stalls.map((s) => s + 1).join(',') }) : '',
     countVendors(b.vendors).map((g) => `${VENDOR_ICON[g.vendor]} ${t(`vendor.${g.vendor}`)} ×${g.count}`).join(', '),
@@ -22,7 +22,7 @@ const describe = (b: Bundle): string => {
 };
 
 export const OffersList = ({ offers, me, names, onRespond, onCancel }: OffersListProps) => {
-  const relevant = offers.filter((o) => o.from === me || o.to === me);
+  const relevant = offers.filter((o) => o.from === me || o.to === me || o.to === null);
 
   return (
     <section className="nm-panel">
@@ -31,12 +31,12 @@ export const OffersList = ({ offers, me, names, onRespond, onCancel }: OffersLis
       {relevant.map((o) => (
         <div key={o.id} className="nm-offer">
           <p>
-            {t('offerLine', { from: names[o.from] ?? o.from, give: describe(o.give), to: names[o.to] ?? o.to, get: describe(o.get) })}
+            {t('offerLine', { from: names[o.from] ?? o.from, give: describeBundle(o.give), to: o.to === null ? t('everyone') : (names[o.to] ?? o.to), get: describeBundle(o.get) })}
           </p>
-          {o.to === me ? (
+          {o.from !== me ? (
             <>
               <Button size="sm" onClick={() => onRespond(o.id, true)}>{t('accept')}</Button>
-              <Button size="sm" onClick={() => onRespond(o.id, false)}>{t('decline')}</Button>
+              {o.to !== null && <Button size="sm" onClick={() => onRespond(o.id, false)}>{t('decline')}</Button>}
             </>
           ) : (
             <Button size="sm" onClick={() => onCancel(o.id)}>{t('cancel')}</Button>

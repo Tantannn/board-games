@@ -8,7 +8,7 @@ import { QuitButton } from '../session/QuitButton';
 import { RulesDialog } from './RulesDialog';
 import { Button, SoundToggle } from '@/ui';
 
-const PHASES = ['draw', 'trade', 'place', 'income'] as const;
+const PHASES = ['claim', 'draw', 'trade', 'place', 'income'] as const;
 
 interface StatusBarProps {
   readonly night: number;

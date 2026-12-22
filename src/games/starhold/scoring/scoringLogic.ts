@@ -13,6 +13,8 @@ export interface ScoreInput {
   readonly finishRank: number | null;
   /** Sectors needed to finish a station. */
   readonly goal: number;
+  /** Anomaly Zone counts as a wild type unless it was built in the final round. */
+  readonly anomalyWild: boolean;
 }
 
 export interface ScoreBreakdown {
@@ -33,17 +35,17 @@ const typeCounts = (station: readonly SectorId[]): Record<SectorType, number> =>
 };
 
 /** Anomaly Zone is a wild card: it fills the one missing type. */
-export const hasFullSpectrum = (station: readonly SectorId[]): boolean => {
+export const hasFullSpectrum = (station: readonly SectorId[], anomalyWild = true): boolean => {
   const counts = typeCounts(station);
   const missing = SECTOR_TYPES.filter((t) => counts[t] === 0).length;
-  return missing === 0 || (missing === 1 && hasSector(station, 'anomalyZone'));
+  return missing === 0 || (missing === 1 && anomalyWild && hasSector(station, 'anomalyZone'));
 };
 
 const experimentalBonus = (input: ScoreInput): number => {
   const { station, hand, credits, tucked, hasChip } = input;
   const counts = typeCounts(station);
   const purple = station.filter((s) => sectorType(s) === 'experimental').length;
-  const wild = hasSector(station, 'anomalyZone') ? 1 : 0;
+  const wild = hasSector(station, 'anomalyZone') && input.anomalyWild ? 1 : 0;
   let pts = 0;
   if (hasSector(station, 'stargate')) pts += BONUS.stargate;
   if (hasSector(station, 'harmonicSpire')) pts += station.filter((s) => baseCost(s) % 2 === 1).length;
@@ -62,7 +64,7 @@ const experimentalBonus = (input: ScoreInput): number => {
 
 export const scoreStation = (input: ScoreInput): ScoreBreakdown => {
   const sectors = input.station.reduce((sum, s) => sum + baseCost(s), 0);
-  const spectrum = hasFullSpectrum(input.station) ? BONUS.spectrum : 0;
+  const spectrum = hasFullSpectrum(input.station, input.anomalyWild) ? BONUS.spectrum : 0;
   const finished = input.finishRank !== null && isComplete(input.station, input.goal);
   const finishBonus = input.finishRank === 0 ? BONUS.firstOnline : BONUS.laterOnline;
   const online = finished ? finishBonus : 0;

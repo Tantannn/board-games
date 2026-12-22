@@ -4,22 +4,29 @@ import { sfxFor } from './sounds';
 import { AlertToasts } from './alerts/AlertToasts';
 import { useGameAlerts } from './alerts/useGameAlerts';
 import type { BoardProps } from 'boardgame.io/react';
+import { ClaimPanel } from './claim/ClaimPanel';
+import { DrawPanel } from './claim/DrawPanel';
+import { scheduleFor } from './constants';
+import { DealsList } from './trading/DealsList';
+import { GroupDealPanel } from './trading/GroupDealPanel';
 import { OffersList } from './trading/OffersList';
 import { StallGrid } from './market/StallGrid';
 import { ZoomableBoard } from './market/ZoomableBoard';
 import { TradePanel } from './trading/TradePanel';
 
 import { VendorCards } from './cards/VendorCards';
-import { emptyDraft, toggleStall } from './trading/draftLogic';
+import { emptyDraft, OPEN, toggleStall } from './trading/draftLogic';
 import { t } from './messages';
 import { LogPanel } from './status/LogPanel';
 import { PlayersPanel } from './status/PlayersPanel';
+import { EarningsPanel } from './status/EarningsPanel';
+import { PlotInfo } from './status/PlotInfo';
 import { StatusBar } from './status/StatusBar';
 import { SupplyPanel } from './status/SupplyPanel';
 import { TonightPanel } from './status/TonightPanel';
 import { presenceFromMatch } from './session/presenceLogic';
-import { useReadyIntent } from './useReadyIntent';
-import type { NightMarketMoves, NightMarketState, Stall, VendorType } from './types';
+import { useReadyIntent, useResend } from './useReadyIntent';
+import type { DealLeg, NightMarketMoves, NightMarketView, VendorType } from './types';
 import './board.css';
 import { Button } from '@/ui';
 
@@ -31,9 +38,11 @@ const winnersText = (gameover: unknown, names: Readonly<Record<string, string>>)
   return ids.map((id) => names[id] ?? id).join(' & ');
 };
 
-export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardProps<NightMarketState>) => {
+export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardProps<NightMarketView>) => {
+  const builder = G.stage === 'place' ? (G.placeOrder[G.placing] ?? null) : G.stage === 'draw' ? (G.drawOrder[G.drawing] ?? null) : null;
+  const myBuildTurnId = G.stage === 'place' ? builder : null;
   const { alerts, dismiss } = useGameAlerts({
-    offers: G.offers, log: G.log, night: G.night, stage: G.stage, over: Boolean(ctx.gameover),
+    offers: G.offers, log: G.log, night: G.night, stage: G.stage, builder, over: Boolean(ctx.gameover),
     presence: presenceFromMatch(matchData),
   },
     playerID ?? '',
@@ -44,6 +53,10 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
 
   const [draft, setDraft] = useState(emptyDraft);
   const [pickedVendor, setPickedVendor] = useState<VendorType | null>(null);
+  const [plotPicks, setPlotPicks] = useState<number[]>([]);
+  const [legs, setLegs] = useState<DealLeg[]>([]);
+  const [activeLeg, setActiveLeg] = useState(0);
+  const [inspect, setInspect] = useState<number | null>(null);
 
   // boardgame.io types moves loosely; the shape is fixed by game.ts.
   const moves = rawMoves as unknown as NightMarketMoves;
@@ -53,41 +66,65 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
   );
   const me = playerID ?? '';
   const mine = G.players[me];
-  const highlighted = new Set(G.stage === 'trade' ? [...draft.give.stalls, ...draft.get.stalls] : []);
-  const fresh = new Set(G.lastDraw[me]?.stalls ?? []);
+  const claiming = G.stage === 'claim' && G.myPicks === null;
+  const highlighted = new Set(
+    G.stage === 'trade' ? [...draft.give.stalls, ...draft.get.stalls, ...legs.flatMap((l) => l.give.stalls)] : claiming ? plotPicks : [],
+  );
+  const candidates = new Set(claiming ? G.myDealt : []);
+  const fresh = new Set(G.stage === 'claim' ? [] : (G.lastDraw[me]?.stalls ?? []));
   const winnerName = ctx.gameover ? winnersText(ctx.gameover, names) : null;
   const presence = presenceFromMatch(matchData);
   const iLeft = G.left.includes(me);
   const playing = mine !== undefined && winnerName === null && !iLeft;
   const myStalls = G.stalls.filter((s) => s.owner === me);
-  const undoable = new Set(G.stage === 'place' ? G.placedTonight.filter((i) => G.stalls[i]?.owner === me) : []);
+  const myBuildTurn = playing && myBuildTurnId === me;
 
-  const handlePlaceClick = (i: number, s: Stall, hand: readonly VendorType[]) => {
-    if (s.owner !== me) return;
-    if (s.vendor !== null) {
-      if (undoable.has(i)) moves.takeBackVendor(i);
-      return;
-    }
-    if (pickedVendor === null || !hand.includes(pickedVendor)) return;
-    moves.placeVendor(i, pickedVendor);
-    // Keep the card selected while more copies remain, for fast placing.
-    if (hand.filter((v) => v === pickedVendor).length <= 1) setPickedVendor(null);
+  const togglePlot = (i: number) => setPlotPicks((cur) => {
+    if (cur.includes(i)) return cur.filter((x) => x !== i);
+    return cur.length >= G.keepCount ? cur : [...cur, i];
+  });
+
+  // Resent until the server shows my picks (a simultaneous move from another player can be dropped).
+  const [sentPicks, setSentPicks] = useState<number[] | null>(null);
+  useResend(sentPicks !== null && G.stage === 'claim' && G.myPicks === null, () => {
+    if (sentPicks) moves.keepPlots(sentPicks);
+  });
+  // Same for drawing: resend my draw until the server moves on to the next drawer.
+  const [drawSentFor, setDrawSentFor] = useState<string | null>(null);
+  const drawKey = `${G.night}:${G.drawing}`;
+  useResend(G.stage === 'draw' && drawSentFor === drawKey && G.drawOrder[G.drawing] === playerID, () => moves.drawTiles());
+  const confirmPlots = () => {
+    moves.keepPlots(plotPicks);
+    setSentPicks(plotPicks);
+    setPlotPicks([]);
   };
 
   const handleStallClick = (i: number) => {
     const s = G.stalls[i];
     if (!s || !mine) return;
-    if (G.stage === 'place') {
-      handlePlaceClick(i, s, mine.vendors);
+    if (claiming) {
+      if (G.myDealt.includes(i)) togglePlot(i);
       return;
     }
-    if (s.vendor) return;
+    if (G.stage === 'place') {
+      if (!myBuildTurn || s.owner !== me || s.vendor !== null || pickedVendor === null || !mine.vendors.includes(pickedVendor)) return;
+      moves.placeVendor(i, pickedVendor);
+      // Keep the tile selected while more copies remain, for fast placing.
+      if (mine.vendors.filter((v) => v === pickedVendor).length <= 1) setPickedVendor(null);
+      return;
+    }
+    if (G.stage !== 'trade') return;
+    const leg = legs[activeLeg];
+    if (leg && s.owner === leg.from && legs.length > 0 && draft.to === null) {
+      setLegs(legs.map((l, k) => (k === activeLeg ? { ...l, give: toggleStall(l.give, i) } : l)));
+      return;
+    }
     if (s.owner === me) setDraft({ ...draft, give: toggleStall(draft.give, i) });
-    else if (s.owner !== null && s.owner === draft.to) setDraft({ ...draft, get: toggleStall(draft.get, i) });
+    else if (s.owner !== null && s.owner === draft.to && draft.to !== OPEN) setDraft({ ...draft, get: toggleStall(draft.get, i) });
   };
 
   const sendOffer = () => {
-    moves.proposeTrade(draft.to, draft.give, draft.get);
+    moves.proposeTrade(draft.to === OPEN ? null : draft.to, draft.give, draft.get);
     setDraft(emptyDraft());
   };
 
@@ -99,14 +136,28 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
       <AlertToasts alerts={alerts} names={names} onDismiss={dismiss} />
 
       <main className="nm-main">
+        <div className="nm-map-col">
         <ZoomableBoard>
-          <StallGrid stalls={G.stalls} highlighted={highlighted} fresh={fresh} undoable={undoable} names={names}
-            onStallClick={handleStallClick} />
+          <StallGrid stalls={G.stalls} highlighted={highlighted} fresh={fresh} candidates={candidates} names={names}
+            onStallClick={handleStallClick} onStallInspect={setInspect} />
         </ZoomableBoard>
+        <PlotInfo stalls={G.stalls} plot={inspect} names={names} />
+        </div>
 
         <aside className="nm-side">
-          {playing && (
-            <section className={`nm-panel nm-hand ${G.ready.includes(me) ? '' : 'nm-waiting'}`}>
+          {playing && G.stage === 'claim' && (
+            <ClaimPanel G={G} names={names} picks={plotPicks} onToggle={togglePlot} onConfirm={confirmPlots} />
+          )}
+
+          {playing && G.stage === 'draw' && (
+            <DrawPanel G={G} me={me} names={names} tiles={scheduleFor(ctx.numPlayers, G.night).tiles} onDraw={() => {
+              setDrawSentFor(drawKey);
+              moves.drawTiles();
+            }} />
+          )}
+
+          {playing && G.stage !== 'claim' && G.stage !== 'draw' && (
+            <section className={`nm-panel nm-hand ${G.stage === 'trade' && !G.ready.includes(me) ? 'nm-waiting' : ''} ${myBuildTurn ? 'nm-waiting' : ''}`}>
               <h3>{t('yourHand')}</h3>
               <p className="nm-muted">
                 {t('handStats', {
@@ -115,16 +166,23 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
                   vendors: mine.vendors.length,
                 })}
               </p>
-              {G.stage === 'place' && <p className="nm-muted">{t('placeHint')}</p>}
+              {G.stage === 'place' && (
+                <p className="nm-muted">
+                  {myBuildTurn ? t('placeHint') : t('buildWait', { name: names[builder ?? ''] ?? '' })}
+                </p>
+              )}
               <VendorCards
                 vendors={mine.vendors}
                 selected={pickedVendor}
                 emptyText={t('handEmpty')}
-                onPick={G.stage === 'place' ? setPickedVendor : undefined}
+                onPick={myBuildTurn ? setPickedVendor : undefined}
               />
-              <Button variant="primary" onClick={() => ready.request(!ready.wantsReady)}>
-                {ready.wantsReady ? t('notReady') : t(`done.${G.stage}`)}
-              </Button>
+              {G.stage === 'trade' && (
+                <Button variant="primary" onClick={() => ready.request(!ready.wantsReady)}>
+                  {ready.wantsReady ? t('notReady') : t('done.trade')}
+                </Button>
+              )}
+              {myBuildTurn && <Button variant="primary" onClick={() => moves.finishPlacing()}>{t('done.place')}</Button>}
             </section>
           )}
 
@@ -133,6 +191,10 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
               <TonightPanel draw={G.lastDraw[me]} />
               <OffersList offers={G.offers} me={me} names={names}
                 onRespond={(id, ok) => moves.respondOffer(id, ok)} onCancel={(id) => moves.cancelOffer(id)} />
+              <DealsList deals={G.deals} me={me} names={names}
+                onRespond={(id, ok) => moves.respondDeal(id, ok)} onCancel={(id) => moves.cancelOffer(id)} />
+              <GroupDealPanel G={G} me={me} names={names} legs={legs} active={activeLeg} onChange={setLegs}
+                onActive={setActiveLeg} onSend={() => { moves.proposeDeal(legs); setLegs([]); }} />
               <TradePanel G={G} me={me} names={names} draft={draft} onChange={setDraft} onSend={sendOffer} />
             </>
           )}
@@ -143,6 +205,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
               <a className="nm-link" href="/">{t('backHome')}</a>
             </section>
           )}
+          {playing && G.stage !== 'claim' && G.stage !== 'draw' && <EarningsPanel stalls={G.stalls} me={me} />}
           <PlayersPanel G={G} me={me} names={names} presence={presence}
             onTradeWith={playing && G.stage === 'trade' ? (id) => setDraft({ ...emptyDraft(), to: id }) : undefined} />
           <SupplyPanel G={G} />

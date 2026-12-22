@@ -2,9 +2,11 @@ import { describe, expect, it } from 'vitest';
 import type { NightMarketState } from '../../types';
 import { findWinners, rankPlayers } from '../rankLogic';
 
-const standing = (coins: Record<string, number>, owners: string[]): Pick<NightMarketState, 'players' | 'stalls'> => ({
+type Own = readonly [owner: string, built: boolean];
+
+const standing = (coins: Record<string, number>, owned: readonly Own[]): Pick<NightMarketState, 'players' | 'stalls'> => ({
   players: Object.fromEntries(Object.entries(coins).map(([id, c]) => [id, { coins: c, vendors: [] }])),
-  stalls: owners.map((o) => ({ owner: o, vendor: null })),
+  stalls: owned.map(([owner, built]) => ({ owner, vendor: built ? ('boba' as const) : null })),
 });
 
 describe('rankPlayers / findWinners', () => {
@@ -14,13 +16,18 @@ describe('rankPlayers / findWinners', () => {
     expect(findWinners(G, ['0', '1', '2'])).toEqual(['1']);
   });
 
-  it('breaks coin ties by stalls owned', () => {
-    const G = standing({ '0': 500, '1': 500 }, ['1', '1', '0']);
+  it('breaks coin ties by built stalls first', () => {
+    const G = standing({ '0': 50, '1': 50 }, [['0', true], ['1', false], ['1', false], ['1', false]]);
+    expect(findWinners(G, ['0', '1'])).toEqual(['0']);
+  });
+
+  it('then by plots owned', () => {
+    const G = standing({ '0': 50, '1': 50 }, [['0', false], ['1', false], ['1', false]]);
     expect(findWinners(G, ['0', '1'])).toEqual(['1']);
   });
 
   it('shares the win on a full tie', () => {
-    const G = standing({ '0': 500, '1': 500 }, ['0', '1']);
+    const G = standing({ '0': 50, '1': 50 }, [['0', false], ['1', false]]);
     expect(findWinners(G, ['0', '1'])).toEqual(['0', '1']);
   });
 });

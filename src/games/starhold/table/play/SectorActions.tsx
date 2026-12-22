@@ -21,6 +21,8 @@ interface SectorActionsProps {
 export const SectorActions = ({ G, me, turn, player, index, stationPick, onPick, moves }: SectorActionsProps) => {
   const station = G.players[player]?.station ?? [];
   const mine = G.players[me]?.station ?? [];
+  const marks = G.players[player]?.marks ?? [];
+  const myMarks = G.players[me]?.marks ?? [];
   const sector = station[index];
   if (!sector) return null;
   const ability = !turn.turn.used.includes('ability');
@@ -38,7 +40,7 @@ export const SectorActions = ({ G, me, turn, player, index, stationPick, onPick,
     <>
       {warmonger && (
         <Button size="sm" onClick={() => moves.destroy(player, index)}>
-          {t('destroy', { sector: name, cost: destroyCost(station, index) })}
+          {t('destroy', { sector: name, cost: destroyCost(station, index, marks) })}
         </Button>
       )}
       {cannon && <Button size="sm" onClick={() => moves.fireCannon(player, index)}>{t('fireCannon', { sector: name })}</Button>}
@@ -49,7 +51,7 @@ export const SectorActions = ({ G, me, turn, player, index, stationPick, onPick,
       )}
       {envoy && !own && give !== undefined && giveSector !== undefined && (
         <Button size="sm" onClick={() => moves.exchange(give, player, index)}>
-          {t('envoySwap', { cost: exchangeCost(giveSector, sector, station) })}
+          {t('envoySwap', { cost: exchangeCost(giveSector, sector, station, myMarks, marks) })}
         </Button>
       )}
     </>

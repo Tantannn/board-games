@@ -27,13 +27,14 @@ const scoreAll = (G: StarholdState, ids: readonly string[]): Record<string, Scor
     return [id, scoreStation({
       station: p?.station ?? [], hand: G.hands[id] ?? [], credits: p?.credits ?? 0, tucked: p?.tucked ?? 0,
       hasChip: G.chip === id, finishRank: rank < 0 ? null : rank, marks: p?.marks ?? [], goal: G.goal,
+      anomalyWild: p?.anomalyRound != null && p.anomalyRound < G.round,
     })];
   }));
 
 // Highest slot among the roles this player revealed in the final round.
 const topRankOf = (G: StarholdState, id: string): number =>
   Math.max(0, ...(Object.entries(G.reveals) as [string, string][])
-    .filter(([, holder]) => holder === id)
+    .filter(([role, holder]) => holder === id && Number(role) !== G.eliminated)
     .map(([role]) => slotOf(Number(role) as RoleId)));
 
 export const Starhold: Game<StarholdState> = {
@@ -51,7 +52,7 @@ export const Starhold: Game<StarholdState> = {
       round: 0,
       goal: stationGoal(ctx.numPlayers),
       stage: { kind: 'over' },
-      players: Object.fromEntries(seats.map((id) => [id, { credits: START_CREDITS, station: [], tucked: 0, marks: [] }])),
+      players: Object.fromEntries(seats.map((id) => [id, { credits: START_CREDITS, station: [], tucked: 0, marks: [], anomalyRound: null }])),
       hands: Object.fromEntries(seats.map((id) => [id, []])),
       deck: random.Shuffle([...basic, ...purple]),
       discard: [],

@@ -42,8 +42,10 @@ button.sh-card { cursor: pointer; }
 .sh-winner { color: var(--c-accent); font-weight: 700; }
 
 @media (max-width: 800px) {
-  .sh-main { grid-template-columns: 1fr; overflow-y: auto; }
-  .sh-table, .sh-side { overflow: visible; }
+  .sh-main { grid-template-columns: 1fr; grid-auto-rows: max-content; overflow-y: auto; }
+  .sh-table, .sh-side { overflow: visible; min-height: auto; }
+  .sh-table > *, .sh-side > * { flex: none; }
+  .sh-toasts { left: 8px; right: 8px; }
 }
 
 /* Tiles: one grid for hand, stations and scanned cards */

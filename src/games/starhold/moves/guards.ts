@@ -1,6 +1,6 @@
 import type { FnContext } from 'boardgame.io';
 import type { INVALID_MOVE } from 'boardgame.io/core';
-import { ROLE_IDS, SECTOR_BY_ID, type RoleId, type SectorId } from '../constants';
+import { ROLE, ROLE_IDS, SECTOR_BY_ID, type RoleId, type SectorId } from '../constants';
 import type { OncePerTurn, StarholdState, TurnState } from '../types';
 
 export type MoveCtx = FnContext<StarholdState> & { playerID: string };
@@ -26,6 +26,17 @@ export const myTurn = (G: StarholdState, playerID: string): ActiveTurn | null =>
 };
 
 export const canUse = (t: ActiveTurn, key: OncePerTurn): boolean => !t.turn.used.includes(key);
+
+// Aegis Tech shields its holder's sectors, unless that role was eliminated this round.
+export const shielded = (G: StarholdState, target: string): boolean =>
+  (G.picks[target] ?? []).includes(ROLE.aegisTech) && G.eliminated !== ROLE.aegisTech;
+
+/** A sector left a station: any Holo-Designer gold on it goes back to the Bank. */
+export const dropMark = (G: StarholdState, owner: string, sector: SectorId): void => {
+  const me = G.players[owner];
+  if (!me || me.station.includes(sector)) return;
+  me.marks = me.marks.filter((m) => m !== sector);
+};
 
 export const removeAt = <T,>(list: T[], indexes: readonly number[]): T[] => {
   const gone = new Set(indexes);

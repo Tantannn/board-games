@@ -1,5 +1,5 @@
-import { VENDOR_TYPES } from '../constants';
-import type { Bundle, NightMarketState, VendorType } from '../types';
+import { COIN_STEP, VENDOR_TYPES } from '../constants';
+import type { Bundle, DealLeg, NightMarketState, VendorType } from '../types';
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null;
 
@@ -11,7 +11,7 @@ export const isBundle = (v: unknown): v is Bundle =>
   isRecord(v) &&
   Array.isArray(v.stalls) && v.stalls.every(Number.isInteger) &&
   Array.isArray(v.vendors) && v.vendors.every(isVendorType) &&
-  Number.isInteger(v.coins);
+  typeof v.coins === 'number' && Number.isInteger(v.coins) && v.coins % COIN_STEP === 0;
 
 export const isEmptyBundle = (b: Bundle): boolean =>
   b.stalls.length === 0 && b.vendors.length === 0 && b.coins === 0;
@@ -22,7 +22,7 @@ export const holds = (G: NightMarketState, pid: string, b: Bundle): boolean => {
   if (new Set(b.stalls).size !== b.stalls.length) return false;
   const stallsOk = b.stalls.every((i) => {
     const s = G.stalls[i];
-    return s !== undefined && s.owner === pid && s.vendor === null;
+    return s !== undefined && s.owner === pid;
   });
   const hand = [...player.vendors];
   const vendorsOk = b.vendors.every((v) => {
@@ -32,6 +32,26 @@ export const holds = (G: NightMarketState, pid: string, b: Bundle): boolean => {
     return true;
   });
   return stallsOk && vendorsOk;
+};
+
+/** Everything one player gives across several legs, as a single bundle (for the holds check). */
+export const mergeBundles = (bundles: readonly Bundle[]): Bundle => ({
+  stalls: bundles.flatMap((b) => b.stalls),
+  vendors: bundles.flatMap((b) => b.vendors),
+  coins: bundles.reduce((n, b) => n + b.coins, 0),
+});
+
+const isLeg = (v: unknown): v is DealLeg =>
+  isRecord(v) && typeof v.from === 'string' && typeof v.to === 'string' && isBundle(v.give);
+
+export const isLegList = (v: unknown): v is DealLeg[] => Array.isArray(v) && v.length > 0 && v.length <= 12 && v.every(isLeg);
+
+export const dealParticipants = (legs: readonly DealLeg[]): string[] => [...new Set(legs.flatMap((l) => [l.from, l.to]))];
+
+/** Can every giver cover all their legs at once? */
+export const dealHolds = (G: NightMarketState, legs: readonly DealLeg[]): boolean => {
+  const givers = new Set(legs.map((l) => l.from));
+  return [...givers].every((id) => holds(G, id, mergeBundles(legs.filter((l) => l.from === id).map((l) => l.give))));
 };
 
 // Caller must check holds() first.

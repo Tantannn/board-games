@@ -5,7 +5,7 @@ import {
   buildCost, checkBuildable, hasSector, incomeCount, incomeTypeOf,
 } from '../sectors/sectorLogic';
 import type { StarholdState } from '../types';
-import { canUse, isIndex, isIndexList, myTurn, removeAt, serverMove } from './guards';
+import { canUse, dropMark, isIndex, isIndexList, myTurn, removeAt, serverMove } from './guards';
 
 export const turnMoves = {
   gather: serverMove(({ G, playerID, random }, how) => {
@@ -82,12 +82,15 @@ export const turnMoves = {
     if (destroyed.length > 0) station = station.filter((_, i) => !destroyed.includes(i));
     if (checkBuildable(card, bonus ? station.filter((x) => x !== card) : station) !== 'ok' || me.credits < spend) return INVALID_MOVE;
 
-    G.discard.push(...me.station.filter((_, i) => destroyed.includes(i)));
+    const lost = me.station.filter((_, i) => destroyed.includes(i));
+    G.discard.push(...lost);
     const paidWith = handCards.flatMap((i) => hand[i] ?? []);
     removeAt(hand, [cardIndex, ...handCards]);
     G.discard.push(...paidWith);
     me.credits -= spend;
     me.station = [...station, card];
+    for (const gone of lost) dropMark(G, playerID, gone);
+    if (card === 'anomalyZone') me.anomalyRound = G.round;
     if (bonus) t.turn.spyBuilt = true;
     else if (!free) t.turn.built++;
     t.turn.spent += spend;

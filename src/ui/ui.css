@@ -38,3 +38,16 @@
 .ui-dialog::backdrop { background: color-mix(in srgb, var(--c-bg) 75%, transparent); }
 .ui-dialog h2 { margin-top: 0; }
 .ui-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+/* Touch screens: bigger tap targets; narrow screens: dialogs fit */
+@media (pointer: coarse) {
+  .ui-btn { white-space: nowrap; }
+  .ui-btn-md { min-height: 44px; }
+  .ui-btn-sm { min-height: 40px; padding: 4px 14px; }
+  .ui-icon-round { width: 44px; height: 44px; }
+  .ui-icon-plain { min-width: 44px; min-height: 44px; }
+  .ui-select { min-height: 44px; }
+}
+@media (max-width: 600px) {
+  .ui-dialog { max-width: calc(100vw - 24px); box-sizing: border-box; }
+}
