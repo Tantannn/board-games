@@ -1,24 +1,39 @@
 import { assertNever } from '@/lib';
+import { TILES } from '../../constants';
 import { t, tileName } from '../../messages';
 import type { LogEvent } from '../../types';
 
-type Name = (id: string) => string;
+export type LogTone = 'minor' | 'normal' | 'big';
 
-export const describeLog = (e: LogEvent, nm: Name): string => {
+export interface LogLine {
+  /** Seat id of the actor, shown in their colour; null for table-wide events. */
+  readonly who: string | null;
+  readonly icon: string;
+  readonly text: string;
+  readonly tone: LogTone;
+}
+
+export const describeLog = (e: LogEvent): LogLine => {
   switch (e.kind) {
-    case 'seasonStart': return t('log.seasonStart', { season: e.season, name: nm(e.first) });
-    case 'draw': return t('log.draw', { name: nm(e.player), tile: tileName(e.tile) });
-    case 'bell': return t('log.bell', { name: nm(e.player), slot: e.slot, of: e.of });
-    case 'ring': return t('log.ring', { name: nm(e.player) });
-    case 'bid': return t('log.bid', { name: nm(e.player), seal: e.seal });
-    case 'pass': return t('log.pass', { name: nm(e.player) });
-    case 'won': return t('log.won', { name: nm(e.player), tiles: e.tiles, seal: e.seal });
-    case 'noSale': return t('log.noSale');
-    case 'broker': return t('log.broker', { name: nm(e.player), n: e.tiles.length, tiles: e.tiles.map(tileName).join(', ') });
-    case 'setback': return t('log.setback', { name: nm(e.player), tile: tileName(e.tile), lost: e.lost });
-    case 'trackFull': return t('log.trackFull');
-    case 'seasonEnd': return t('log.seasonEnd', { season: e.season });
-    case 'stuck': return t('log.stuck');
+    case 'seasonStart': return { who: e.first, icon: '🧭', text: t('log.first'), tone: 'normal' };
+    case 'draw': return { who: e.player, icon: TILES[e.tile].icon, text: t('log.draw', { tile: tileName(e.tile) }), tone: 'minor' };
+    case 'bell': return { who: e.player, icon: '🔔', text: t('log.bell', { slot: e.slot, of: e.of }), tone: 'normal' };
+    case 'ring': return { who: e.player, icon: '🛎️', text: t('log.ring'), tone: 'normal' };
+    case 'bid': return { who: e.player, icon: '🏷️', text: t('log.bid', { seal: e.seal }), tone: 'normal' };
+    case 'pass': return { who: e.player, icon: '💤', text: t('log.pass'), tone: 'minor' };
+    case 'won': return { who: e.player, icon: '🏆', text: t('log.won', { tiles: e.tiles, seal: e.seal }), tone: 'big' };
+    case 'noSale': return { who: null, icon: '🕸️', text: t('log.noSale'), tone: 'normal' };
+    case 'broker': return {
+      who: e.player, icon: '🤝', tone: 'normal',
+      text: t('log.broker', { n: e.tiles.length, tiles: e.tiles.map(tileName).join(', ') }),
+    };
+    case 'setback': return {
+      who: e.player, icon: TILES[e.tile].icon, tone: 'big',
+      text: t('log.setback', { tile: tileName(e.tile), lost: e.lost }),
+    };
+    case 'trackFull': return { who: null, icon: '🏁', text: t('log.trackFull'), tone: 'big' };
+    case 'seasonEnd': return { who: null, icon: '📜', text: t('log.seasonEnd', { season: e.season }), tone: 'big' };
+    case 'stuck': return { who: null, icon: '⚠️', text: t('log.stuck'), tone: 'normal' };
     default: return assertNever(e);
   }
 };

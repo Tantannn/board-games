@@ -36,7 +36,7 @@ export const InspectDialog = ({ target, onClose }: InspectDialogProps) => {
         <>
           <p className="sh-inspect-type">{t(`type.${sector.type}`)} - {t('cost', { n: sector.cost })}</p>
           <h2>{t(`sector.${target.id}`)}</h2>
-          <p className="sh-inspect-text">{t(`sector.${target.id}.text`) || t(`type.${sector.type}`)}</p>
+          <p className="sh-inspect-text">{t(`sector.${target.id}.text`) || (sector.type === 'experimental' ? t(`type.${sector.type}`) : t(`typeHint.${sector.type}`))}</p>
         </>
       )}
       {target?.kind === 'role' && (

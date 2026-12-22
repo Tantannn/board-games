@@ -14,7 +14,9 @@ export const SectorCard = ({ id, selected = false, onClick }: SectorCardProps) =
   const inspect = useInspect();
 
   const def = SECTOR_BY_ID[id];
-  const text = t(`sector.${id}.text`);
+  // Basic sectors have no effect of their own: say what their type is worth.
+  const own = t(`sector.${id}.text`);
+  const text = own !== '' ? own : def.type === 'experimental' ? '' : t(`typeHint.${def.type}`);
   const body = (
     <>
       <span className="sh-card-top">

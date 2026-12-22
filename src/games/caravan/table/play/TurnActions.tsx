@@ -21,10 +21,10 @@ export const TurnActions = ({ G, me, moves, marketPick, onSpent }: TurnActionsPr
     <section className="cv-panel cv-active">
       <h3>{t('act.title')}</h3>
       <div className="cv-row">
-        <Button variant="primary" disabled={drawBlock !== undefined} title={drawBlock} onClick={moves.draw}>
+        <Button variant="primary" disabled={drawBlock !== undefined} title={drawBlock} onClick={() => moves.draw()}>
           {t('act.draw')}
         </Button>
-        <Button onClick={moves.ringBell}>
+        <Button onClick={() => moves.ringBell()}>
           {t('act.ring')}
         </Button>
         <Button disabled={marketPick.length === 0 || marketPick.length > brokers}
