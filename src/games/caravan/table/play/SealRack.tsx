@@ -1,0 +1,28 @@
+import { t } from '../../messages';
+import type { CaravanView } from '../../types';
+import { Pressable } from '@/ui';
+
+interface SealRackProps {
+  readonly G: CaravanView;
+  readonly me: string;
+  readonly selected: number | null;
+  /** Null when no bid is being made. */
+  readonly onPick: ((seal: number) => void) | null;
+}
+
+export const SealRack = ({ G, me, selected, onPick }: SealRackProps) => (
+  <section className="cv-panel">
+    <h3>{t('mySeals')}</h3>
+    <div className="cv-seals">
+      {(G.up[me] ?? []).map((n) => (
+        <Pressable key={n} className={`cv-seal ${selected === n ? 'cv-seal-on' : ''}`} disabled={onPick === null}
+          aria-pressed={selected === n} onClick={() => onPick?.(n)}>
+          {n}
+        </Pressable>
+      ))}
+    </div>
+    {G.myDown.length > 0 && (
+      <p className="cv-muted">{t('facedown')}: {G.myDown.join(', ')}</p>
+    )}
+  </section>
+);

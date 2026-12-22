@@ -1,0 +1,81 @@
+import { useRef, useState } from 'react';
+import type { BoardProps } from 'boardgame.io/react';
+import { t } from './messages';
+import { MarketPanel } from './table/market/MarketPanel';
+import { AuctionPanel } from './table/play/AuctionPanel';
+import { SealRack } from './table/play/SealRack';
+import { SetbackPanel } from './table/play/SetbackPanel';
+import { TurnActions } from './table/play/TurnActions';
+import { PlayersPanel } from './table/players/PlayersPanel';
+import { lastReport, ScorePanel } from './table/players/ScorePanel';
+import { LogPanel } from './table/status/LogPanel';
+import { displayNames } from './table/status/playerNames';
+import { RulesDialog } from './table/status/RulesDialog';
+import { StatusBar } from './table/status/StatusBar';
+import type { CaravanMoves, CaravanResult, CaravanView } from './types';
+import './board.css';
+
+const asResult = (gameover: unknown): CaravanResult | null =>
+  typeof gameover === 'object' && gameover !== null && 'winners' in gameover && 'scores' in gameover
+    ? (gameover as CaravanResult)
+    : null;
+
+export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardProps<CaravanView>) => {
+  const rules = useRef<HTMLDialogElement>(null);
+
+  const [sealPick, setSealPick] = useState<number | null>(null);
+  const [marketPick, setMarketPick] = useState<number[]>([]);
+  const [discardPicks, setDiscardPicks] = useState<number[]>([]);
+
+  // boardgame.io types moves loosely; the shape is fixed by game.ts.
+  const moves = rawMoves as unknown as CaravanMoves;
+  const me = playerID ?? '';
+  const names = displayNames(Object.keys(G.score), matchData);
+  const result = asResult(ctx.gameover);
+  const seated = G.score[me] !== undefined;
+  const stage = G.stage;
+  const myTurn = seated && stage.kind === 'turn' && stage.actor === me;
+  const bidding = seated && stage.kind === 'auction' && stage.order[stage.step] === me;
+  const report = lastReport(G);
+
+  const clear = () => { setSealPick(null); setMarketPick([]); setDiscardPicks([]); };
+  const toggleDiscard = (i: number) =>
+    setDiscardPicks((cur) => (cur.includes(i) ? cur.filter((x) => x !== i) : [...cur, i]));
+
+  const winnerName = result ? result.winners.map((id) => names[id] ?? id).join(' & ') : null;
+
+  return (
+    <div className="cv-root">
+      <StatusBar G={G} me={me} names={names} winnerName={winnerName} onRules={() => rules.current?.showModal()} />
+      <RulesDialog ref={rules} />
+      <main className="cv-main">
+        <div className="cv-col">
+          <MarketPanel G={G} picked={marketPick}
+            onPick={myTurn ? (i) => setMarketPick((cur) => (cur.includes(i) ? cur.filter((x) => x !== i) : [...cur, i])) : null} />
+          {myTurn && <TurnActions G={G} me={me} moves={moves} marketPick={marketPick} onSpent={clear} />}
+          {stage.kind === 'auction' && (
+            <AuctionPanel G={G} auction={stage} me={me} names={names} moves={moves} sealPick={sealPick} onSpent={clear} />
+          )}
+          {stage.kind === 'setback' && (
+            <SetbackPanel G={G} stage={stage} me={me} names={names} moves={moves} picks={discardPicks}
+              onToggle={toggleDiscard} onSpent={clear} />
+          )}
+          {seated && stage.kind === 'turn' && !myTurn && result === null && (
+            <p className="cv-panel">{t('waiting', { name: names[stage.actor] ?? stage.actor })}</p>
+          )}
+          {report && (stage.kind === 'over' || report.season === G.season - 1) && (
+            <ScorePanel report={report} final={stage.kind === 'over'} names={names} />
+          )}
+          {seated && (
+            <SealRack G={G} me={me} selected={sealPick}
+              onPick={bidding ? (n) => setSealPick((cur) => (cur === n ? null : n)) : null} />
+          )}
+        </div>
+        <div className="cv-col">
+          <PlayersPanel G={G} me={me} names={names} />
+          <LogPanel log={G.log} names={names} />
+        </div>
+      </main>
+    </div>
+  );
+};

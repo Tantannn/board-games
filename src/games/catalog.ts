@@ -3,6 +3,8 @@ import type { Game } from 'boardgame.io';
 import type { BoardProps } from 'boardgame.io/react';
 import { NightMarket } from './night-market';
 import { Starhold } from './starhold';
+import { Caravan } from './caravan';
+import { Board as CaravanBoard, t as caravanT } from './caravan/client';
 import {
   Board as StarholdBoard, DEFAULT_ROOM_OPTIONS as STARHOLD_OPTIONS, RoomOptionsForm as StarholdOptionsForm, t as starholdT,
 } from './starhold/client';
@@ -48,5 +50,13 @@ export const CATALOG: readonly CatalogEntry[] = [
     maxPlayers: 8,
     setupForm: StarholdOptionsForm,
     defaultSetupData: STARHOLD_OPTIONS,
+  },
+  {
+    id: 'caravan',
+    title: caravanT('title'),
+    game: Caravan as Game,
+    board: CaravanBoard as ComponentType<BoardProps>,
+    minPlayers: 2,
+    maxPlayers: 5,
   },
 ];

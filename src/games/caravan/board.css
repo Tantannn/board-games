@@ -1,0 +1,71 @@
+/* Uses tokens from src/ui/ui.css */
+.cv-root {
+  --cv-bell: var(--c-p3); --cv-patron: var(--c-p4); --cv-camel: var(--c-p7); --cv-route: var(--c-p5);
+  --cv-gold: var(--c-p3); --cv-craft: var(--c-p6); --cv-landmark: var(--c-p1); --cv-setback: var(--c-p0);
+  --cv-broker: var(--c-p2);
+  height: 100dvh; display: flex; flex-direction: column; overflow: hidden;
+}
+.cv-status {
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  padding: 8px 16px; background: var(--c-panel); border-bottom: 1px solid var(--c-stall);
+}
+.cv-title { font-size: 1.2rem; margin: 0; color: var(--c-accent); letter-spacing: 0.15em; }
+.cv-spacer { flex: 1; }
+.cv-muted { color: var(--c-muted); font-size: 0.85rem; }
+.cv-banner { padding: 2px 10px; border-radius: 999px; background: var(--c-stall); }
+.cv-banner-me { background: var(--c-accent); color: var(--c-bg); font-weight: 700; }
+.cv-main { flex: 1; min-height: 0; display: grid; gap: 8px; padding: 8px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.cv-col { min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; scrollbar-width: thin; }
+.cv-panel { background: var(--c-panel); border-radius: 10px; padding: 8px 10px; }
+.cv-panel h3 { margin: 0 0 6px; font-size: 0.95rem; }
+.cv-active { box-shadow: 0 0 0 2px var(--c-accent); }
+.cv-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.cv-track { list-style: none; margin: 0 0 8px; padding: 0; display: flex; gap: 4px; flex-wrap: wrap; }
+.cv-bell { width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 50%; background: var(--c-stall); color: var(--c-muted); }
+.cv-bell-on { background: var(--cv-bell); }
+.cv-market-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+
+.cv-tiles { display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0; }
+.cv-tile {
+  --cv-tone: var(--c-muted);
+  display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 8px;
+  border: 2px solid var(--cv-tone); background: var(--c-stall); color: var(--c-text); font: inherit; font-size: 0.85rem;
+}
+button.cv-tile { cursor: pointer; }
+.cv-tile-on { background: color-mix(in srgb, var(--cv-tone) 30%, var(--c-stall)); box-shadow: 0 0 0 2px var(--c-accent); }
+.cv-tile-count { font-weight: 700; color: var(--c-accent); }
+.cv-kind-bell { --cv-tone: var(--cv-bell); }
+.cv-kind-broker { --cv-tone: var(--cv-broker); }
+.cv-kind-patron { --cv-tone: var(--cv-patron); }
+.cv-kind-camel { --cv-tone: var(--cv-camel); }
+.cv-kind-route { --cv-tone: var(--cv-route); }
+.cv-kind-gold { --cv-tone: var(--cv-gold); }
+.cv-kind-craft { --cv-tone: var(--cv-craft); }
+.cv-kind-landmark { --cv-tone: var(--cv-landmark); }
+.cv-kind-setback { --cv-tone: var(--cv-setback); }
+
+.cv-seals { display: flex; flex-wrap: wrap; gap: 6px; }
+.cv-seal {
+  width: 2.6rem; height: 2.6rem; border-radius: 50%; font: inherit; font-weight: 800; font-size: 1.1rem;
+  border: 2px solid var(--c-accent); background: var(--c-stall); color: var(--c-text);
+}
+.cv-seal:not(:disabled) { cursor: pointer; }
+.cv-seal-on { background: var(--c-accent); color: var(--c-bg); }
+
+.cv-players { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.cv-player { border-left: 4px solid var(--cv-p, var(--c-muted)); padding: 4px 8px; background: var(--c-stall); border-radius: 6px; }
+.cv-player-active { box-shadow: 0 0 0 2px var(--c-accent); }
+.cv-player-head { display: flex; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+.cv-p0 { --cv-p: var(--c-p0); } .cv-p1 { --cv-p: var(--c-p1); } .cv-p2 { --cv-p: var(--c-p2); } .cv-p3 { --cv-p: var(--c-p3); }
+.cv-p4 { --cv-p: var(--c-p4); } .cv-p5 { --cv-p: var(--c-p5); } .cv-p6 { --cv-p: var(--c-p6); } .cv-p7 { --cv-p: var(--c-p7); }
+
+.cv-scores { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.cv-scores th, .cv-scores td { padding: 4px 8px; text-align: left; vertical-align: top; }
+.cv-line { display: inline-block; margin-right: 10px; color: var(--c-muted); }
+.cv-log { list-style: none; margin: 0; padding: 0; max-height: 360px; overflow-y: auto; font-size: 0.9rem; display: grid; gap: 3px; scrollbar-width: thin; }
+
+@media (max-width: 800px) {
+  .cv-main { grid-template-columns: 1fr; overflow-y: auto; }
+  .cv-col { overflow: visible; }
+}
