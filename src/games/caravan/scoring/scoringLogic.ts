@@ -69,6 +69,20 @@ export const scoreSeason = (tableaus: Readonly<Record<string, readonly TileId[]>
   return { lines, kept };
 };
 
+/** Season scoring as if it ended now; Landmarks only when they would count (or for a whole-game projection). */
+export const projectedLines = (
+  tableaus: Readonly<Record<string, readonly TileId[]>>, withLandmarks: boolean,
+): Record<string, ScoreLine[]> => {
+  const { lines } = scoreSeason(tableaus);
+  if (!withLandmarks) return lines;
+  for (const id of Object.keys(tableaus)) {
+    const tiles = tableaus[id] ?? [];
+    push(lines, id, 'landmarkVariety', landmarkVarietyPoints(tiles));
+    push(lines, id, 'landmarkSets', landmarkSetPoints(tiles));
+  }
+  return lines;
+};
+
 /** Season 3 extras: Landmarks and the leftover Seal totals (all Seals, faceup or not). */
 export const scoreFinal = (
   tableaus: Readonly<Record<string, readonly TileId[]>>, sealTotals: Readonly<Record<string, number>>,

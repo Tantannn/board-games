@@ -1,5 +1,7 @@
 import { useRef, useState } from 'react';
 import type { BoardProps } from 'boardgame.io/react';
+import { useLogSfx, useSfxOnRise } from '@/lib';
+import { sfxFor } from './sounds';
 import { t } from './messages';
 import { MarketPanel } from './table/market/MarketPanel';
 import { AuctionPanel } from './table/play/AuctionPanel';
@@ -7,6 +9,7 @@ import { SealRack } from './table/play/SealRack';
 import { SetbackPanel } from './table/play/SetbackPanel';
 import { TurnActions } from './table/play/TurnActions';
 import { PlayersPanel } from './table/players/PlayersPanel';
+import { ScorePreview } from './table/players/ScorePreview';
 import { lastReport, ScorePanel } from './table/players/ScorePanel';
 import { LogPanel } from './table/status/LogPanel';
 import { displayNames } from './table/status/playerNames';
@@ -37,6 +40,11 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
   const myTurn = seated && stage.kind === 'turn' && stage.actor === me;
   const bidding = seated && stage.kind === 'auction' && stage.order[stage.step] === me;
   const report = lastReport(G);
+  const needsMe = myTurn || bidding || (seated && stage.kind === 'setback' && stage.actor === me);
+
+  useLogSfx(G.log, sfxFor);
+  useSfxOnRise(needsMe, 'turn');
+  useSfxOnRise(result !== null, 'fanfare');
 
   const clear = () => { setSealPick(null); setMarketPick([]); setDiscardPicks([]); };
   const toggleDiscard = (i: number) =>
@@ -50,7 +58,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
       <RulesDialog ref={rules} />
       <main className="cv-main">
         <div className="cv-col">
-          <MarketPanel G={G} picked={marketPick}
+          <MarketPanel G={G} me={me} picked={marketPick}
             onPick={myTurn ? (i) => setMarketPick((cur) => (cur.includes(i) ? cur.filter((x) => x !== i) : [...cur, i])) : null} />
           {myTurn && <TurnActions G={G} me={me} moves={moves} marketPick={marketPick} onSpent={clear} />}
           {stage.kind === 'auction' && (
@@ -73,6 +81,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
         </div>
         <div className="cv-col">
           <PlayersPanel G={G} me={me} names={names} />
+          {stage.kind !== 'over' && <ScorePreview G={G} names={names} />}
           <LogPanel log={G.log} names={names} />
         </div>
       </main>

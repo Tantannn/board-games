@@ -7,3 +7,4 @@ export { IconButton } from './IconButton';
 export { NumberStepper } from './NumberStepper';
 export { Pressable } from './Pressable';
 export { Select } from './Select';
+export { SoundToggle } from './SoundToggle';

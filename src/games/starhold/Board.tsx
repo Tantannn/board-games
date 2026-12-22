@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { InspectContext, InspectDialog, type InspectTarget } from './table/cards/inspect';
 import type { BoardProps } from 'boardgame.io/react';
+import { useLogSfx, useSfxOnRise } from '@/lib';
+import { sfxFor } from './sounds';
 import type { StarholdResult } from './game';
 import { t } from './messages';
 import { BuildPanel } from './table/play/BuildPanel';
@@ -46,6 +48,10 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
   const stage = G.stage;
   const myTurn = playing && stage.kind === 'turn' && stage.actor === me ? stage : null;
   const waitingFor = stage.kind === 'turn' && myTurn === null ? stage.actor : null;
+
+  useLogSfx(G.log, sfxFor);
+  useSfxOnRise(myTurn !== null, 'turn');
+  useSfxOnRise(result !== null, 'fanfare');
 
   const winnerName = result ? result.winners.map((id) => names[id] ?? id).join(' & ') : null;
 

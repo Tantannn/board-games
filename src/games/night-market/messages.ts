@@ -2,6 +2,8 @@ import { createT } from '@/lib';
 
 const en = {
   title: 'Night Market',
+  soundOn: 'Mute sound',
+  soundOff: 'Unmute sound',
   gameOver: 'Game over! Winner: {name}',
   nightStatus: 'Night {night}/{total} · {stage}',
   'stage.trade': 'Trading',

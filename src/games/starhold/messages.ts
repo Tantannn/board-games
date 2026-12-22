@@ -4,6 +4,8 @@ import { cardMessages } from './cardMessages';
 const en = {
   ...cardMessages,
   title: 'STARHOLD',
+  soundOn: 'Mute sound',
+  soundOff: 'Unmute sound',
   gameOver: 'Game over! Winner: {name}',
   roundStatus: 'Round {round}',
   you: '(you)',

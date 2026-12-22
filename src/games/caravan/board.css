@@ -45,6 +45,11 @@ button.cv-tile { cursor: pointer; }
 .cv-kind-landmark { --cv-tone: var(--cv-landmark); }
 .cv-kind-setback { --cv-tone: var(--cv-setback); }
 
+.cv-tip { margin-top: 4px; min-height: 8.5rem; box-sizing: border-box; padding: 6px 10px; border-radius: 6px; background: var(--c-bg); border: 1px dashed var(--c-muted); font-size: 0.85rem; }
+.cv-tip-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.cv-tip-closed { min-height: 0; }
+.cv-tip ul { margin: 2px 0 0; padding-left: 1.1em; display: grid; gap: 2px; }
+
 .cv-seals { display: flex; flex-wrap: wrap; gap: 6px; }
 .cv-seal {
   width: 2.6rem; height: 2.6rem; border-radius: 50%; font: inherit; font-weight: 800; font-size: 1.1rem;
@@ -77,6 +82,21 @@ button.cv-tile { cursor: pointer; }
 .cv-log-big { font-weight: 700; font-size: 1rem; padding: 3px 6px; margin: 2px 0; border-radius: 6px; background: color-mix(in srgb, var(--c-accent) 18%, var(--c-stall)); }
 @keyframes cv-log-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .cv-log-line { animation: none; } }
+
+.cv-rules { max-width: 680px; max-height: 88dvh; overflow-y: auto; }
+.cv-rules h3 { margin: 14px 0 6px; font-size: 0.95rem; color: var(--c-accent); }
+.cv-ico { font-size: 1.4rem; letter-spacing: 0.1em; white-space: nowrap; }
+.cv-rule-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.cv-rule-card { background: var(--c-stall); border-radius: 8px; padding: 8px; display: grid; gap: 2px; justify-items: center; text-align: center; }
+.cv-rule-card .cv-ico { font-size: 2rem; }
+.cv-rule-card p { margin: 0; font-size: 0.8rem; color: var(--c-muted); }
+.cv-flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.cv-flow-step { background: var(--c-stall); border-radius: 8px; padding: 4px 8px; font-size: 0.8rem; display: flex; gap: 6px; align-items: center; max-width: 190px; }
+.cv-flow-arrow { color: var(--c-accent); }
+.cv-rule-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.cv-rule-table td { padding: 4px 6px; border-bottom: 1px solid var(--c-stall); vertical-align: middle; }
+.cv-rule-pts { font-weight: 800; color: var(--c-accent); white-space: nowrap; }
+.cv-badge { font-size: 0.75rem; padding: 1px 7px; border-radius: 999px; background: var(--c-stall); white-space: nowrap; }
 
 @media (max-width: 800px) {
   .cv-main { grid-template-columns: 1fr; overflow-y: auto; }

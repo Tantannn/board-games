@@ -1,4 +1,5 @@
 import { log } from './log';
+import { isMuted } from './sfx';
 
 let audio: AudioContext | null = null;
 
@@ -7,6 +8,7 @@ const NOTE_GAP_S = 0.12;
 
 // Short chime via Web Audio (one note per frequency in Hz): no sound files to ship.
 export const playChime = (notes: readonly number[] = DEFAULT_NOTES): void => {
+  if (isMuted()) return;
   try {
     audio ??= new AudioContext();
     const ctx = audio;

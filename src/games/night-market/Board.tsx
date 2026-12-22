@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { useLogSfx, useSfxOnRise } from '@/lib';
+import { sfxFor } from './sounds';
 import { AlertToasts } from './alerts/AlertToasts';
 import { useGameAlerts } from './alerts/useGameAlerts';
 import type { BoardProps } from 'boardgame.io/react';
@@ -36,6 +38,9 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
   },
     playerID ?? '',
   );
+
+  useLogSfx(G.log, sfxFor);
+  useSfxOnRise(Boolean(ctx.gameover), 'fanfare');
 
   const [draft, setDraft] = useState(emptyDraft);
   const [pickedVendor, setPickedVendor] = useState<VendorType | null>(null);

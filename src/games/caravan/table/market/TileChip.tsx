@@ -7,9 +7,11 @@ interface TileChipProps {
   readonly count?: number;
   readonly selected?: boolean;
   readonly onClick?: (() => void) | undefined;
+  /** Fires on hover, focus and tap: used to show what the tile is worth. */
+  readonly onPreview?: (() => void) | undefined;
 }
 
-export const TileChip = ({ id, count, selected = false, onClick }: TileChipProps) => {
+export const TileChip = ({ id, count, selected = false, onClick, onPreview }: TileChipProps) => {
   const body = (
     <>
       <span className="cv-tile-icon" aria-hidden="true">{TILES[id].icon}</span>
@@ -18,6 +20,11 @@ export const TileChip = ({ id, count, selected = false, onClick }: TileChipProps
     </>
   );
   const cls = `cv-tile cv-kind-${tileKind(id)} ${selected ? 'cv-tile-on' : ''}`;
-  if (!onClick) return <span className={cls}>{body}</span>;
-  return <Pressable className={cls} aria-pressed={selected} onClick={onClick}>{body}</Pressable>;
+  const press = onClick ?? onPreview;
+  if (!press) return <span className={cls}>{body}</span>;
+  return (
+    <Pressable className={cls} aria-pressed={selected} onClick={press} onMouseEnter={onPreview} onFocus={onPreview}>
+      {body}
+    </Pressable>
+  );
 };

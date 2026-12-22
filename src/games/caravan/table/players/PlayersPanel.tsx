@@ -1,7 +1,11 @@
 import { tileKind, TILE_IDS, type TileId } from '../../constants';
-import { t } from '../../messages';
+import { useState } from 'react';
+import { t, tileName } from '../../messages';
+import { projectedLines, sumLines } from '../../scoring/scoringLogic';
+import { tileHint } from './tileHints';
 import type { CaravanView } from '../../types';
 import { TileChip } from '../market/TileChip';
+import { TipBox } from '../market/TipBox';
 
 interface PlayersPanelProps {
   readonly G: CaravanView;
@@ -14,6 +18,8 @@ const grouped = (tiles: readonly TileId[]) =>
   ORDER.map((id) => ({ id, count: tiles.filter((x) => x === id).length })).filter((g) => g.count > 0);
 
 export const PlayersPanel = ({ G, me, names }: PlayersPanelProps) => {
+  const [shown, setShown] = useState<{ player: string; id: TileId } | null>(null);
+  const projected = projectedLines(G.tableau, true);
   const active = G.stage.kind === 'turn' ? G.stage.actor : G.stage.kind === 'setback' ? G.stage.actor : null;
   return (
     <section className="cv-panel">
@@ -24,14 +30,20 @@ export const PlayersPanel = ({ G, me, names }: PlayersPanelProps) => {
             <div className="cv-player-head">
               <strong>{names[id] ?? id}{id === me ? ` ${t('you')}` : ''}</strong>
               <span>{t('score')}: <strong>{G.score[id]}</strong></span>
+              <span className="cv-muted" title={t('proj.help')}>
+                {t('proj.line', { n: Math.max(0, (G.score[id] ?? 0) + sumLines(projected[id] ?? [])) })}
+              </span>
               <span className="cv-muted">
                 {t('sealsUp', { n: G.up[id]?.length ?? 0 })} · {t('sealsDown', { n: G.downCount[id] ?? 0 })}
               </span>
             </div>
             <div className="cv-tiles">
-              {grouped(G.tableau[id] ?? []).map((g) => <TileChip key={g.id} id={g.id} count={g.count} />)}
+              {grouped(G.tableau[id] ?? []).map((g) => <TileChip key={g.id} id={g.id} count={g.count} selected={shown?.player === id && shown.id === g.id}
+                onPreview={() => setShown({ player: id, id: g.id })} />)}
               {(G.tableau[id] ?? []).length === 0 && <span className="cv-muted">{t('tableauEmpty')}</span>}
             </div>
+            <TipBox title={shown?.player === id ? tileName(shown.id) : undefined}
+              lines={shown?.player === id ? tileHint(shown.id, id, G.tableau) : undefined} />
           </li>
         ))}
       </ul>
