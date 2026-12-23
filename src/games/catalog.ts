@@ -4,6 +4,10 @@ import type { BoardProps } from 'boardgame.io/react';
 import { NightMarket } from './night-market';
 import { Starhold } from './starhold';
 import { Caravan } from './caravan';
+import { Cloudport } from './cloudport';
+import { Reliquary } from './reliquary';
+import { Board as ReliquaryBoard, t as reliquaryT } from './reliquary/client';
+import { Board as CloudportBoard, t as cloudportT } from './cloudport/client';
 import { Board as CaravanBoard, t as caravanT } from './caravan/client';
 import {
   Board as StarholdBoard, DEFAULT_ROOM_OPTIONS as STARHOLD_OPTIONS, RoomOptionsForm as StarholdOptionsForm, t as starholdT,
@@ -57,6 +61,22 @@ export const CATALOG: readonly CatalogEntry[] = [
     game: Caravan as Game,
     board: CaravanBoard as ComponentType<BoardProps>,
     minPlayers: 2,
+    maxPlayers: 5,
+  },
+  {
+    id: 'cloudport',
+    title: cloudportT('title'),
+    game: Cloudport as Game,
+    board: CloudportBoard as ComponentType<BoardProps>,
+    minPlayers: 3,
+    maxPlayers: 5,
+  },
+  {
+    id: 'reliquary',
+    title: reliquaryT('title'),
+    game: Reliquary as Game,
+    board: ReliquaryBoard as ComponentType<BoardProps>,
+    minPlayers: 3,
     maxPlayers: 5,
   },
 ];

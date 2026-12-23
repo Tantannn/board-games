@@ -100,6 +100,8 @@ export interface StarholdState {
   timer: TimerSettings;
   /** Server epoch ms when the current step's clock hits 0; null when the timer is off or the game is over. */
   phaseEndsAt: number | null;
+  /** The deadline is re-armed once, when the table first opens: the room may have waited for players. */
+  clockStarted: boolean;
   /** Identifies the current step so the clock re-arms only when the step changes. */
   clockKey: string;
 }
@@ -145,6 +147,7 @@ export interface StarholdMoves {
   fabricate: () => void;
   endTurn: () => void;
   timeUp: () => void;
+  startClock: () => void;
   hijack: (role: RoleId) => void;
   spyLook: (target: string) => void;
   spyTake: (index: number) => void;

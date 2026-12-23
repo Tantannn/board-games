@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { displayNames } from '../table/players/playerNames';
+import { displayNames } from '../playerNames';
 
 describe('displayNames', () => {
   it('uses typed names and falls back to Player N', () => {

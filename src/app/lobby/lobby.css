@@ -1,0 +1,16 @@
+/* Same look as the in-game panels; tokens from src/ui/ui.css */
+.lobby-root { min-height: 100dvh; box-sizing: border-box; padding: 24px 12px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.lobby-title { margin: 0; font-size: 1.8rem; color: var(--c-accent); letter-spacing: 0.15em; text-align: center; }
+.lobby-panel { width: 100%; max-width: 480px; box-sizing: border-box; background: var(--c-panel); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.lobby-panel fieldset { margin: 0; border: 1px solid var(--c-stall); border-radius: 8px; }
+.lobby-games { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.lobby-game { display: flex; flex-direction: column; gap: 4px; padding: 12px 8px; font: inherit; color: var(--c-text); background: var(--c-stall); border: 0; border-radius: 8px; cursor: pointer; }
+.lobby-game[aria-pressed='true'] { outline: 2px solid var(--c-accent); }
+.lobby-muted { color: var(--c-muted); font-size: 0.85rem; }
+.lobby-field { display: flex; flex-direction: column; gap: 4px; }
+.lobby-row { display: flex; gap: 8px; }
+.lobby-input { flex: 1; min-width: 0; font: inherit; background: var(--c-bg); color: var(--c-text); border: 1px solid var(--c-muted); border-radius: 8px; padding: 6px 8px; }
+.lobby-error { margin: 0; color: var(--c-p0); }
+@media (pointer: coarse) { .lobby-input { min-height: 44px; box-sizing: border-box; } }
+.lobby-seats { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.lobby-seat { background: var(--c-stall); border-radius: 8px; padding: 8px 10px; }

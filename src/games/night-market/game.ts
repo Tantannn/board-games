@@ -70,6 +70,7 @@ export const NightMarket: Game<NightMarketState> = {
       lastDraw: {},
       timer,
       phaseEndsAt: phaseDeadline(timer, 'claim', now),
+      clockStarted: false,
       left: [],
     };
     startNight(G, ctx.playOrder, now);
@@ -223,6 +224,15 @@ export const NightMarket: Game<NightMarketState> = {
         if (G.ready.includes(playerID)) return;
         G.ready.push(playerID);
         if (allDone(G, ctx.playOrder)) startPlacing(G, ctx.playOrder, Date.now());
+      },
+    },
+
+    startClock: {
+      client: false,
+      move: ({ G }) => {
+        if (G.clockStarted) return INVALID_MOVE;
+        G.clockStarted = true;
+        if (G.stage === 'claim') G.phaseEndsAt = phaseDeadline(G.timer, 'claim', Date.now());
       },
     },
 

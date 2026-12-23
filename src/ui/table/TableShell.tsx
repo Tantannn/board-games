@@ -1,0 +1,48 @@
+import { useRef, type ReactNode } from 'react';
+import { Button } from '../Button';
+import { ExitButton } from '../ExitButton';
+import { SoundToggle } from '../SoundToggle';
+import './table.css';
+
+interface TableShellProps {
+  readonly title: string;
+  /** Round, game-over line, extra counters. */
+  readonly status: ReactNode;
+  /** Whose turn; null once the game is over. */
+  readonly turn: { readonly text: string; readonly mine: boolean } | null;
+  readonly labels: {
+    readonly rules: string; readonly close: string; readonly mute: string; readonly unmute: string;
+  };
+  readonly rules: ReactNode;
+  readonly left: ReactNode;
+  readonly right: ReactNode;
+}
+
+export const TableShell = ({ title, status, turn, labels, rules, left, right }: TableShellProps) => {
+  const dialog = useRef<HTMLDialogElement>(null);
+
+  return (
+    <div className="tb-root">
+      <header className="tb-status">
+        <h1 className="tb-title">{title}</h1>
+        {status}
+        {turn && <span className={`tb-banner ${turn.mine ? 'tb-banner-me' : ''}`}>{turn.text}</span>}
+        <span className="tb-spacer" />
+        <SoundToggle muteLabel={labels.mute} unmuteLabel={labels.unmute} />
+        <Button size="sm" onClick={() => dialog.current?.showModal()}>{labels.rules}</Button>
+        <ExitButton />
+      </header>
+      <dialog ref={dialog} className="ui-dialog tb-rules">
+        <h2>{title}</h2>
+        {rules}
+        <form method="dialog" className="ui-dialog-actions">
+          <Button type="submit" variant="primary">{labels.close}</Button>
+        </form>
+      </dialog>
+      <main className="tb-main">
+        <div className="tb-col">{left}</div>
+        <div className="tb-col">{right}</div>
+      </main>
+    </div>
+  );
+};

@@ -1,0 +1,33 @@
+/* Cloudport pieces; the table layout lives in src/ui/table. */
+.cp-brass { --cp-tone: var(--c-p3); }
+.cp-amber { --cp-tone: var(--c-p7); }
+.cp-silk { --cp-tone: var(--c-p1); }
+.cp-aether { --cp-tone: var(--c-p2); }
+.cp-cargo { color: var(--cp-tone); }
+
+.cp-lane { border-left: 4px solid var(--cp-tone); padding-left: 8px; margin: 8px 0; }
+.cp-lane-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+.cp-track { list-style: none; margin: 4px 0; padding: 0; display: flex; gap: 3px; }
+.cp-track li { flex: 1; min-width: 0; text-align: center; padding: 3px 0; border-radius: 6px; background: var(--c-stall); color: var(--c-muted); font-size: 0.75rem; }
+.cp-track .cp-gate { border: 1px dashed var(--c-accent); }
+.cp-track .cp-here { background: var(--cp-tone, var(--c-accent)); color: var(--c-bg); font-weight: 800; }
+.cp-seat, .cp-pick { padding: 4px 10px; border-radius: 8px; background: var(--c-stall); border: 1px solid transparent; font: inherit; font-size: 0.85rem; color: var(--c-text); }
+span.cp-seat.tb-muted { color: var(--c-muted); }
+span.cp-seat.tb-who { color: var(--tb-player); border-color: var(--tb-player); }
+.cp-pick { border-color: var(--cp-tone); cursor: pointer; }
+.cp-pick[aria-pressed='true'] { background: var(--cp-tone); color: var(--c-bg); font-weight: 700; }
+.cp-open { border-color: var(--c-accent); cursor: pointer; }
+
+.cp-spots { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 6px; }
+.cp-spot { display: grid; gap: 2px; align-content: start; text-align: left; padding: 6px 8px; border-radius: 8px; background: var(--c-stall); border: 1px solid transparent; font: inherit; font-size: 0.85rem; color: var(--c-text); }
+.cp-spot.cp-open { border-color: var(--c-accent); }
+
+.cp-exchange { display: grid; grid-template-columns: 6rem minmax(0, 1fr) 5rem; gap: 8px; align-items: center; }
+.cp-shares, .cp-players { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.cp-share { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--c-stall); border-left: 4px solid var(--cp-tone); border-radius: 8px; padding: 4px 8px; }
+.cp-player { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; background: var(--c-stall); border-radius: 8px; padding: 5px 8px; }
+
+
+@media (max-width: 800px) {
+  .cp-track { gap: 1px; }
+}

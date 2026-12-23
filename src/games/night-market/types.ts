@@ -95,6 +95,8 @@ export interface NightMarketState {
   timer: TimerSettings;
   /** Server epoch ms when the current phase's clock hits 0; null when the timer is off or the game is over. */
   phaseEndsAt: number | null;
+  /** The deadline is re-armed once, when the table first opens: the room may have waited for players. */
+  clockStarted: boolean;
   /** Players who quit: always count as Done, get no new deals, cannot win. */
   left: string[];
 }
@@ -134,6 +136,7 @@ export interface NightMarketMoves {
   finishPlacing: () => void;
   setReady: (ready: boolean) => void;
   timeUp: () => void;
+  startClock: () => void;
   quit: () => void;
 }
 

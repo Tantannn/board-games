@@ -1,0 +1,36 @@
+/* Shared game-table layout: status bar, two scrolling columns, panels, player colours. */
+.tb-root { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+.tb-status { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 8px 16px; background: var(--c-panel); border-bottom: 1px solid var(--c-stall); }
+.tb-title { font-size: 1.2rem; margin: 0; color: var(--c-accent); letter-spacing: 0.15em; }
+.tb-spacer { flex: 1; }
+.tb-muted { color: var(--c-muted); font-size: 0.85rem; }
+.tb-banner, .tb-badge { padding: 2px 10px; border-radius: 999px; background: var(--c-stall); }
+.tb-banner-me, .tb-badge { background: var(--c-accent); color: var(--c-bg); font-weight: 700; }
+.tb-badge { font-size: 0.7rem; }
+.tb-main { flex: 1; min-height: 0; display: grid; gap: 8px; padding: 8px; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+.tb-col { min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; scrollbar-width: thin; }
+.tb-col > * { flex: none; }
+.tb-panel { background: var(--c-panel); border-radius: 10px; padding: 8px 10px; }
+.tb-panel h3 { margin: 0 0 6px; font-size: 0.95rem; }
+.tb-active { outline: 2px solid var(--c-accent); outline-offset: -2px; }
+.tb-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0; }
+
+.tb-p0 { --tb-player: var(--c-p0); }
+.tb-p1 { --tb-player: var(--c-p1); }
+.tb-p2 { --tb-player: var(--c-p2); }
+.tb-p3 { --tb-player: var(--c-p3); }
+.tb-p4 { --tb-player: var(--c-p4); }
+.tb-who { color: var(--tb-player, var(--c-text)); font-weight: 700; }
+
+.tb-log { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; max-height: 320px; overflow-y: auto; font-size: 0.85rem; scrollbar-width: thin; }
+.tb-log-head { color: var(--c-accent); font-weight: 700; }
+
+.tb-rules { max-width: 640px; max-height: 88dvh; overflow-y: auto; }
+.tb-rules h3 { margin: 12px 0 4px; font-size: 0.95rem; color: var(--c-accent); }
+
+@media (max-width: 800px) {
+  .tb-main { grid-template-columns: minmax(0, 1fr); grid-auto-rows: max-content; overflow-y: auto; }
+  .tb-col { overflow: visible; min-height: auto; }
+  .tb-status { gap: 8px 12px; padding: 6px 12px; }
+  .tb-rules { max-width: calc(100vw - 24px); }
+}

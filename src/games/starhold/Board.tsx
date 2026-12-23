@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { InspectContext, InspectDialog, type InspectTarget } from './table/cards/inspect';
 import type { BoardProps } from 'boardgame.io/react';
-import { useLogSfx, useSfxOnRise } from '@/lib';
+import { displayNames, useLogSfx, useSfxOnRise, useWhen } from '@/lib';
 import { sfxFor } from './sounds';
 import type { StarholdResult } from './game';
 import { t } from './messages';
 import { BuildPanel } from './table/play/BuildPanel';
-import { displayNames } from './table/players/playerNames';
 import { DraftPanel } from './table/play/DraftPanel';
 import { LogPanel } from './table/log/LogPanel';
 import { PlayersPanel } from './table/players/PlayersPanel';
@@ -28,8 +27,18 @@ const asResult = (gameover: unknown): StarholdResult | null =>
     ? (gameover as StarholdResult)
     : null;
 
+/** A player who left gets no turn chime. */
+const isTurnOf = ({ stage, left }: StarholdView, id: string | null): boolean =>
+  stage.kind === 'turn' && stage.actor === id && !left.includes(stage.actor);
+
 export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardProps<StarholdView>) => {
   const { current, waiting, dismiss } = useToasts(G.log);
+
+  useLogSfx(G.log, sfxFor);
+  useSfxOnRise(asResult(ctx.gameover) === null && isTurnOf(G, playerID), 'turn');
+  useSfxOnRise(asResult(ctx.gameover) !== null, 'fanfare');
+  useWhen(playerID !== null && !G.clockStarted && G.phaseEndsAt !== null,
+    () => (rawMoves as unknown as StarholdMoves).startClock());
 
   const rules = useRef<HTMLDialogElement>(null);
 
@@ -48,10 +57,6 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
   const stage = G.stage;
   const myTurn = playing && stage.kind === 'turn' && stage.actor === me ? stage : null;
   const waitingFor = stage.kind === 'turn' && myTurn === null ? stage.actor : null;
-
-  useLogSfx(G.log, sfxFor);
-  useSfxOnRise(myTurn !== null, 'turn');
-  useSfxOnRise(result !== null, 'fanfare');
 
   const winnerName = result ? result.winners.map((id) => names[id] ?? id).join(' & ') : null;
 

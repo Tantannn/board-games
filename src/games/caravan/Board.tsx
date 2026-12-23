@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import type { BoardProps } from 'boardgame.io/react';
-import { useLogSfx, useSfxOnRise } from '@/lib';
+import { displayNames, useLogSfx, useSfxOnRise } from '@/lib';
 import { sfxFor } from './sounds';
 import { t } from './messages';
 import { MarketPanel } from './table/market/MarketPanel';
@@ -12,7 +12,6 @@ import { PlayersPanel } from './table/players/PlayersPanel';
 import { ScorePreview } from './table/players/ScorePreview';
 import { lastReport, ScorePanel } from './table/players/ScorePanel';
 import { LogPanel } from './table/status/LogPanel';
-import { displayNames } from './table/status/playerNames';
 import { RulesDialog } from './table/status/RulesDialog';
 import { StatusBar } from './table/status/StatusBar';
 import type { CaravanMoves, CaravanResult, CaravanView } from './types';
@@ -23,7 +22,16 @@ const asResult = (gameover: unknown): CaravanResult | null =>
     ? (gameover as CaravanResult)
     : null;
 
+const needsPlayer = ({ stage }: CaravanView, id: string | null): boolean => {
+  if (stage.kind === 'auction') return stage.order[stage.step] === id;
+  return (stage.kind === 'turn' || stage.kind === 'setback') && stage.actor === id;
+};
+
 export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardProps<CaravanView>) => {
+  useLogSfx(G.log, sfxFor);
+  useSfxOnRise(needsPlayer(G, playerID), 'turn');
+  useSfxOnRise(asResult(ctx.gameover) !== null, 'fanfare');
+
   const rules = useRef<HTMLDialogElement>(null);
 
   const [sealPick, setSealPick] = useState<number | null>(null);
@@ -40,11 +48,6 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
   const myTurn = seated && stage.kind === 'turn' && stage.actor === me;
   const bidding = seated && stage.kind === 'auction' && stage.order[stage.step] === me;
   const report = lastReport(G);
-  const needsMe = myTurn || bidding || (seated && stage.kind === 'setback' && stage.actor === me);
-
-  useLogSfx(G.log, sfxFor);
-  useSfxOnRise(needsMe, 'turn');
-  useSfxOnRise(result !== null, 'fanfare');
 
   const clear = () => { setSealPick(null); setMarketPick([]); setDiscardPicks([]); };
   const toggleDiscard = (i: number) =>

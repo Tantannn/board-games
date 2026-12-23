@@ -1,0 +1,68 @@
+import type { BoardProps } from 'boardgame.io/react';
+import { displayNames, useLogSfx, useSfxOnRise } from '@/lib';
+import { t } from './messages';
+import { sfxFor } from './sounds';
+import { ExchangePanel } from './table/board/ExchangePanel';
+import { LaneBoard } from './table/board/LaneBoard';
+import { SideBets } from './table/board/SideBets';
+import { ActionPanel } from './table/play/ActionPanel';
+import { PlayersPanel } from './table/players/PlayersPanel';
+import { SharesPanel } from './table/players/SharesPanel';
+import { LogPanel } from './table/status/LogPanel';
+import { RulesBody } from './table/status/RulesBody';
+import type { CloudportMoves, CloudportResult, CloudportView } from './types';
+import { TableShell } from '@/ui';
+import './board.css';
+
+const asResult = (gameover: unknown): CloudportResult | null =>
+  typeof gameover === 'object' && gameover !== null && 'winners' in gameover && 'scores' in gameover
+    ? (gameover as CloudportResult)
+    : null;
+
+export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardProps<CloudportView>) => {
+  useLogSfx(G.log, sfxFor);
+  useSfxOnRise(G.stage.kind !== 'over' && G.stage.actor === playerID, 'turn');
+  useSfxOnRise(ctx.gameover !== undefined, 'fanfare');
+
+  const me = playerID ?? '';
+  const names = displayNames(Object.keys(G.cash), matchData);
+  const result = asResult(ctx.gameover);
+  const seated = G.cash[me] !== undefined;
+  const myTurn = G.stage.kind !== 'over' && G.stage.actor === me;
+  const cash = myTurn && G.stage.kind === 'place' ? (G.cash[me] ?? 0) : null;
+  const winnerName = result ? result.winners.map((id) => names[id] ?? id).join(' & ') : null;
+  // boardgame.io types moves loosely; the shape is fixed by game.ts.
+  const moves = rawMoves as unknown as CloudportMoves;
+
+  const actor = G.stage.kind === 'over' || winnerName !== null ? null : G.stage.actor;
+
+  return (
+    <TableShell
+      title={t('title')}
+      status={winnerName === null
+        ? <span>{t('run', { n: G.run })}</span>
+        : <strong role="status">{t('gameOver', { name: winnerName })}</strong>}
+      turn={actor === null ? null : {
+        mine: actor === me,
+        text: actor === me ? t('yourTurn') : t('turnOf', { name: names[actor] ?? actor }),
+      }}
+      labels={{ rules: t('rules'), close: t('close'), mute: t('soundOn'), unmute: t('soundOff') }}
+      rules={<RulesBody />}
+      left={(
+        <>
+          <ActionPanel G={G} me={me} names={names} moves={moves} cash={cash} />
+          <LaneBoard G={G} names={names} cash={cash} onPlace={(ship) => moves.placeShip(ship)} />
+          <SideBets G={G} names={names} cash={cash} onPlace={(spot) => moves.placeSpot(spot)} />
+        </>
+      )}
+      right={(
+        <>
+          {seated && <SharesPanel G={G} me={me} moves={moves} />}
+          <ExchangePanel G={G} />
+          <PlayersPanel G={G} me={me} names={names} />
+          <LogPanel log={G.log} names={names} />
+        </>
+      )}
+    />
+  );
+};

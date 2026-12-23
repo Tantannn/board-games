@@ -32,7 +32,7 @@ const makeState = (): NightMarketState => ({
   log: [],
   lastDraw: {},
   timer: { mode: 'off', seconds: { claim: 45, draw: 20, trade: 180, place: 60 } },
-  phaseEndsAt: null,
+  clockStarted: true, phaseEndsAt: null,
   left: [],
 });
 

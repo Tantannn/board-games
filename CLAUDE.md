@@ -42,8 +42,12 @@ src/games/                 one folder per game, flat catalog of peers
     (tests in __tests__/ next to the code they cover)
   starhold/                role-draft + station-building game (Citadels-style, sci-fi). game.ts, constants.ts (SECTORS),
                            flow/ (rounds, role calls), moves/, draft/, sectors/, scoring/, table/{cards,log,play,players,status} (UI), view.ts (hides secrets)
+  cloudport/             airship bidding, shares and placement game (3–5). constants.ts, flow/ (step script, settle),
+                           moves/, rules/ (pure logic), table/{board,play,players,status} (UI), view.ts (hides secrets)
+  reliquary/             auction and card-value game (3–5). cards.ts (deck), flow/, moves/, rules/, table/, view.ts
 src/ui/                    design system: tokens (ui.css), Button, IconButton, NumberStepper, Select, Pressable, ConfirmDialog
-src/lib/                   generic, domain-free (log, createT i18n, assertNever, playChime)
+                           table/ (TableShell, LogList): shared game-table layout
+src/lib/                   generic, domain-free (log, createT i18n, assertNever, playChime, displayNames)
 docs/adr/                  decisions
 ```
 Layers: `app → games → ui / lib`. Raw `<button>` is banned outside `src/ui/` (lint): use a primitive. A game never imports `app`. Games never import each other.

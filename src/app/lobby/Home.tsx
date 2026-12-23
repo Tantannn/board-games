@@ -4,7 +4,8 @@ import { CATALOG, type CatalogEntry } from '@/games';
 import { failed, IDLE, PENDING, type RequestState } from './requestState';
 import { t } from '../messages';
 import { SERVER_URL } from './serverUrl';
-import { Button, NumberStepper, Select } from '@/ui';
+import { Button, NumberStepper, Pressable } from '@/ui';
+import './lobby.css';
 
 const lobby = new LobbyClient({ server: SERVER_URL });
 
@@ -25,6 +26,13 @@ export const Home = ({ onCreated }: HomeProps) => {
   const SetupForm = entry?.setupForm;
   const roomSetup = setupData ?? entry?.defaultSetupData;
 
+  const pick = (next: CatalogEntry) => {
+    if (next.id === gameId) return;
+    setGameId(next.id);
+    setSetupData(undefined);
+    setNumPlayers((n) => clampPlayers(n, next));
+  };
+
   const create = async () => {
     if (!entry || request.status === 'pending') return;
     setRequest(PENDING);
@@ -40,26 +48,26 @@ export const Home = ({ onCreated }: HomeProps) => {
   };
 
   return (
-    <main className="app-root">
-      <h1>{t('appTitle')}</h1>
-      <section className="app-panel">
-        <label>{t('game')}{' '}
-          <Select value={gameId} onChange={(e) => {
-            setGameId(e.target.value);
-            setSetupData(undefined);
-          }}>
-            {CATALOG.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}
-          </Select>
-        </label>{' '}
+    <main className="lobby-root">
+      <h1 className="lobby-title">{t('appTitle')}</h1>
+      <section className="lobby-panel">
+        <div className="lobby-games" role="group" aria-label={t('game')}>
+          {CATALOG.map((c) => (
+            <Pressable key={c.id} className="lobby-game" aria-pressed={c.id === gameId} onClick={() => pick(c)}>
+              <strong>{c.title}</strong>
+              <span className="lobby-muted">{t('playerRange', { min: c.minPlayers, max: c.maxPlayers })}</span>
+            </Pressable>
+          ))}
+        </div>
         {entry && (
           <NumberStepper label={t('players')} value={numPlayers} min={entry.minPlayers} max={entry.maxPlayers}
             lessLabel={t('fewerPlayers')} moreLabel={t('morePlayers')} onChange={setNumPlayers} />
-        )}{' '}
+        )}
         {SetupForm && <SetupForm value={roomSetup} onChange={setSetupData} />}
-        <Button variant="primary" disabled={request.status === 'pending'} onClick={() => void create()}>
+        <Button variant="primary" size="lg" disabled={request.status === 'pending'} onClick={() => void create()}>
           {request.status === 'pending' ? t('creating') : t('createRoom')}
         </Button>
-        {request.status === 'error' && <p role="alert">{request.message}</p>}
+        {request.status === 'error' && <p role="alert" className="lobby-error">{request.message}</p>}
       </section>
     </main>
   );

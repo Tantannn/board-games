@@ -18,10 +18,15 @@ export const App = () => {
     setRoute({ gameId, matchID });
   };
 
+  const goHome = () => {
+    window.history.pushState(null, '', window.location.pathname);
+    setRoute(readUrl());
+  };
+
   return (
     <ErrorBoundary>
       {entry && route.matchID
-        ? <Room key={route.matchID} entry={entry} matchID={route.matchID} />
+        ? <Room key={route.matchID} entry={entry} matchID={route.matchID} onExit={goHome} />
         : <Home onCreated={openRoom} />}
     </ErrorBoundary>
   );

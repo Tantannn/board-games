@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useLogSfx, useSfxOnRise } from '@/lib';
+import { useLogSfx, useSfxOnRise, useWhen } from '@/lib';
 import { sfxFor } from './sounds';
 import { AlertToasts } from './alerts/AlertToasts';
 import { useGameAlerts } from './alerts/useGameAlerts';
@@ -50,6 +50,8 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
 
   useLogSfx(G.log, sfxFor);
   useSfxOnRise(Boolean(ctx.gameover), 'fanfare');
+  useWhen(playerID !== null && !G.clockStarted && G.phaseEndsAt !== null,
+    () => (rawMoves as unknown as NightMarketMoves).startClock());
 
   const [draft, setDraft] = useState(emptyDraft);
   const [pickedVendor, setPickedVendor] = useState<VendorType | null>(null);

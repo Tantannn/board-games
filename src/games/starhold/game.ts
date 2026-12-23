@@ -70,6 +70,7 @@ export const Starhold: Game<StarholdState> = {
       left: [],
       timer: parseTimer(setupData),
       phaseEndsAt: null,
+      clockStarted: false,
       clockKey: '',
     };
     for (const id of seats) giveCards(G, random, id, START_HAND);
@@ -90,6 +91,13 @@ export const Starhold: Game<StarholdState> = {
     ...turnMoves,
     ...roleMoves,
     ...expansionMoves,
+
+    // onMove re-arms the clock once the key is cleared.
+    startClock: serverMove(({ G }) => {
+      if (G.clockStarted) return INVALID_MOVE;
+      G.clockStarted = true;
+      G.clockKey = '';
+    }),
 
     // Any client may call this when its clock shows 0; the server checks the deadline itself.
     timeUp: serverMove(({ G, ctx, random }) => {
