@@ -1,3 +1,5 @@
+import { AvatarZoom, type AvatarId } from '@/ui';
+import { florinSprite } from '../../assets';
 import { t } from '../../messages';
 import { fortune } from '../../rules/moneyLogic';
 import type { CloudportView } from '../../types';
@@ -6,9 +8,10 @@ interface PlayersPanelProps {
   readonly G: CloudportView;
   readonly me: string;
   readonly names: Readonly<Record<string, string>>;
+  readonly avatars: Readonly<Record<string, AvatarId>>;
 }
 
-export const PlayersPanel = ({ G, me, names }: PlayersPanelProps) => {
+export const PlayersPanel = ({ G, me, names, avatars }: PlayersPanelProps) => {
   const actor = G.stage.kind === 'over' ? null : G.stage.actor;
 
   return (
@@ -21,9 +24,13 @@ export const PlayersPanel = ({ G, me, names }: PlayersPanelProps) => {
           const mortgaged = G.mortgaged[id] ?? [];
           return (
             <li key={id} className={`cp-player tb-p${id} ${actor === id ? 'tb-active' : ''}`}>
-              <strong className="tb-who">{names[id] ?? id}{id === me ? ` ${t('you')}` : ''}</strong>
+              <strong className="tb-who"><AvatarZoom id={avatars[id] ?? 'propeller'} name={names[id] ?? id}
+ labels={{ enlarge: t('enlargePawn'), close: t('close') }} /> {names[id] ?? id}{id === me ? ` ${t('you')}` : ''}</strong>
               {G.admiral === id && <span className="tb-badge">{t('admiral')}</span>}
-              <span>{t('cash', { n: cash === null ? t('secret') : t('florins', { n: cash }) })}</span>
+              <span>
+                <img className="cp-cargo-img" src={florinSprite()} alt="" loading="lazy" />
+                {t('cash', { n: cash === null ? t('secret') : t('florins', { n: cash }) })}
+              </span>
               <span>{t('agents', { n: G.agents[id] ?? 0 })}</span>
               <span className="tb-muted">{t('hidden', { n: G.hiddenShares[id] ?? 0 })}</span>
               {mortgaged.length > 0 && (

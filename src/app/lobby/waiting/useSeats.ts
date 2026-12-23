@@ -3,7 +3,7 @@ import type { LobbyClient } from 'boardgame.io/client';
 
 const POLL_MS = 2000;
 
-export interface SeatInfo { readonly id: number; readonly name?: string | undefined }
+export interface SeatInfo { readonly id: number; readonly name?: string | undefined; readonly data?: unknown }
 
 export type SeatsState =
   | { readonly status: 'loading' }

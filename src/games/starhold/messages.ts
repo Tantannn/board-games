@@ -1,9 +1,12 @@
 import { createT } from '@/lib';
 import { cardMessages } from './cardMessages';
+import { rulesMessages } from './rulesMessages';
 
 const en = {
   ...cardMessages,
+  ...rulesMessages,
   title: 'STARHOLD',
+  blurb: 'Secretly draft a role each round (Citadel), then take turns in role order to gather credits, build sectors and use your ability. Best station at the end wins.',
   soundOn: 'Mute sound',
   soundOff: 'Unmute sound',
   gameOver: 'Game over! Winner: {name}',
@@ -25,6 +28,7 @@ const en = {
   players: 'Players',
   stationEmpty: 'No sectors yet',
   handCount: '{n} cards',
+  handCountOne: '1 card',
   yourHand: 'Your hand',
   handEmpty: 'Hand is empty.',
   cost: 'Cost {n}',
@@ -183,16 +187,8 @@ const en = {
   'roles.none': 'None (8 roles)',
   'roles.rule': '2 players use 8 roles (no Galactic CEO). 3 and 8 players always add a slot-9 role. The Consul needs 5+ players.',
   rulesTitle: 'How to play STARHOLD',
-  rulesBody1: 'Each round: draft a secret role, then roles are called 1 to 8. When yours is called, reveal it and take your turn.',
-  rulesBody2: 'Turn: gather (2 Credits, or scan 2 cards and keep 1), construct (1 sector, paid in Credits), use your ability.',
-  rulesBody3: 'The game ends the round after someone builds their 7th sector (8th with 2-3 players; Megastructure counts as 2). Everyone still plays out that round.',
-  rulesWinTitle: 'How you win',
-  rulesWin1: 'Score = the cost of every sector in your station, plus bonuses.',
-  rulesWin2: 'Full spectrum +3: one sector of all 5 types (Anomaly Zone can fill one missing type).',
-  rulesWin3: 'First online +4: the first player to finish. Other players who finish in the final round get +2.',
-  rulesWin4: 'Experimental sectors add their own points (Stargate, Credit Vault, Holo-Monument...). An Encrypted Cache in hand is +3.',
-  rulesWin5: 'Highest total wins. A tie goes to the player who revealed the highest-ranked role in the last round.',
   close: 'Close',
+  enlargePawn: 'See this pawn large',
 } as const;
 
 export const t = createT(en);

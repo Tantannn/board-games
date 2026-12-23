@@ -1,3 +1,4 @@
+import { seatAvatars } from '@/ui';
 import { useRef, useState } from 'react';
 import type { BoardProps } from 'boardgame.io/react';
 import { displayNames, useLogSfx, useSfxOnRise } from '@/lib';
@@ -42,6 +43,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
   const moves = rawMoves as unknown as CaravanMoves;
   const me = playerID ?? '';
   const names = displayNames(Object.keys(G.score), matchData);
+  const avatars = seatAvatars(Object.keys(G.score), matchData);
   const result = asResult(ctx.gameover);
   const seated = G.score[me] !== undefined;
   const stage = G.stage;
@@ -63,6 +65,11 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
         <div className="cv-col">
           <MarketPanel G={G} me={me} picked={marketPick}
             onPick={myTurn ? (i) => setMarketPick((cur) => (cur.includes(i) ? cur.filter((x) => x !== i) : [...cur, i])) : null} />
+          {report && (stage.kind === 'over' || report.season === G.season - 1) && (
+            <ScorePanel report={report} final={stage.kind === 'over'} names={names} />
+          )}
+        </div>
+        <div className="cv-col">
           {myTurn && <TurnActions G={G} me={me} moves={moves} marketPick={marketPick} onSpent={clear} />}
           {stage.kind === 'auction' && (
             <AuctionPanel G={G} auction={stage} me={me} names={names} moves={moves} sealPick={sealPick} onSpent={clear} />
@@ -74,16 +81,11 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
           {seated && stage.kind === 'turn' && !myTurn && result === null && (
             <p className="cv-panel">{t('waiting', { name: names[stage.actor] ?? stage.actor })}</p>
           )}
-          {report && (stage.kind === 'over' || report.season === G.season - 1) && (
-            <ScorePanel report={report} final={stage.kind === 'over'} names={names} />
-          )}
           {seated && (
             <SealRack G={G} me={me} selected={sealPick}
               onPick={bidding ? (n) => setSealPick((cur) => (cur === n ? null : n)) : null} />
           )}
-        </div>
-        <div className="cv-col">
-          <PlayersPanel G={G} me={me} names={names} />
+          <PlayersPanel G={G} me={me} names={names} avatars={avatars} />
           {stage.kind !== 'over' && <ScorePreview G={G} names={names} />}
           <LogPanel log={G.log} names={names} />
         </div>

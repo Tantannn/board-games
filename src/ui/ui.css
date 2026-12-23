@@ -51,3 +51,20 @@
 @media (max-width: 600px) {
   .ui-dialog { max-width: calc(100vw - 24px); box-sizing: border-box; }
 }
+
+/* ZoomImage */
+.ui-zoomimg { position: relative; display: inline-block; line-height: 0; }
+.ui-zoomimg-btn { padding: 0; border: 0; background: none; cursor: zoom-in; line-height: 0; display: block; }
+.ui-zoomimg-dialog { max-width: none; padding: 8px; }
+.ui-zoomimg-dialog img { display: block; max-width: 92vw; max-height: calc(100dvh - 96px); width: auto; height: auto; border-radius: 12px; }
+.ui-zoomimg-dialog .ui-dialog-actions { margin-top: 8px; line-height: normal; }
+
+/* Avatars */
+.ui-avatar { height: 1.6em; width: auto; object-fit: contain; vertical-align: middle; filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.5)); }
+.ui-avatar-picker { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.ui-avatar-choice { display: grid; place-items: center; padding: 6px 4px; border-radius: 10px; border: 2px solid var(--c-stall); background: var(--c-stall); cursor: pointer; }
+.ui-avatar-choice .ui-avatar { height: 4.2rem; }
+.ui-avatar-choice[aria-pressed='true'] { border-color: var(--c-accent); background: color-mix(in srgb, var(--c-accent) 18%, var(--c-stall)); }
+.ui-avatar-choice:disabled { opacity: 0.3; cursor: not-allowed; }
+.ui-zoomimg-caption { line-height: 1.4; max-width: 60ch; margin-top: 8px; }
+.ui-zoomimg-caption p { margin: 2px 0 0; color: var(--c-muted); }

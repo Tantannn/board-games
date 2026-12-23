@@ -1,23 +1,33 @@
+import { coinSprite } from '../assets';
 import { t } from '../messages';
 import { VendorMini } from '../cards/VendorMini';
 import { MARKET } from '../market/marketLayout';
 import { nightlyIncome } from '../scoring/scoringLogic';
 import type { NightMarketView } from '../types';
-import { Button } from '@/ui';
+import { AvatarZoom, Button, type AvatarId } from '@/ui';
 
 interface PlayersPanelProps {
   readonly G: NightMarketView;
   readonly me: string;
   readonly names: Readonly<Record<string, string>>;
+  readonly avatars: Readonly<Record<string, AvatarId>>;
   readonly presence: Readonly<Record<string, boolean>>;
+  /** Game over: the "if tonight ended now" preview no longer applies. */
+  readonly over: boolean;
   /** Set during the trade phase: start an offer to that player. */
   readonly onTradeWith?: ((id: string) => void) | undefined;
 }
 
-export const PlayersPanel = ({ G, me, names, presence, onTradeWith }: PlayersPanelProps) => {
+const currentBuilder = (G: NightMarketView): string | undefined => {
+  if (G.stage === 'place') return G.placeOrder[G.placing];
+  if (G.stage === 'draw') return G.drawOrder[G.drawing];
+  return undefined;
+};
+
+export const PlayersPanel = ({ G, me, names, avatars, presence, over, onTradeWith }: PlayersPanelProps) => {
   const stallCount = (id: string) => G.stalls.filter((s) => s.owner === id).length;
   const ranked = Object.entries(G.players);
-  const builder = G.stage === 'place' ? G.placeOrder[G.placing] : G.stage === 'draw' ? G.drawOrder[G.drawing] : undefined;
+  const builder = currentBuilder(G);
   const income = nightlyIncome(G.stalls, MARKET.neighbours);
 
   return (
@@ -28,7 +38,8 @@ export const PlayersPanel = ({ G, me, names, presence, onTradeWith }: PlayersPan
           <li key={id} className={`nm-player nm-owner-${id} ${G.left.includes(id) ? 'nm-player-left' : ''}`}>
             <span className="nm-swatch" aria-hidden="true" />
             <span className="nm-player-name">
-              {names[id] ?? id} {id === me && <span className="nm-muted">{t('you')}</span>}
+              <AvatarZoom id={avatars[id] ?? 'propeller'} name={names[id] ?? id}
+ labels={{ enlarge: t('enlargePawn'), close: t('close') }} /> {names[id] ?? id} {id === me && <span className="nm-muted">{t('you')}</span>}
               {id === G.lead && <span className="nm-badge" title={t('lead')}>👑 {t('lead')}</span>}
               {builder === id && <span className="nm-badge">{G.stage === 'draw' ? '🎴' : '🏗️'} {G.stage === 'draw' ? t('drawTitle') : t('buildTurn')}</span>}
               {(G.facedownCounts[id] ?? 0) > 0 && <span className="nm-badge">{t('facedownTag', { n: G.facedownCounts[id] ?? 0 })}</span>}
@@ -37,8 +48,8 @@ export const PlayersPanel = ({ G, me, names, presence, onTradeWith }: PlayersPan
             </span>
             <span className="nm-muted">{t('stallsOwned', { n: stallCount(id) })}</span>
             <span className="nm-coins">
-              🪙 {p.coins ?? '?'}
-              <span className="nm-income">{t('incomeTonight', { n: income[id] ?? 0 })}</span>
+              <img className="nm-coin-img" src={coinSprite()} alt="" /> {p.coins ?? '?'}
+              {!over && <span className="nm-income">{t('incomeTonight', { n: income[id] ?? 0 })}</span>}
             </span>
             <span aria-hidden="true">{G.ready.includes(id) || G.claimed.includes(id) ? '✓' : ''}</span>
             <span className="nm-player-hand">

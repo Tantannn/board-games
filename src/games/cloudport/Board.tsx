@@ -2,16 +2,16 @@ import type { BoardProps } from 'boardgame.io/react';
 import { displayNames, useLogSfx, useSfxOnRise } from '@/lib';
 import { t } from './messages';
 import { sfxFor } from './sounds';
+import { BoardMap } from './table/board/BoardMap';
 import { ExchangePanel } from './table/board/ExchangePanel';
-import { LaneBoard } from './table/board/LaneBoard';
-import { SideBets } from './table/board/SideBets';
+import { FleetPanel } from './table/board/FleetPanel';
 import { ActionPanel } from './table/play/ActionPanel';
 import { PlayersPanel } from './table/players/PlayersPanel';
 import { SharesPanel } from './table/players/SharesPanel';
 import { LogPanel } from './table/status/LogPanel';
 import { RulesBody } from './table/status/RulesBody';
 import type { CloudportMoves, CloudportResult, CloudportView } from './types';
-import { TableShell } from '@/ui';
+import { seatAvatars, TableShell } from '@/ui';
 import './board.css';
 
 const asResult = (gameover: unknown): CloudportResult | null =>
@@ -26,6 +26,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
 
   const me = playerID ?? '';
   const names = displayNames(Object.keys(G.cash), matchData);
+  const avatars = seatAvatars(Object.keys(G.cash), matchData);
   const result = asResult(ctx.gameover);
   const seated = G.cash[me] !== undefined;
   const myTurn = G.stage.kind !== 'over' && G.stage.actor === me;
@@ -48,18 +49,19 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
       }}
       labels={{ rules: t('rules'), close: t('close'), mute: t('soundOn'), unmute: t('soundOff') }}
       rules={<RulesBody />}
+      wide="left"
       left={(
         <>
           <ActionPanel G={G} me={me} names={names} moves={moves} cash={cash} />
-          <LaneBoard G={G} names={names} cash={cash} onPlace={(ship) => moves.placeShip(ship)} />
-          <SideBets G={G} names={names} cash={cash} onPlace={(spot) => moves.placeSpot(spot)} />
+          <BoardMap G={G} names={names} avatars={avatars} cash={cash} onPlace={(spot) => moves.placeSpot(spot)} />
+          <FleetPanel G={G} names={names} avatars={avatars} cash={cash} onPlace={(ship) => moves.placeShip(ship)} />
         </>
       )}
       right={(
         <>
           {seated && <SharesPanel G={G} me={me} moves={moves} />}
           <ExchangePanel G={G} />
-          <PlayersPanel G={G} me={me} names={names} />
+          <PlayersPanel G={G} me={me} names={names} avatars={avatars} />
           <LogPanel log={G.log} names={names} />
         </>
       )}

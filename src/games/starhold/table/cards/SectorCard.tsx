@@ -1,3 +1,4 @@
+import { sectorSprite } from '../../assets';
 import { SECTOR_BY_ID, type SectorId } from '../../constants';
 import { t } from '../../messages';
 import { useInspect } from './inspect';
@@ -9,33 +10,27 @@ interface SectorCardProps {
   readonly onClick?: (() => void) | undefined;
 }
 
-// A sector tile: cost, name, type and the rule text. Clickable tiles are real buttons.
+// A sector card: the printed art carries cost, name and rule text; the label repeats them for screen readers.
 export const SectorCard = ({ id, selected = false, onClick }: SectorCardProps) => {
   const inspect = useInspect();
 
   const def = SECTOR_BY_ID[id];
+  const name = t(`sector.${id}`);
   // Basic sectors have no effect of their own: say what their type is worth.
   const own = t(`sector.${id}.text`);
-  const text = own !== '' ? own : def.type === 'experimental' ? '' : t(`typeHint.${def.type}`);
-  const body = (
-    <>
-      <span className="sh-card-top">
-        <span className="sh-card-cost">{def.cost}</span>
-        <span className="sh-card-name">{t(`sector.${id}`)}</span>
-      </span>
-      <span className="sh-card-type">{t(`type.${def.type}`)}</span>
-      {text !== '' && <span className="sh-card-text">{text}</span>}
-    </>
-  );
-  const cls = `sh-card sh-type-${def.type} ${selected ? 'sh-card-on' : ''}`;
+  const text = own !== '' || def.type === 'experimental' ? own : t(`typeHint.${def.type}`);
+  const label = [name, t(`type.${def.type}`), t('cost', { n: def.cost }), text].filter((s) => s !== '').join('. ');
+  const cls = `sh-art sh-type-${def.type} ${selected ? 'sh-art-on' : ''}`;
+  const art = <img src={sectorSprite(id)} alt="" loading="lazy" draggable={false} />;
+  const zoom = () => inspect({ kind: 'sector', id });
+  // A card with its own action keeps single click for it and zooms on double click.
   const card = onClick
-    ? <Pressable className={cls} aria-pressed={selected} onClick={onClick}>{body}</Pressable>
-    : <div className={cls}>{body}</div>;
+    ? <Pressable className={cls} aria-label={label} aria-pressed={selected} onClick={onClick} onDoubleClick={zoom}>{art}</Pressable>
+    : <Pressable className={cls} aria-label={label} onClick={zoom}>{art}</Pressable>;
   return (
     <div className="sh-card-wrap">
       {card}
-      <Pressable className="sh-zoom" aria-label={t('zoom', { name: t(`sector.${id}`) })} title={t('zoom', { name: t(`sector.${id}`) })}
-        onClick={() => inspect({ kind: 'sector', id })}>🔍</Pressable>
+      <Pressable className="sh-sr" aria-label={t('zoom', { name })} onClick={zoom} />
     </div>
   );
 };

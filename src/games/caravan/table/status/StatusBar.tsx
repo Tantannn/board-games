@@ -1,3 +1,4 @@
+import { bagBackSprite } from '../../assets';
 import { SEASONS } from '../../constants';
 import { t } from '../../messages';
 import type { CaravanView } from '../../types';
@@ -26,7 +27,7 @@ export const StatusBar = ({ G, me, names, winnerName, onRules }: StatusBarProps)
           {actor === me ? t('yourTurn') : t('turnOf', { name: names[actor] ?? actor })}
         </span>
       )}
-      <span className="cv-muted">{t('bag', { n: G.bagSize })}</span>
+      <span className="cv-muted cv-bag"><img className="cv-bag-img" src={bagBackSprite()} alt="" /> {t('bag', { n: G.bagSize })}</span>
       <span className="cv-spacer" />
       <SoundToggle muteLabel={t('soundOn')} unmuteLabel={t('soundOff')} />
       <Button size="sm" onClick={onRules}>{t('rules')}</Button>

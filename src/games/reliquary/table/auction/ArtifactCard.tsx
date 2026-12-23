@@ -1,6 +1,7 @@
+import { artifactSprite } from '../../assets';
 import { CARDS } from '../../cards';
 import { t } from '../../messages';
-import { Pressable } from '@/ui';
+import { Pressable, ZoomImage } from '@/ui';
 
 interface ArtifactCardProps {
   readonly card: number;
@@ -13,11 +14,13 @@ export const ArtifactCard = ({ card, onPick }: ArtifactCardProps) => {
 
   if (!def) return null;
 
+  const alt = `${def.name}, ${t(`workshop.${def.workshop}`)}`;
   const body = (
     <>
-      <strong>{def.name}</strong>
-      <span className="rq-workshop">{t(`workshop.${def.workshop}`)}</span>
-      <span className="tb-muted">{t(`auction.${def.auction}`)}</span>
+      {onPick
+        ? <img className="rq-art" src={artifactSprite(card)} alt={alt} loading="lazy" />
+        : <ZoomImage className="rq-art" src={artifactSprite(card)} alt={alt} labels={{ enlarge: t('enlargeImage'), close: t('close') }} />}
+      <span className="rq-auction">{t(`auction.${def.auction}`)}</span>
     </>
   );
   const className = `rq-card rq-${def.workshop}`;

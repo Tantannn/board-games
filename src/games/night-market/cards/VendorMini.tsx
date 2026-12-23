@@ -1,7 +1,7 @@
-import { VENDOR_ICON } from '../constants';
 import { t } from '../messages';
 import type { VendorType } from '../types';
 import { countVendors } from './vendorLogic';
+import { VendorIcon } from './VendorIcon';
 
 interface VendorMiniProps {
   readonly vendors: readonly VendorType[];
@@ -16,9 +16,8 @@ export const VendorMini = ({ vendors }: VendorMiniProps) => {
   return (
     <span className="nm-mini">
       {groups.map(({ vendor, count }) => (
-        <span key={vendor} title={t(`vendor.${vendor}`)}>
-          <span aria-hidden="true">{VENDOR_ICON[vendor]}</span>
-          <span className="nm-sr-only">{t(`vendor.${vendor}`)}</span>
+        <span key={vendor}>
+          <VendorIcon vendor={vendor} zoom />
           {count}
         </span>
       ))}

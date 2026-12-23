@@ -12,9 +12,9 @@ describe('countVendors', () => {
 
 describe('subtractVendors', () => {
   it('removes one copy per used card', () => {
-    expect(subtractVendors(['boba', 'boba', 'dumplings'], ['boba'])).toEqual(['boba', 'dumplings']);
+    expect(subtractVendors(['boba', 'boba', 'guaBao'], ['boba'])).toEqual(['boba', 'guaBao']);
   });
   it('ignores cards not in hand', () => {
-    expect(subtractVendors(['boba'], ['dumplings'])).toEqual(['boba']);
+    expect(subtractVendors(['boba'], ['guaBao'])).toEqual(['boba']);
   });
 });

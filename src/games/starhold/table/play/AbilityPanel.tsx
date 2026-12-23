@@ -2,10 +2,9 @@ import { useState } from 'react';
 import { byCallOrder, ROLE, slotOf, type RoleId } from '../../constants';
 import { t } from '../../messages';
 import type { StarholdMoves, StarholdView, TurnState } from '../../types';
-import { useInspect } from '../cards/inspect';
-import { ROLE_ICON } from '../cards/roleIcons';
+import { RoleCard } from '../cards/RoleCard';
 import { SectorCard } from '../cards/SectorCard';
-import { Button, Pressable } from '@/ui';
+import { Button } from '@/ui';
 
 interface AbilityPanelProps {
   readonly G: StarholdView;
@@ -59,8 +58,6 @@ const PlayerChoices = (props: {
 
 // Abilities that choose something first (role, player, card) and only run on Confirm.
 export const AbilityPanel = ({ G, me, call, turn, names, selected, stationPick, moves, onDone }: AbilityPanelProps) => {
-  const inspect = useInspect();
-
   const [pick, setPick] = useState<Pick | null>(null);
 
   const others = Object.keys(G.players).filter((id) => id !== me && !G.left.includes(id));
@@ -86,15 +83,7 @@ export const AbilityPanel = ({ G, me, call, turn, names, selected, stationPick, 
         <p>{t(targets.label)}</p>
         <ul className="sh-roles">
           {targets.roles.map((r) => (
-            <li key={r} className="sh-card-wrap">
-              <Pressable className={`sh-role ${chosen === r ? 'sh-role-on' : ''}`} aria-pressed={chosen === r}
-                onClick={() => setPick({ kind: 'role', role: r })}>
-                <span className="sh-role-num">{slotOf(r)}</span>
-                <span className="sh-role-name">{ROLE_ICON[r]} {t(`role.${r}`)}</span>
-                <span className="sh-role-text">{t(`role.${r}.text`)}</span>
-              </Pressable>
-              <Pressable className="sh-zoom" aria-label={t('zoom', { name: t(`role.${r}`) })} onClick={() => inspect({ kind: 'role', id: r })}>🔍</Pressable>
-            </li>
+            <li key={r}><RoleCard id={r} selected={chosen === r} onClick={() => setPick({ kind: 'role', role: r })} /></li>
           ))}
         </ul>
         <ConfirmButton target={chosen === null ? null : t(`role.${chosen}`)} onConfirm={confirmed(run)} />

@@ -1,8 +1,9 @@
 import { useRef, type ReactNode } from 'react';
 import {
-  COMPLETE_PAYOUT, INCOMPLETE_PAYOUT, NIGHTS, SCHEDULES, START_COINS, STALL_DEFS, VENDOR_ICON,
+  COMPLETE_PAYOUT, INCOMPLETE_PAYOUT, NIGHTS, SCHEDULES, START_COINS, STALL_DEFS,
   VENDOR_TYPES, vendorCopies, type VendorType,
 } from '../constants';
+import { VendorIcon } from '../cards/VendorIcon';
 import { t } from '../messages';
 import { Button } from '@/ui';
 
@@ -97,7 +98,7 @@ export const RulesDialog = () => {
                   <td>
                     {typesWithMax(max).map((v) => (
                       <span key={v} className="nm-type-chip" title={`${t(`vendor.${v}`)} ×${vendorCopies(v)}`}>
-                        <span aria-hidden="true">{VENDOR_ICON[v]}</span> {t(`vendor.${v}`)}
+                        <VendorIcon vendor={v} /> {t(`vendor.${v}`)}
                       </span>
                     ))}
                   </td>

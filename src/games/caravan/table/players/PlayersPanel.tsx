@@ -1,3 +1,4 @@
+import { AvatarZoom, type AvatarId } from '@/ui';
 import { tileKind, TILE_IDS, type TileId } from '../../constants';
 import { useState } from 'react';
 import { t, tileName } from '../../messages';
@@ -11,16 +12,19 @@ interface PlayersPanelProps {
   readonly G: CaravanView;
   readonly me: string;
   readonly names: Readonly<Record<string, string>>;
+  readonly avatars: Readonly<Record<string, AvatarId>>;
 }
 
 const ORDER = TILE_IDS.filter((id) => tileKind(id) !== 'bell' && tileKind(id) !== 'setback');
 const grouped = (tiles: readonly TileId[]) =>
   ORDER.map((id) => ({ id, count: tiles.filter((x) => x === id).length })).filter((g) => g.count > 0);
 
-export const PlayersPanel = ({ G, me, names }: PlayersPanelProps) => {
+export const PlayersPanel = ({ G, me, names, avatars }: PlayersPanelProps) => {
   const [shown, setShown] = useState<{ player: string; id: TileId } | null>(null);
+
   const projected = projectedLines(G.tableau, true);
-  const active = G.stage.kind === 'turn' ? G.stage.actor : G.stage.kind === 'setback' ? G.stage.actor : null;
+  const active = G.stage.kind === 'turn' || G.stage.kind === 'setback' ? G.stage.actor : null;
+
   return (
     <section className="cv-panel">
       <h3>{t('players')}</h3>
@@ -28,7 +32,8 @@ export const PlayersPanel = ({ G, me, names }: PlayersPanelProps) => {
         {Object.keys(G.score).map((id) => (
           <li key={id} className={`cv-player cv-p${Number(id) % 8} ${active === id ? 'cv-player-active' : ''}`}>
             <div className="cv-player-head">
-              <strong>{names[id] ?? id}{id === me ? ` ${t('you')}` : ''}</strong>
+              <strong><AvatarZoom id={avatars[id] ?? 'propeller'} name={names[id] ?? id}
+ labels={{ enlarge: t('enlargePawn'), close: t('close') }} /> {names[id] ?? id}{id === me ? ` ${t('you')}` : ''}</strong>
               <span>{t('score')}: <strong>{G.score[id]}</strong></span>
               <span className="cv-muted" title={t('proj.help')}>
                 {t('proj.line', { n: Math.max(0, (G.score[id] ?? 0) + sumLines(projected[id] ?? [])) })}

@@ -1,4 +1,4 @@
-import { VENDOR_ICON } from '../constants';
+import { VendorIcon } from '../cards/VendorIcon';
 import { MARKET } from '../market/marketLayout';
 import { t } from '../messages';
 import { chainsOf } from '../scoring/scoringLogic';
@@ -23,7 +23,7 @@ export const EarningsPanel = ({ stalls, me }: EarningsPanelProps) => {
         <ul className="nm-chains">
           {chains.map((c, i) => (
             <li key={`${c.vendor}-${i}`}>
-              <span aria-hidden="true">{VENDOR_ICON[c.vendor]}</span> {t(`vendor.${c.vendor}`)} {c.size}/{c.max}
+              <VendorIcon vendor={c.vendor} /> {t(`vendor.${c.vendor}`)} {c.size}/{c.max}
               {c.complete && <span className="nm-badge">{t('earnComplete')}</span>}
               <strong className="nm-chain-pay">+{c.pay}</strong>
             </li>

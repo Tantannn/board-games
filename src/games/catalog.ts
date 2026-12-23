@@ -24,6 +24,8 @@ export interface SetupFormProps {
 export interface CatalogEntry {
   id: string;
   title: string;
+  /** One or two sentences shown under the game list when selected. */
+  description: string;
   game: Game;
   board: ComponentType<BoardProps>;
   minPlayers: number;
@@ -38,6 +40,7 @@ export const CATALOG: readonly CatalogEntry[] = [
   {
     id: 'night-market',
     title: nightMarketT('title'),
+    description: nightMarketT('blurb'),
     game: NightMarket as Game,
     board: NightMarketBoard as ComponentType<BoardProps>,
     minPlayers: 3,
@@ -48,6 +51,7 @@ export const CATALOG: readonly CatalogEntry[] = [
   {
     id: 'starhold',
     title: starholdT('title'),
+    description: starholdT('blurb'),
     game: Starhold as Game,
     board: StarholdBoard as ComponentType<BoardProps>,
     minPlayers: 2,
@@ -58,6 +62,7 @@ export const CATALOG: readonly CatalogEntry[] = [
   {
     id: 'caravan',
     title: caravanT('title'),
+    description: caravanT('blurb'),
     game: Caravan as Game,
     board: CaravanBoard as ComponentType<BoardProps>,
     minPlayers: 2,
@@ -66,6 +71,7 @@ export const CATALOG: readonly CatalogEntry[] = [
   {
     id: 'cloudport',
     title: cloudportT('title'),
+    description: cloudportT('blurb'),
     game: Cloudport as Game,
     board: CloudportBoard as ComponentType<BoardProps>,
     minPlayers: 3,
@@ -74,6 +80,7 @@ export const CATALOG: readonly CatalogEntry[] = [
   {
     id: 'reliquary',
     title: reliquaryT('title'),
+    description: reliquaryT('blurb'),
     game: Reliquary as Game,
     board: ReliquaryBoard as ComponentType<BoardProps>,
     minPlayers: 3,

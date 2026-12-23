@@ -1,5 +1,7 @@
+import { AvatarZoom, type AvatarId } from '@/ui';
 import type { ReactNode } from 'react';
 import { slotOf } from '../../constants';
+import { chipSprite, creditsSprite, sectorBackSprite } from '../../assets';
 import { t } from '../../messages';
 import { stationSize } from '../../sectors/sectorLogic';
 import type { StarholdView } from '../../types';
@@ -10,6 +12,7 @@ interface PlayersPanelProps {
   readonly G: StarholdView;
   readonly me: string;
   readonly names: Readonly<Record<string, string>>;
+  readonly avatars: Readonly<Record<string, AvatarId>>;
   /** Show a button on each sector; used by targeting abilities. */
   readonly renderSectorAction?: ((player: string, index: number) => ReactNode) | undefined;
 }
@@ -17,7 +20,7 @@ interface PlayersPanelProps {
 const revealedRole = (G: StarholdView, id: string): string =>
   G.roleDeck.filter((r) => G.reveals[r] === id).map((r) => t(`role.${r}`)).join(', ');
 
-export const PlayersPanel = ({ G, me, names, renderSectorAction }: PlayersPanelProps) => (
+export const PlayersPanel = ({ G, me, names, avatars, renderSectorAction }: PlayersPanelProps) => (
   <section className="sh-panel">
     <h3>{t('players')}</h3>
     <ul className="sh-players">
@@ -30,16 +33,17 @@ export const PlayersPanel = ({ G, me, names, renderSectorAction }: PlayersPanelP
             <details className="sh-fold" open={id === me || actor}>
             <summary className="sh-player-head">
               <span className="sh-swatch" aria-hidden="true" />
-              <strong>{names[id] ?? id}</strong>
+              <AvatarZoom id={avatars[id] ?? 'propeller'} name={names[id] ?? id}
+ labels={{ enlarge: t('enlargePawn'), close: t('close') }} /><strong>{names[id] ?? id}</strong>
               {turnStage && <span className="sh-turn-tag">{ROLE_ICON[turnStage.call]} {t('roleBadge', { n: slotOf(turnStage.call) })}</span>}
               {picking && <span className="sh-turn-tag">🎲 {t('pickingNow', { name: '' }).trim()}</span>}
               {id === me && <span className="sh-muted">{t('you')}</span>}
-              {G.chip === id && <span className="sh-badge" title={t('chip')}>CHIP</span>}
+              {G.chip === id && <img className="sh-chip-img" src={chipSprite()} alt={t('chip')} title={t('chip')} />}
               {G.left.includes(id) && <span className="sh-badge">{t('leftTag')}</span>}
               <span className="sh-spacer" />
               <span className="sh-muted">{t('stationProgress', { n: stationSize(p.station), total: G.goal })}</span>
-              <span className="sh-credits">🪙 {p.credits}</span>
-              <span className="sh-muted">{t('handCount', { n: G.handSizes[id] ?? 0 })}</span>
+              <span className="sh-credits"><img className="sh-coin-img" src={creditsSprite()} alt="" /> {p.credits}</span>
+              <span className="sh-muted"><img className="sh-back-img" src={sectorBackSprite()} alt="" /> {(G.handSizes[id] ?? 0) === 1 ? t('handCountOne') : t('handCount', { n: G.handSizes[id] ?? 0 })}</span>
             </summary>
             <div className="sh-player-roles">{revealedRole(G, id) !== '' ? revealedRole(G, id) : '\u00a0'}</div>
             <div className="sh-cards sh-station">

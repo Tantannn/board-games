@@ -1,10 +1,10 @@
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import type { LobbyClient } from 'boardgame.io/client';
 import { displayNames } from '@/lib';
 import { t } from '../../messages';
 import { CopyLink } from '../CopyLink';
 import { isFull, useSeats } from './useSeats';
-import { Button } from '@/ui';
+import { Avatar, Button, firstFreeAvatar, lostAvatarTie, seatAvatars, takenAvatars } from '@/ui';
 
 interface WaitingRoomProps {
   readonly lobby: LobbyClient;
@@ -12,18 +12,30 @@ interface WaitingRoomProps {
   readonly title: string;
   readonly matchID: string;
   readonly me: string;
+  readonly credentials: string;
   readonly onExit: () => void;
   /** The game, mounted once every seat is taken. */
   readonly children: ReactNode;
 }
 
-export const WaitingRoom = ({ lobby, gameId, title, matchID, me, onExit, children }: WaitingRoomProps) => {
+export const WaitingRoom = ({ lobby, gameId, title, matchID, me, credentials, onExit, children }: WaitingRoomProps) => {
   const state = useSeats(lobby, gameId, matchID);
+
+  const players = state.status === 'ready' ? state.seats : null;
+
+  // Two people can pick the same pawn at the same moment; the lower seat keeps it, the other switches.
+  useEffect(() => {
+    if (players === null || !lostAvatarTie(players, me)) return;
+    const avatar = firstFreeAvatar(takenAvatars(players, me));
+    lobby.updatePlayer(gameId, matchID, { playerID: me, credentials, data: { avatar } }).catch(() => undefined);
+  }, [players, me, credentials, lobby, gameId, matchID]);
 
   if (state.status === 'ready' && isFull(state.seats)) return children;
 
   const seats = state.status === 'ready' ? state.seats : [];
-  const names = displayNames(seats.map((s) => String(s.id)), seats);
+  const ids = seats.map((s) => String(s.id));
+  const names = displayNames(ids, seats);
+  const avatars = seatAvatars(ids, seats);
 
   return (
     <main className="lobby-root">
@@ -38,6 +50,7 @@ export const WaitingRoom = ({ lobby, gameId, title, matchID, me, onExit, childre
             <ul className="lobby-seats">
               {seats.map((s) => (
                 <li key={s.id} className={s.name ? 'lobby-seat' : 'lobby-seat lobby-muted'}>
+                  {s.name && avatars[String(s.id)] && <Avatar id={avatars[String(s.id)] ?? 'propeller'} />}{' '}
                   {s.name ? names[String(s.id)] : t('emptySeat')}
                   {String(s.id) === me ? ` ${t('you')}` : ''}
                 </li>

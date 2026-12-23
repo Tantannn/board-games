@@ -1,4 +1,5 @@
-import { VENDOR_ICON, VENDOR_TYPES, vendorCopies } from '../constants';
+import { VendorIcon } from '../cards/VendorIcon';
+import { VENDOR_TYPES, vendorCopies } from '../constants';
 import { t } from '../messages';
 import type { NightMarketView } from '../types';
 
@@ -16,10 +17,10 @@ export const SupplyPanel = ({ G }: SupplyPanelProps) => {
       <p>{t('deckLeft', { n: G.bagSize })} · {t('stallsLeft', { n: unclaimed })}</p>
       <ul className="nm-supply">
         {VENDOR_TYPES.map((v) => (
-          <li key={v} title={t(`vendor.${v}`)}>
-            <span aria-hidden="true">{VENDOR_ICON[v]}</span>
+          <li key={v}>
+            <VendorIcon vendor={v} zoom />
+            <span className="nm-supply-name">{t(`vendor.${v}`)}</span>
             <span className="nm-supply-n">{t('supplyOf', { n: G.bagCounts[v], total: vendorCopies(v) })}</span>
-            <span className="nm-sr-only">{t(`vendor.${v}`)}</span>
           </li>
         ))}
       </ul>

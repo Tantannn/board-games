@@ -4,6 +4,7 @@ import type { ScoreKey } from './types';
 
 const en = {
   title: 'CARAVAN',
+  blurb: 'Draw goods tiles (Ra), ring the bell to auction them with your seals, and fill your caravan before the season ends. Three seasons of scoring on the Silk Road.',
   soundOn: 'Mute sound',
   soundOff: 'Unmute sound',
   season: 'Season {n}/{total}',
@@ -27,6 +28,8 @@ const en = {
   facedown: 'Facedown (back next Season)',
   log: 'Log',
   close: 'Close',
+  enlargePawn: 'See this pawn large',
+  enlargeBoard: 'Enlarge the board',
   'act.title': 'Choose an action',
   'act.draw': 'Draw a tile',
   'act.drawFull': 'Market Row is full',

@@ -15,7 +15,7 @@ describe('clampCoins', () => {
 
 describe('removeVendor', () => {
   it('removes one copy of the type', () => {
-    const b = { ...emptyBundle(), vendors: ['boba', 'dumplings', 'boba'] as const };
-    expect(removeVendor({ ...b, vendors: [...b.vendors] }, 'boba').vendors).toEqual(['dumplings', 'boba']);
+    const b = { ...emptyBundle(), vendors: ['boba', 'guaBao', 'boba'] as const };
+    expect(removeVendor({ ...b, vendors: [...b.vendors] }, 'boba').vendors).toEqual(['guaBao', 'boba']);
   });
 });

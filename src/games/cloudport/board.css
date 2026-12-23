@@ -5,12 +5,10 @@
 .cp-aether { --cp-tone: var(--c-p2); }
 .cp-cargo { color: var(--cp-tone); }
 
-.cp-lane { border-left: 4px solid var(--cp-tone); padding-left: 8px; margin: 8px 0; }
+.cp-exchange .cp-cargo, .cp-lane-head .cp-cargo { display: inline-flex; align-items: center; white-space: nowrap; }
+.cp-cargo-img { width: 1.6rem; height: 1.6rem; object-fit: contain; vertical-align: middle; margin-right: 4px; flex: none; }
+.cp-ship-img { height: 3.4rem; width: auto; object-fit: contain; flex: none; }
 .cp-lane-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
-.cp-track { list-style: none; margin: 4px 0; padding: 0; display: flex; gap: 3px; }
-.cp-track li { flex: 1; min-width: 0; text-align: center; padding: 3px 0; border-radius: 6px; background: var(--c-stall); color: var(--c-muted); font-size: 0.75rem; }
-.cp-track .cp-gate { border: 1px dashed var(--c-accent); }
-.cp-track .cp-here { background: var(--cp-tone, var(--c-accent)); color: var(--c-bg); font-weight: 800; }
 .cp-seat, .cp-pick { padding: 4px 10px; border-radius: 8px; background: var(--c-stall); border: 1px solid transparent; font: inherit; font-size: 0.85rem; color: var(--c-text); }
 span.cp-seat.tb-muted { color: var(--c-muted); }
 span.cp-seat.tb-who { color: var(--tb-player); border-color: var(--tb-player); }
@@ -18,16 +16,30 @@ span.cp-seat.tb-who { color: var(--tb-player); border-color: var(--tb-player); }
 .cp-pick[aria-pressed='true'] { background: var(--cp-tone); color: var(--c-bg); font-weight: 700; }
 .cp-open { border-color: var(--c-accent); cursor: pointer; }
 
-.cp-spots { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 6px; }
-.cp-spot { display: grid; gap: 2px; align-content: start; text-align: left; padding: 6px 8px; border-radius: 8px; background: var(--c-stall); border: 1px solid transparent; font: inherit; font-size: 0.85rem; color: var(--c-text); }
-.cp-spot.cp-open { border-color: var(--c-accent); }
-
-.cp-exchange { display: grid; grid-template-columns: 6rem minmax(0, 1fr) 5rem; gap: 8px; align-items: center; }
+.cp-exchange { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; margin: 4px 0; }
+.cp-exchange .cp-cargo { flex: 1 1 8rem; }
+.cp-exchange .cp-price { white-space: nowrap; }
 .cp-shares, .cp-players { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
 .cp-share { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--c-stall); border-left: 4px solid var(--cp-tone); border-radius: 8px; padding: 4px 8px; }
 .cp-player { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; background: var(--c-stall); border-radius: 8px; padding: 5px 8px; }
 
+/* Board: the artwork is the table. Everything on it is placed in percent of the image. */
+.cp-map-panel { padding: 6px; }
+.cp-map-img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 6px; user-select: none; }
+.cp-spot, .cp-token, .cp-mark { position: absolute; transform: translate(-50%, -50%); }
+.cp-spot { z-index: 2; padding: 0; border: 0; border-radius: 8px; background: none; display: grid; place-items: center; font: inherit; color: inherit; }
+.cp-spot:disabled { cursor: default; }
+.cp-spot.cp-open { cursor: pointer; box-shadow: 0 0 0 3px var(--c-accent), 0 0 14px var(--c-accent); animation: cp-glow 1.4s ease-in-out infinite; }
+.cp-spot.cp-open:hover { background: color-mix(in srgb, var(--c-accent) 25%, transparent); }
+.cp-owner { justify-self: end; display: grid; place-items: center; padding: 0.3cqw 0.5cqw; border-radius: 999px; background: color-mix(in srgb, var(--c-panel) 85%, transparent); border: 2px solid var(--tb-player); }
+.cp-owner .ui-avatar { height: 3.6cqw; }
+.cp-token { width: 3.8%; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.6)); transition: left 0.5s ease, top 0.5s ease; pointer-events: none; }
+.cp-token-arrived { width: 4.6%; }
+.cp-mark { border-radius: 6px; border: 3px solid var(--cp-tone); box-shadow: 0 0 10px var(--cp-tone); background: color-mix(in srgb, var(--cp-tone) 28%, transparent); pointer-events: none; transition: left 0.4s ease; }
+@keyframes cp-glow { 50% { box-shadow: 0 0 0 3px var(--c-accent), 0 0 4px var(--c-accent); } }
+@media (prefers-reduced-motion: reduce) { .cp-token, .cp-mark { transition: none; } .cp-spot.cp-open { animation: none; } }
 
-@media (max-width: 800px) {
-  .cp-track { gap: 1px; }
-}
+.cp-fleet { display: grid; gap: 8px; }
+.cp-ship { display: flex; gap: 10px; align-items: center; border-left: 4px solid var(--cp-tone); padding-left: 8px; }
+.cp-ship-body { display: grid; gap: 2px; min-width: 0; }
+.cp-price { font-size: 0.85rem; }

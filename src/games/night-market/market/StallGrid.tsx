@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
-import { VENDOR_ICON } from '../constants';
+import { boardSprite, stallSprite } from '../assets';
+import { BOARD_RATIO, PLOT_SIZE, plotBox } from './boardCoords';
 import { t } from '../messages';
 import type { Stall } from '../types';
 import { MARKET } from './marketLayout';
@@ -26,17 +27,21 @@ const stallClass = (s: Stall, picked: boolean, isFresh: boolean, candidate: bool
     .filter(Boolean)
     .join(' ');
 
-// Grid size comes from the parsed map; CSS scales it to fit the board area.
-const GRID_VARS: CSSProperties & Record<'--cols' | '--rows', number> = { '--cols': MARKET.cols, '--rows': MARKET.rows };
+const BOARD_VARS: CSSProperties & Record<'--ratio', number> = { '--ratio': BOARD_RATIO };
+
+const boxStyle = (i: number): CSSProperties => {
+  const [row, col] = MARKET.posOf[i] ?? [0, 0];
+  const { left, top } = plotBox(MARKET.blockOf[i] ?? '', row, col);
+  return { left: `${left}%`, top: `${top}%`, width: `${PLOT_SIZE.w}%`, height: `${PLOT_SIZE.h}%` };
+};
 
 export const StallGrid = ({ stalls, highlighted, fresh, candidates, names, onStallClick, onStallInspect }: StallGridProps) => (
-  <div className="nm-grid" style={GRID_VARS}>
-    {MARKET.cells.map((i, cell) => {
-      const s = i === null ? undefined : stalls[i];
-      if (i === null || !s) return <div key={`alley-${cell}`} className="nm-alley" aria-hidden="true" />;
-      return (
+  <div className="nm-grid" style={BOARD_VARS}>
+    <img className="nm-board-img" src={boardSprite()} alt="" draggable={false} />
+    {stalls.map((s, i) => (
         <Pressable
           key={i}
+          style={boxStyle(i)}
           className={stallClass(s, highlighted.has(i), fresh.has(i), candidates.has(i))}
           aria-label={stallLabel(i, s, names)}
           onClick={() => {
@@ -46,11 +51,10 @@ export const StallGrid = ({ stalls, highlighted, fresh, candidates, names, onSta
           onMouseEnter={() => onStallInspect(i)}
           onFocus={() => onStallInspect(i)}
         >
-          <span className="nm-stall-num">{i + 1}</span>
+          {s.vendor && <span className="nm-stall-num">{i + 1}</span>}
           {/* key by vendor: the icon remounts (and pops) when a vendor lands */}
-          <span key={s.vendor ?? 'empty'} className="nm-stall-icon">{s.vendor ? VENDOR_ICON[s.vendor] : ''}</span>
+          <span key={s.vendor ?? 'empty'} className="nm-stall-icon">{s.vendor ? <img src={stallSprite(s.vendor)} alt="" /> : null}</span>
         </Pressable>
-      );
-    })}
+    ))}
   </div>
 );

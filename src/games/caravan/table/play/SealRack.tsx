@@ -1,3 +1,4 @@
+import { sealSprite } from '../../assets';
 import { t } from '../../messages';
 import type { CaravanView } from '../../types';
 import { Pressable } from '@/ui';
@@ -16,8 +17,8 @@ export const SealRack = ({ G, me, selected, onPick }: SealRackProps) => (
     <div className="cv-seals">
       {(G.up[me] ?? []).map((n) => (
         <Pressable key={n} className={`cv-seal ${selected === n ? 'cv-seal-on' : ''}`} disabled={onPick === null}
-          aria-pressed={selected === n} onClick={() => onPick?.(n)}>
-          {n}
+          aria-label={String(n)} aria-pressed={selected === n} onClick={() => onPick?.(n)}>
+          <img src={sealSprite(n)} alt="" />
         </Pressable>
       ))}
     </div>

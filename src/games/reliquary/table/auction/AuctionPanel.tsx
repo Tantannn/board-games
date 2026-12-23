@@ -1,4 +1,5 @@
 import { t } from '../../messages';
+import { Money } from '../Money';
 import type { ReliquaryMoves, ReliquaryView, Stage } from '../../types';
 import { AmountControl } from './AmountControl';
 import { ArtifactCard } from './ArtifactCard';
@@ -22,7 +23,7 @@ const Controls = ({ G, me, names, moves, stage }: ControlProps & { readonly stag
     <AmountControl key={floor} label={t('yourBid')} action={t('bid')} min={floor} max={cash} onSubmit={moves.bid} />
   );
   const highLine = (high: { player: string; amount: number } | null) =>
-    <p>{high ? t('highBid', { n: high.amount, name: names[high.player] ?? high.player }) : t('noBid')}</p>;
+    <p>{high ? <>{t('highBid', { name: names[high.player] ?? high.player })} <Money n={high.amount} /></> : t('noBid')}</p>;
 
   switch (stage.kind) {
     case 'open':
@@ -55,7 +56,7 @@ const Controls = ({ G, me, names, moves, stage }: ControlProps & { readonly stag
     case 'sealed':
       return stage.waiting.includes(me)
         ? <div className="tb-row"><AmountControl label={t('yourBid')} action={t('seal')} min={0} max={cash} onSubmit={moves.bid} /></div>
-        : <p className="tb-muted">{t('sealedSent', { n: G.myBid ?? 0 })}</p>;
+        : <p className="tb-muted">{t('sealedSent')} <Money n={G.myBid ?? 0} /> {t('sealedWait')}</p>;
     case 'price':
       return stage.seller === me
         ? <div className="tb-row"><AmountControl label={t('askPrice')} action={t('setPrice')} min={0} max={cash} onSubmit={moves.setPrice} /></div>
@@ -63,7 +64,7 @@ const Controls = ({ G, me, names, moves, stage }: ControlProps & { readonly stag
     case 'offer':
       return (
         <>
-          <p>{t('price', { n: stage.price })}</p>
+          <p>{t('price')} <Money n={stage.price} /></p>
           {stage.queue[0] === me ? (
             <div className="tb-row">
               <Button variant="primary" disabled={cash < stage.price} onClick={() => moves.buy()}>{t('buy')}</Button>

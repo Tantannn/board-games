@@ -1,8 +1,9 @@
-import { byCallOrder, slotOf, type RoleId } from '../../constants';
+import { byCallOrder, type RoleId } from '../../constants';
+import { roleBackSprite } from '../../assets';
 import { t } from '../../messages';
 import type { StarholdMoves, StarholdView } from '../../types';
-import { useInspect } from '../cards/inspect';
-import { Button, Pressable } from '@/ui';
+import { RoleCard } from '../cards/RoleCard';
+import { Button } from '@/ui';
 
 interface DraftPanelProps {
   readonly G: StarholdView;
@@ -14,8 +15,6 @@ interface DraftPanelProps {
 const roleList = (roles: readonly RoleId[]): string => roles.map((r) => t(`role.${r}`)).join(', ') || t('none');
 
 export const DraftPanel = ({ G, me, names, moves }: DraftPanelProps) => {
-  const inspect = useInspect();
-
   if (G.stage.kind === 'draft') {
     const { steps, step, pool, poolSize, up } = G.stage;
     const current = steps[step];
@@ -31,19 +30,17 @@ export const DraftPanel = ({ G, me, names, moves }: DraftPanelProps) => {
             <p>{t(burning ? 'draft.burn' : 'draft.pick')}</p>
             <ul className="sh-roles">
               {[...pool].sort(byCallOrder).map((r) => (
-                <li key={r} className="sh-card-wrap">
-                  <Pressable className="sh-role" onClick={() => choose(r)}>
-                    <span className="sh-role-num">{slotOf(r)}</span>
-                    <span className="sh-role-name">{t(`role.${r}`)}</span>
-                    <span className="sh-role-text">{t(`role.${r}.text`)}</span>
-                  </Pressable>
-                  <Pressable className="sh-zoom" aria-label={t('zoom', { name: t(`role.${r}`) })} onClick={() => inspect({ kind: 'role', id: r })}>🔍</Pressable>
-                </li>
+                <li key={r}><RoleCard id={r} onClick={() => choose(r)} /></li>
               ))}
             </ul>
           </>
         ) : (
-          <p>{t(burning ? 'draft.waitBurn' : 'draft.wait', { name: names[picker] ?? picker, left: poolSize })}</p>
+          <>
+            <p>{t(burning ? 'draft.waitBurn' : 'draft.wait', { name: names[picker] ?? picker, left: poolSize })}</p>
+            <div className="sh-pool-backs" aria-hidden="true">
+              {Array.from({ length: poolSize }, (_, i) => <img key={i} src={roleBackSprite()} alt="" />)}
+            </div>
+          </>
         )}
         {G.myRoles.length > 0 && <p>{t('draft.mine', { list: roleList(G.myRoles) })}</p>}
       </section>

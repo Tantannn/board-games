@@ -38,8 +38,8 @@ describe('board layout', () => {
 describe('nightlyIncome on the real market', () => {
   it('sanity: max chain sizes used below', () => {
     expect(VENDOR_TARGET.boba).toBe(3);
-    expect(VENDOR_TARGET.banquet).toBe(6);
-    expect(VENDOR_TARGET.dumplings).toBe(5);
+    expect(VENDOR_TARGET.stinkyTofu).toBe(6);
+    expect(VENDOR_TARGET.guaBao).toBe(5);
   });
 
   it('pays nothing for an empty market', () => {
@@ -59,8 +59,8 @@ describe('nightlyIncome on the real market', () => {
   });
 
   it('pays several complete chains from one big group', () => {
-    // 13 connected banquet plots in zone 6: 2 x complete 6 (140) + incomplete 1 (10)
-    expect(income(row([71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83], '0', 'banquet'))).toEqual({ '0': 290 });
+    // 13 connected stinky-tofu plots in zone 6: 2 x complete 6 (140) + incomplete 1 (10)
+    expect(income(row([71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83], '0', 'stinkyTofu'))).toEqual({ '0': 290 });
   });
 
   it('scores separate groups of the same type separately', () => {
@@ -89,7 +89,7 @@ describe('nightlyIncome on the real market', () => {
   it('adds up mixed chains for several players', () => {
     expect(income([
       ...row([16, 17, 18], '0', 'boba'), ...row([28], '0', 'satay'),
-      ...row([43, 44, 45, 46, 47], '1', 'dumplings'),
+      ...row([43, 44, 45, 46, 47], '1', 'guaBao'),
     ])).toEqual({ '0': 60, '1': 110 });
   });
 });

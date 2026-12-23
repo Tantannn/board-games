@@ -1,4 +1,5 @@
-import { TILES, tileKind, type TileId } from '../../constants';
+import { tileSprite } from '../../assets';
+import { tileKind, type TileId } from '../../constants';
 import { tileName } from '../../messages';
 import { Pressable } from '@/ui';
 
@@ -14,7 +15,7 @@ interface TileChipProps {
 export const TileChip = ({ id, count, selected = false, onClick, onPreview }: TileChipProps) => {
   const body = (
     <>
-      <span className="cv-tile-icon" aria-hidden="true">{TILES[id].icon}</span>
+      <img className="cv-tile-img" src={tileSprite(id)} alt="" loading="lazy" />
       <span className="cv-tile-name">{tileName(id)}</span>
       {count !== undefined && count > 1 && <span className="cv-tile-count">×{count}</span>}
     </>

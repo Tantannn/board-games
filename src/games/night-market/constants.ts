@@ -24,12 +24,12 @@ export const STALL_DEFS = [
   { id: 'satay', max: 4, group: 'Street Bites', icon: '🍢', blurb: 'Smoky spiced skewers sizzling over open embers' },
   { id: 'lanterns', max: 4, group: 'Games & Crafts', icon: '🏮', blurb: 'Painted silk and bamboo lanterns lit from within' },
   { id: 'ringToss', max: 4, group: 'Games & Crafts', icon: '🎯', blurb: 'Classic carnival booth lined with porcelain prizes' },
-  { id: 'dumplings', max: 5, group: 'Hearty Fare', icon: '🥟', blurb: 'Towering bamboo steamers packed with soup dumplings' },
+  { id: 'guaBao', max: 5, group: 'Hearty Fare', icon: '🥟', blurb: 'Pillowy steamed buns stuffed with braised pork and peanut' },
   { id: 'woven', max: 5, group: 'Market Wares', icon: '🧺', blurb: 'Embroidered scarves, fans, and dyed night fabrics' },
-  { id: 'spice', max: 5, group: 'Market Wares', icon: '🌶️', blurb: 'Fragrant dried herbs, star anise, and loose-leaf blends' },
+  { id: 'scallionPancake', max: 5, group: 'Street Bites', icon: '🥞', blurb: 'Flaky griddled pancakes layered with scallion and egg' },
   { id: 'noodles', max: 6, group: 'Hearty Fare', icon: '🍜', blurb: 'Hand-pulled noodles tossed in rich midnight broth' },
-  { id: 'wok', max: 6, group: 'Hearty Fare', icon: '🥘', blurb: 'Blazing iron woks tossing late-night stir-fries' },
-  { id: 'banquet', max: 6, group: 'Grand Dining', icon: '🍱', blurb: 'Multi-table open-air feast hall under strings of lanterns' },
+  { id: 'oysterOmelet', max: 6, group: 'Hearty Fare', icon: '🦪', blurb: 'Fresh oysters folded into a sizzling egg and starch omelet' },
+  { id: 'stinkyTofu', max: 6, group: 'Street Bites', icon: '🍲', blurb: 'Crisp fermented tofu with pickled cabbage and chili sauce' },
 ] as const satisfies readonly StallDef[];
 
 export type VendorType = (typeof STALL_DEFS)[number]['id'];

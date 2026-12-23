@@ -14,3 +14,5 @@
 @media (pointer: coarse) { .lobby-input { min-height: 44px; box-sizing: border-box; } }
 .lobby-seats { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .lobby-seat { background: var(--c-stall); border-radius: 8px; padding: 8px 10px; }
+
+.lobby-desc { margin: 0; color: var(--c-muted); line-height: 1.45; }

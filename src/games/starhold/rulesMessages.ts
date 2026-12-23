@@ -1,0 +1,43 @@
+// Rules dialog text. Sections are rendered as collapsible blocks.
+export const rulesMessages = {
+  'rules.table.title': 'Roles discarded at the start of a round (face up / face down)',
+  'rules.table.players': 'Players',
+  'rules.table.eight': '8 roles',
+  'rules.table.nine': '9 roles',
+  'rules.table.needsNine': 'needs 9 roles',
+  'rules.table.note': '* the last player also sees the face-down role and keeps 1 of the two.',
+  'rules.setup.title': "Setup",
+  'rules.setup.1': "Use 8 roles (more with the expansion, see the room options), 54 basic sectors and 14 experimental (purple) sectors shuffled into one deck.",
+  'rules.setup.2': "Everyone starts with 4 sector cards and 2 Credits. A random player gets the Command Chip.",
+  'rules.setup.3': "The roles in play are listed in rank order in the header while the game runs.",
+  'rules.round.title': "Each round: draft your secret role",
+  'rules.round.1': "At the start of each round some roles are discarded: a number face up (see the table) and 1 face down. Those roles are offline for the round.",
+  'rules.round.2': "The Rank 4 role (Commander or Galactic CEO) is never discarded face up.",
+  'rules.round.3': "The Chip holder picks 1 role in secret and the rest are passed on. Each player picks 1 until everyone has a secret role. The last unchosen role goes face down.",
+  'rules.round.4': "7 players with 8 roles (or 8 players with 9): the last player also sees the face-down role and keeps 1 of the two.",
+  'rules.turn.title': "Your turn",
+  'rules.turn.1': "Roles are called in rank order, 1 upward, not clockwise. When yours is called you reveal it and take your turn.",
+  'rules.turn.2': "Gather (required): take 2 Credits, or scan 2 sector cards, keep 1 and put the other on the bottom of the deck.",
+  'rules.turn.3': "Construct (optional): pay Credits equal to a sector's cost to build up to 1 sector. You cannot build a sector with the same name as one in your station.",
+  'rules.turn.4': "Ability (optional): use your role's ability once per turn, at the timing on the card (or any time in your turn).",
+  'rules.players.title': "Player counts",
+  'rules.players.1': "4-7 players may use 8 or 9 roles. 3 and 8 players must use 9 roles. The Consul only works with 5 or more players, so it is replaced by the Holo-Designer with fewer.",
+  'rules.players.2': "2 players: 8 roles (no Galactic CEO), build 8 sectors. Each player gets 2 roles and takes 2 turns per round, with one shared station and Credit stash. Draft: the Chip holder discards 1 role face down and keeps 1; then each player keeps 1 and discards 1 face down before passing back.",
+  'rules.players.3': "3 players: 9 roles, build 8 sectors. Each player gets 2 roles. 1 role is discarded face down, each player picks 1, then 1 of the remaining roles is discarded at random and everyone picks a second role. The last role goes face down.",
+  'rules.end.title': "End of the game and scoring",
+  'rules.end.1': "When a player builds their 7th sector (8th with 2-3 players), finish the current round, then score. A Megastructure counts as 2 sectors.",
+  'rules.end.2': "Sector values: points equal to the Credit cost of every sector in your station.",
+  'rules.end.3': "All 5 types: +3 if you have at least 1 sector of each type (Command, Science, Industrial, Tactical, Experimental). The Anomaly Zone can fill one missing type.",
+  'rules.end.4': "First online: +4 for the first player to finish. Other completed stations: +2 for anyone else who finished before the round ended.",
+  'rules.end.5': "Experimental bonuses: any end-of-game points printed on experimental sectors (Stargate, Credit Vault, Singularity Core...).",
+  'rules.end.6': "Tiebreaker: among tied players, whoever revealed the highest-numbered role rank in the last round wins.",
+} as const;
+
+/** Section ids with their paragraph counts, in display order. */
+export const RULE_SECTIONS = [
+  { id: 'setup', count: 3 },
+  { id: 'round', count: 4 },
+  { id: 'turn', count: 4 },
+  { id: 'players', count: 3 },
+  { id: 'end', count: 6 },
+] as const;

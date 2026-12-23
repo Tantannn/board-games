@@ -14,17 +14,13 @@
 .cv-muted { color: var(--c-muted); font-size: 0.85rem; }
 .cv-banner { padding: 2px 10px; border-radius: 999px; background: var(--c-stall); }
 .cv-banner-me { background: var(--c-accent); color: var(--c-bg); font-weight: 700; }
-.cv-main { flex: 1; min-height: 0; display: grid; gap: 8px; padding: 8px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.cv-main { flex: 1; min-height: 0; display: grid; gap: 8px; padding: 8px; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
 .cv-col { min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; scrollbar-width: thin; }
 .cv-panel { background: var(--c-panel); border-radius: 10px; padding: 8px 10px; }
 .cv-panel h3 { margin: 0 0 6px; font-size: 0.95rem; }
 .cv-active { box-shadow: 0 0 0 2px var(--c-accent); }
 .cv-row { display: flex; gap: 8px; flex-wrap: wrap; }
 
-.cv-track { list-style: none; margin: 0 0 8px; padding: 0; display: flex; gap: 4px; flex-wrap: wrap; }
-.cv-bell { width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 50%; background: var(--c-stall); color: var(--c-muted); }
-.cv-bell-on { background: var(--cv-bell); }
-.cv-market-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 
 .cv-tiles { display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0; }
 .cv-tile {
@@ -34,6 +30,7 @@
 }
 button.cv-tile { cursor: pointer; }
 .cv-tile-on { background: color-mix(in srgb, var(--cv-tone) 30%, var(--c-stall)); box-shadow: 0 0 0 2px var(--c-accent); }
+.cv-tile-img { width: 2.1rem; height: 2.1rem; object-fit: contain; flex: none; }
 .cv-tile-count { font-weight: 700; color: var(--c-accent); }
 .cv-kind-bell { --cv-tone: var(--cv-bell); }
 .cv-kind-broker { --cv-tone: var(--cv-broker); }
@@ -52,11 +49,12 @@ button.cv-tile { cursor: pointer; }
 
 .cv-seals { display: flex; flex-wrap: wrap; gap: 6px; }
 .cv-seal {
-  width: 2.6rem; height: 2.6rem; border-radius: 50%; font: inherit; font-weight: 800; font-size: 1.1rem;
-  border: 2px solid var(--c-accent); background: var(--c-stall); color: var(--c-text);
+  width: 3rem; height: 3rem; padding: 0; border-radius: 50%; border: 2px solid transparent; background: none;
 }
+.cv-seal img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .cv-seal:not(:disabled) { cursor: pointer; }
-.cv-seal-on { background: var(--c-accent); color: var(--c-bg); }
+.cv-seal-on { border-color: var(--c-accent); box-shadow: 0 0 0 2px var(--c-accent); }
+.cv-seal:disabled { opacity: 0.7; }
 
 .cv-players { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .cv-player { border-left: 4px solid var(--cv-p, var(--c-muted)); padding: 4px 8px; background: var(--c-stall); border-radius: 6px; }
@@ -112,3 +110,27 @@ button.cv-tile { cursor: pointer; }
   .cv-flow-step { max-width: none; }
   .cv-rule-table td { padding: 4px 3px; font-size: 0.82rem; }
 }
+
+/* Board: the artwork is the table; pieces are placed in percent of the image. */
+.cv-map-panel { padding: 6px; }
+.cv-map-img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 6px; user-select: none; }
+.cv-map-line { margin: 6px 4px 2px; }
+.cv-slot, .cv-season, .cv-center-seal, .cv-market-slot { position: absolute; transform: translate(-50%, -50%); box-sizing: border-box; }
+.cv-slot { display: grid; place-items: center; border-radius: 8px; }
+.cv-slot-unused { background: rgb(60 40 20 / 0.45); }
+.cv-slot-img { width: 82%; filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.5)); animation: cv-ring 0.4s ease-out; }
+.cv-season { border-radius: 50%; pointer-events: none; }
+.cv-season-now { box-shadow: 0 0 0 3px var(--c-accent), 0 0 12px var(--c-accent); }
+.cv-season-done { background: rgb(60 40 20 / 0.5); }
+.cv-center-seal { object-fit: contain; filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.55)); }
+.cv-market-slot { padding: 0; border: 0; border-radius: 10px; background: none; cursor: default; animation: cv-deal 0.35s ease-out; }
+.cv-market-slot img { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 3px 3px rgb(0 0 0 / 0.5)); }
+.cv-pickable { cursor: pointer; }
+.cv-pickable:hover { background: color-mix(in srgb, var(--c-accent) 22%, transparent); }
+.cv-market-slot.cv-tile-on { box-shadow: 0 0 0 3px var(--c-accent), 0 0 12px var(--c-accent); background: color-mix(in srgb, var(--c-accent) 18%, transparent); }
+@keyframes cv-ring { from { transform: scale(1.6) rotate(-20deg); opacity: 0; } }
+@keyframes cv-deal { from { opacity: 0; margin-top: -12px; } }
+@media (prefers-reduced-motion: reduce) { .cv-slot-img, .cv-market-slot { animation: none; } }
+
+.cv-bag { display: inline-flex; align-items: center; gap: 4px; }
+.cv-bag-img { height: 1.6rem; width: 1.6rem; border-radius: 4px; }

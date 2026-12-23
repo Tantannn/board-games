@@ -1,4 +1,6 @@
+import { AvatarZoom, type AvatarId } from '@/ui';
 import { t } from '../../messages';
+import { Money } from '../Money';
 import type { ReliquaryView } from '../../types';
 import { ArtifactCard } from '../auction/ArtifactCard';
 
@@ -6,9 +8,10 @@ interface PlayersPanelProps {
   readonly G: ReliquaryView;
   readonly me: string;
   readonly names: Readonly<Record<string, string>>;
+  readonly avatars: Readonly<Record<string, AvatarId>>;
 }
 
-export const PlayersPanel = ({ G, me, names }: PlayersPanelProps) => (
+export const PlayersPanel = ({ G, me, names, avatars }: PlayersPanelProps) => (
   <section className="tb-panel">
     <h3>{t('players')}</h3>
     <ul className="rq-players">
@@ -18,8 +21,9 @@ export const PlayersPanel = ({ G, me, names }: PlayersPanelProps) => (
         return (
           <li key={id} className={`rq-player tb-p${id}`}>
             <div className="tb-row">
-              <strong className="tb-who">{names[id] ?? id}{id === me ? ` ${t('you')}` : ''}</strong>
-              <span>{t('cash', { n: cash === null ? t('secret') : t('money', { n: cash }) })}</span>
+              <strong className="tb-who"><AvatarZoom id={avatars[id] ?? 'propeller'} name={names[id] ?? id}
+ labels={{ enlarge: t('enlargePawn'), close: t('close') }} /> {names[id] ?? id}{id === me ? ` ${t('you')}` : ''}</strong>
+              <span>{t('cash')} {cash === null ? t('secret') : <Money n={cash} />}</span>
               <span className="tb-muted">{t('cards', { n: G.handCounts[id] ?? 0 })}</span>
             </div>
             <div className="tb-row">

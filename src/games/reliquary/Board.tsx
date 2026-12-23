@@ -9,7 +9,7 @@ import { LogPanel } from './table/standings/LogPanel';
 import { PlayersPanel } from './table/standings/PlayersPanel';
 import { ValuationBoard } from './table/standings/ValuationBoard';
 import type { ReliquaryMoves, ReliquaryResult, ReliquaryView, Stage } from './types';
-import { TableShell } from '@/ui';
+import { seatAvatars, TableShell } from '@/ui';
 import './board.css';
 
 const asResult = (gameover: unknown): ReliquaryResult | null =>
@@ -38,6 +38,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
 
   const me = playerID ?? '';
   const names = displayNames(Object.keys(G.cash), matchData);
+  const avatars = seatAvatars(Object.keys(G.cash), matchData);
   const result = asResult(ctx.gameover);
   const winnerName = result ? result.winners.map((id) => names[id] ?? id).join(' & ') : null;
   const actor = actorOf(G.stage);
@@ -58,16 +59,17 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
       turn={winnerName !== null ? null : { mine: actor === me || everyone, text: everyone ? t('everyone') : turnText }}
       labels={{ rules: t('rules'), close: t('close'), mute: t('soundOn'), unmute: t('soundOff') }}
       rules={<RulesBody />}
+      wide="right"
       left={(
         <>
           <AuctionPanel G={G} me={me} names={names} moves={moves} />
           {G.cash[me] !== undefined && <HandPanel G={G} me={me} moves={moves} />}
-          <ValuationBoard G={G} />
         </>
       )}
       right={(
         <>
-          <PlayersPanel G={G} me={me} names={names} />
+          <ValuationBoard G={G} />
+          <PlayersPanel G={G} me={me} names={names} avatars={avatars} />
           <LogPanel log={G.log} names={names} />
         </>
       )}

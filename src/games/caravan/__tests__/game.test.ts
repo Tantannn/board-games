@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { Client } from 'boardgame.io/client';
 import { Local } from 'boardgame.io/multiplayer';
 import { Caravan } from '../game';
+import { planSetback } from '../setbacks/setbackLogic';
 import { MARKET_MAX, SEASONS, SETUP_BY_PLAYERS } from '../constants';
 import type { CaravanMoves, CaravanResult, CaravanView } from '../types';
 
@@ -51,7 +52,8 @@ const step = (clients: readonly TestClient[]): boolean => {
       return true;
     }
     if (s.kind === 'setback' && s.actor === me) {
-      m.chooseDiscards((v.tableau[me] ?? []).filter((t) => ['minaret', 'pagoda', 'caravanserai', 'watchtower', 'grandGate', 'spiceDome', 'terracottaTomb', 'observatory', 'silk', 'porcelain', 'spices', 'glassware', 'calligraphy'].includes(t)).slice(0, 2));
+      const plan = planSetback(s.queue[0] ?? 'sandstorm', v.tableau[me] ?? []);
+      m.chooseDiscards(plan.kind === 'choose' ? plan.options.slice(0, plan.count) : []);
       return true;
     }
   }

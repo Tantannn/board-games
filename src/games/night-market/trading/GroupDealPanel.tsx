@@ -33,17 +33,26 @@ export const GroupDealPanel = ({ G, me, names, legs, active, onChange, onActive,
         const giver = G.players[leg.from];
         return (
           <div key={i} className={`nm-offer-side ${i === active ? 'nm-leg-on' : ''}`}>
-            <div className="nm-offer-row">
-              <Select value={leg.from} onChange={(e) => patch(i, { from: e.target.value, give: emptyBundle() })}>
-                {seats.map((id) => <option key={id} value={id}>{names[id] ?? id}</option>)}
-              </Select>
-              <span aria-hidden="true">→</span>
-              <Select value={leg.to} onChange={(e) => patch(i, { to: e.target.value })}>
-                {seats.filter((id) => id !== leg.from).map((id) => <option key={id} value={id}>{names[id] ?? id}</option>)}
-              </Select>
-              <Button size="sm" onClick={() => onActive(i)}>{t('legPick')}</Button>
-              <Button size="sm" onClick={() => onChange(legs.filter((_, k) => k !== i))}>{t('cancel')}</Button>
+            <div className="nm-leg-head">
+              <strong>{t('legTitle', { n: i + 1 })}</strong>
+              <Button size="sm" onClick={() => onChange(legs.filter((_, k) => k !== i))}>{t('legRemove')}</Button>
             </div>
+            <div className="nm-leg-parties">
+              <label className="nm-leg-party">{t('legFrom')}
+                <Select value={leg.from} onChange={(e) => patch(i, { from: e.target.value, give: emptyBundle() })}>
+                  {seats.map((id) => <option key={id} value={id}>{names[id] ?? id}</option>)}
+                </Select>
+              </label>
+              <span className="nm-leg-arrow" aria-hidden="true">→</span>
+              <label className="nm-leg-party">{t('legTo')}
+                <Select value={leg.to} onChange={(e) => patch(i, { to: e.target.value })}>
+                  {seats.filter((id) => id !== leg.from).map((id) => <option key={id} value={id}>{names[id] ?? id}</option>)}
+                </Select>
+              </label>
+            </div>
+            <Button size="sm" aria-pressed={i === active} onClick={() => onActive(i)}>
+              {i === active ? t('legPickOn') : t('legPick')}
+            </Button>
             <OfferSide tone="give" title={t('legGives', { name: names[leg.from] ?? leg.from })} bundle={leg.give}
               hand={giver?.vendors ?? []} maxCoins={leg.from === me ? (giver?.coins ?? undefined) : undefined}
               onChange={(give) => patch(i, { give })} />

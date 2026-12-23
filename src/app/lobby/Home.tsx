@@ -59,6 +59,7 @@ export const Home = ({ onCreated }: HomeProps) => {
             </Pressable>
           ))}
         </div>
+        {entry && <p className="lobby-desc">{entry.description}</p>}
         {entry && (
           <NumberStepper label={t('players')} value={numPlayers} min={entry.minPlayers} max={entry.maxPlayers}
             lessLabel={t('fewerPlayers')} moreLabel={t('morePlayers')} onChange={setNumPlayers} />

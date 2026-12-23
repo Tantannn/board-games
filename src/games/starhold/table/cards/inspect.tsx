@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useRef } from 'react';
+import { sectorSprite } from '../../assets';
 import { SECTOR_BY_ID, slotOf, type RoleId, type SectorId } from '../../constants';
 import { t } from '../../messages';
 import { ROLE_ICON } from './roleIcons';
@@ -34,9 +35,10 @@ export const InspectDialog = ({ target, onClose }: InspectDialogProps) => {
     <dialog ref={ref} className={`ui-dialog sh-inspect ${tone}`} aria-label={t('rules')} onClose={onClose}>
       {target?.kind === 'sector' && sector && (
         <>
-          <p className="sh-inspect-type">{t(`type.${sector.type}`)} - {t('cost', { n: sector.cost })}</p>
-          <h2>{t(`sector.${target.id}`)}</h2>
-          <p className="sh-inspect-text">{t(`sector.${target.id}.text`) || (sector.type === 'experimental' ? t(`type.${sector.type}`) : t(`typeHint.${sector.type}`))}</p>
+          <img className="sh-inspect-art" src={sectorSprite(target.id)} alt="" />
+          <p className="sh-inspect-type sh-sr">{t(`type.${sector.type}`)} - {t('cost', { n: sector.cost })}</p>
+          <h2 className="sh-sr">{t(`sector.${target.id}`)}</h2>
+          <p className="sh-inspect-text sh-sr">{t(`sector.${target.id}.text`) || (sector.type === 'experimental' ? t(`type.${sector.type}`) : t(`typeHint.${sector.type}`))}</p>
         </>
       )}
       {target?.kind === 'role' && (

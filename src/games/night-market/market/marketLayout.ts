@@ -5,6 +5,8 @@ export interface MarketLayout {
   readonly rows: number;
   /** Map cell (row-major) → stall index, or null for alley / empty lot. */
   readonly cells: readonly (number | null)[];
+  /** Stall index → [row, col] on the map. */
+  readonly posOf: readonly (readonly [number, number])[];
   /** Stall index → block letter. */
   readonly blockOf: readonly string[];
   /** Stall index → orthogonal neighbours in the same block. */
@@ -23,11 +25,13 @@ export const parseLayout = (map: readonly string[]): MarketLayout => {
   const blocks = [...new Set(coords.map(([r, c]) => at(r, c)).filter((ch) => ch !== ALLEY))];
   const cells: (number | null)[] = Array<number | null>(rows * cols).fill(null);
   const blockOf: string[] = [];
+  const posOf: (readonly [number, number])[] = [];
   for (const b of blocks) {
     coords.forEach(([r, c], k) => {
       if (at(r, c) !== b) return;
       cells[k] = blockOf.length;
       blockOf.push(b);
+      posOf.push([r, c]);
     });
   }
 
@@ -44,7 +48,7 @@ export const parseLayout = (map: readonly string[]): MarketLayout => {
     }
   });
 
-  return { cols, rows, cells, blockOf, neighbours };
+  return { cols, rows, cells, posOf, blockOf, neighbours };
 };
 
 export const MARKET = parseLayout(MARKET_MAP);

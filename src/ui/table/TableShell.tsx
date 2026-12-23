@@ -16,9 +16,11 @@ interface TableShellProps {
   readonly rules: ReactNode;
   readonly left: ReactNode;
   readonly right: ReactNode;
+  /** The column holding a big board gets 3/4 of the width. */
+  readonly wide?: 'left' | 'right';
 }
 
-export const TableShell = ({ title, status, turn, labels, rules, left, right }: TableShellProps) => {
+export const TableShell = ({ title, status, turn, labels, rules, left, right, wide }: TableShellProps) => {
   const dialog = useRef<HTMLDialogElement>(null);
 
   return (
@@ -39,7 +41,7 @@ export const TableShell = ({ title, status, turn, labels, rules, left, right }: 
           <Button type="submit" variant="primary">{labels.close}</Button>
         </form>
       </dialog>
-      <main className="tb-main">
+      <main className={`tb-main ${wide ? `tb-wide-${wide}` : ''}`}>
         <div className="tb-col">{left}</div>
         <div className="tb-col">{right}</div>
       </main>

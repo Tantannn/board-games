@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { LobbyClient } from 'boardgame.io/client';
 import { SocketIO } from 'boardgame.io/multiplayer';
 import { Client } from 'boardgame.io/react';
@@ -7,7 +7,7 @@ import { failed, IDLE, PENDING, type RequestState } from './requestState';
 import { loadSeat, saveSeat, type Seat } from './seat';
 import { t } from '../messages';
 import { SERVER_URL } from './serverUrl';
-import { Button, ExitContext } from '@/ui';
+import { AvatarPicker, Button, ExitContext, firstFreeAvatar, takenAvatars, type AvatarId } from '@/ui';
 import { CopyLink } from './CopyLink';
 import { WaitingRoom } from './waiting/WaitingRoom';
 import './lobby.css';
@@ -28,12 +28,33 @@ export const Room = ({ entry, matchID, onExit }: RoomProps) => {
   const [seat, setSeat] = useState<Seat | null>(() => loadSeat(matchID));
   const [name, setName] = useState('');
   const [request, setRequest] = useState<RequestState>(IDLE);
+  const [taken, setTaken] = useState<ReadonlySet<AvatarId>>(new Set());
+  const [avatar, setAvatar] = useState<AvatarId | null>(null);
+
+  // A pawn someone else took meanwhile is no longer mine.
+  const chosen = avatar !== null && !taken.has(avatar) ? avatar : firstFreeAvatar(taken);
+
+  // Which pawns the others already took; refreshed while the join form is open.
+  useEffect(() => {
+    if (seat) return undefined;
+    let stopped = false;
+    const refresh = () => lobby.getMatch(entry.id, matchID).then(
+      ({ players }) => { if (!stopped) setTaken(takenAvatars(players)); },
+      () => undefined,
+    );
+    void refresh();
+    const timer = window.setInterval(() => void refresh(), 2000);
+    return () => {
+      stopped = true;
+      window.clearInterval(timer);
+    };
+  }, [seat, entry.id, matchID]);
 
   const join = async () => {
     if (request.status === 'pending') return;
     setRequest(PENDING);
     try {
-      const res = await lobby.joinMatch(entry.id, matchID, { playerName: name.trim() || t('defaultPlayerName') });
+      const res = await lobby.joinMatch(entry.id, matchID, { playerName: name.trim() || t('defaultPlayerName'), data: { avatar: chosen } });
       const s = { playerID: res.playerID, credentials: res.playerCredentials };
       saveSeat(matchID, s);
       setSeat(s);
@@ -48,7 +69,8 @@ export const Room = ({ entry, matchID, onExit }: RoomProps) => {
         triggerLabel: t('quit'), title: t('quitTitle'), message: t('quitMessage'),
         confirmLabel: t('quitConfirm'), cancelLabel: t('quitCancel'), onConfirm: onExit,
       }}>
-        <WaitingRoom lobby={lobby} gameId={entry.id} title={entry.title} matchID={matchID} me={seat.playerID} onExit={onExit}>
+        <WaitingRoom lobby={lobby} gameId={entry.id} title={entry.title} matchID={matchID} me={seat.playerID}
+          credentials={seat.credentials} onExit={onExit}>
           <GameClient matchID={matchID} playerID={seat.playerID} credentials={seat.credentials} />
         </WaitingRoom>
       </ExitContext.Provider>
@@ -64,6 +86,8 @@ export const Room = ({ entry, matchID, onExit }: RoomProps) => {
         <label className="lobby-field">{t('yourName')}
           <input className="lobby-input" value={name} onChange={(e) => setName(e.target.value)} />
         </label>
+        <AvatarPicker value={chosen} taken={taken} label={t('avatar')} takenLabel={t('avatarTaken')}
+          nameOf={(id) => t(`avatar.${id}`)} onChange={setAvatar} />
         <Button variant="primary" size="lg" disabled={request.status === 'pending'} onClick={() => void join()}>
           {request.status === 'pending' ? t('joining') : t('join')}
         </Button>

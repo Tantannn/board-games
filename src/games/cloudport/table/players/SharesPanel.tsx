@@ -1,3 +1,4 @@
+import { cargoSprite } from '../../assets';
 import { MORTGAGE_REDEEM } from '../../constants';
 import { t } from '../../messages';
 import { shareValue } from '../../rules/moneyLogic';
@@ -21,6 +22,7 @@ export const SharesPanel = ({ G, me, moves }: SharesPanelProps) => {
       <ul className="cp-shares">
         {G.myShares.map((share, i) => (
           <li key={i} className={`cp-share cp-${share.cargo}`}>
+            <img className="cp-cargo-img" src={cargoSprite(share.cargo)} alt="" loading="lazy" />
             <strong className="cp-cargo">{t(`cargo.${share.cargo}`)}</strong>
             <span>{t('florins', { n: shareValue(G.track, share.cargo) })}</span>
             {share.mortgaged && <span className="tb-muted">{t('isMortgaged')}</span>}

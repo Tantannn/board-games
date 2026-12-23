@@ -1,4 +1,5 @@
-import { COMPLETE_PAYOUT, INCOMPLETE_PAYOUT, VENDOR_BLURB, VENDOR_ICON, VENDOR_TARGET } from '../constants';
+import { stallSprite } from '../assets';
+import { COMPLETE_PAYOUT, INCOMPLETE_PAYOUT, VENDOR_BLURB, VENDOR_TARGET } from '../constants';
 import { MARKET } from '../market/marketLayout';
 import { t } from '../messages';
 import { chainPay, groupSizeAt } from '../scoring/scoringLogic';
@@ -38,7 +39,7 @@ const VendorLine = ({ stalls, plot, vendor }: { stalls: readonly Stall[]; plot: 
   const pays = size >= max ? COMPLETE_PAYOUT[size] ?? 0 : INCOMPLETE_PAYOUT[size] ?? 0;
   return (
     <span>
-      {VENDOR_ICON[vendor]} <strong>{t(`vendor.${vendor}`)}</strong> · {VENDOR_BLURB[vendor]} ·{' '}
+      <img className="nm-plot-img" src={stallSprite(vendor)} alt="" /> <strong>{t(`vendor.${vendor}`)}</strong> · {VENDOR_BLURB[vendor]} ·{' '}
       {t('plotChain', { size, max, pays })}
       {size < max && ` ${t('plotNext', { gain: NEXT_TIER_GAIN(size, max) })}`}
     </span>

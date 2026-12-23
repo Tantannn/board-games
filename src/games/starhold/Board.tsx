@@ -20,7 +20,7 @@ import { TurnPanel } from './table/play/TurnPanel';
 import { HOLO_MAX_MARKS, ROLE } from './constants';
 import type { StarholdMoves, StarholdView } from './types';
 import './board.css';
-import { Button } from '@/ui';
+import { Button, seatAvatars } from '@/ui';
 
 const asResult = (gameover: unknown): StarholdResult | null =>
   typeof gameover === 'object' && gameover !== null && 'winners' in gameover && 'scores' in gameover
@@ -50,6 +50,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
   const moves = rawMoves as unknown as StarholdMoves;
   const me = playerID ?? '';
   const names = displayNames(Object.keys(G.players), matchData);
+  const avatars = seatAvatars(Object.keys(G.players), matchData);
   const result = asResult(ctx.gameover);
   const seated = G.players[me] !== undefined;
   const iLeft = G.left.includes(me);
@@ -97,7 +98,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
       <main className="sh-main">
         <div className="sh-table">
           {result && <ScorePanel result={result} names={names} />}
-          <PlayersPanel G={G} me={me} names={names} renderSectorAction={sectorAction} />
+          <PlayersPanel G={G} me={me} names={names} avatars={avatars} renderSectorAction={sectorAction} />
         </div>
         <aside className="sh-side">
           {playing && <DraftPanel G={G} me={me} names={names} moves={moves} />}

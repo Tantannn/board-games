@@ -12,7 +12,7 @@ const makeState = (): NightMarketState => ({
   ],
   players: {
     '0': { coins: 100, vendors: ['boba', 'boba', 'satay'] },
-    '1': { coins: 50, vendors: ['dumplings'] },
+    '1': { coins: 50, vendors: ['guaBao'] },
   },
   vendorBag: [],
   plotDeck: [],
@@ -59,6 +59,6 @@ describe('transfer', () => {
     transfer(G, '0', '1', { stalls: [0], vendors: ['boba'], coins: 30 });
     expect(G.stalls[0]?.owner).toBe('1');
     expect(G.players['0']).toEqual({ coins: 70, vendors: ['boba', 'satay'] });
-    expect(G.players['1']).toEqual({ coins: 80, vendors: ['dumplings', 'boba'] });
+    expect(G.players['1']).toEqual({ coins: 80, vendors: ['guaBao', 'boba'] });
   });
 });
