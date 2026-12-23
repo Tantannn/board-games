@@ -1,5 +1,5 @@
 import type { BoardProps } from 'boardgame.io/react';
-import { displayNames, useLogSfx, useSfxOnRise } from '@/lib';
+import { displayNames, seatStatus, useLogSfx, useSfxOnRise } from '@/lib';
 import { t } from './messages';
 import { sfxFor } from './sounds';
 import { AuctionPanel } from './table/auction/AuctionPanel';
@@ -39,6 +39,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
   const me = playerID ?? '';
   const names = displayNames(Object.keys(G.cash), matchData);
   const avatars = seatAvatars(Object.keys(G.cash), matchData);
+  const status = seatStatus(Object.keys(G.cash), matchData);
   const result = asResult(ctx.gameover);
   const winnerName = result ? result.winners.map((id) => names[id] ?? id).join(' & ') : null;
   const actor = actorOf(G.stage);
@@ -69,7 +70,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
       right={(
         <>
           <ValuationBoard G={G} />
-          <PlayersPanel G={G} me={me} names={names} avatars={avatars} />
+          <PlayersPanel G={G} me={me} names={names} avatars={avatars} status={status} />
           <LogPanel log={G.log} names={names} />
         </>
       )}

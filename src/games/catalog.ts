@@ -6,6 +6,10 @@ import { Starhold } from './starhold';
 import { Caravan } from './caravan';
 import { Cloudport } from './cloudport';
 import { Reliquary } from './reliquary';
+import { SevenMegastructures } from './seven-megastructures';
+import {
+  Board as MegaBoard, DEFAULT_SETUP as MEGA_SETUP, RoomOptionsForm as MegaOptionsForm, t as megaT,
+} from './seven-megastructures/client';
 import { Board as ReliquaryBoard, t as reliquaryT } from './reliquary/client';
 import { Board as CloudportBoard, t as cloudportT } from './cloudport/client';
 import { Board as CaravanBoard, t as caravanT } from './caravan/client';
@@ -85,5 +89,16 @@ export const CATALOG: readonly CatalogEntry[] = [
     board: ReliquaryBoard as ComponentType<BoardProps>,
     minPlayers: 3,
     maxPlayers: 5,
+  },
+  {
+    id: 'seven-megastructures',
+    title: megaT('title'),
+    description: megaT('blurb'),
+    game: SevenMegastructures as Game,
+    board: MegaBoard as ComponentType<BoardProps>,
+    minPlayers: 3,
+    maxPlayers: 7,
+    setupForm: MegaOptionsForm,
+    defaultSetupData: MEGA_SETUP,
   },
 ];

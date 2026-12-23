@@ -3,14 +3,14 @@ import { LobbyClient } from 'boardgame.io/client';
 import { SocketIO } from 'boardgame.io/multiplayer';
 import { Client } from 'boardgame.io/react';
 import type { CatalogEntry } from '@/games';
-import { failed, IDLE, PENDING, type RequestState } from './requestState';
-import { loadSeat, saveSeat, type Seat } from './seat';
-import { t } from '../messages';
-import { SERVER_URL } from './serverUrl';
-import { AvatarPicker, Button, ExitContext, firstFreeAvatar, takenAvatars, type AvatarId } from '@/ui';
+import { failed, IDLE, PENDING, type RequestState } from '../api/requestState';
+import { loadSeat, saveSeat, type Seat } from '../api/seat';
+import { t } from '../../messages';
+import { SERVER_URL } from '../api/serverUrl';
+import { AvatarPicker, Button, ExitContext, firstFreeAvatar, InviteContext, takenAvatars, type AvatarId } from '@/ui';
 import { CopyLink } from './CopyLink';
-import { WaitingRoom } from './waiting/WaitingRoom';
-import './lobby.css';
+import { WaitingRoom } from './WaitingRoom';
+import '../lobby.css';
 
 const lobby = new LobbyClient({ server: SERVER_URL });
 
@@ -69,10 +69,15 @@ export const Room = ({ entry, matchID, onExit }: RoomProps) => {
         triggerLabel: t('quit'), title: t('quitTitle'), message: t('quitMessage'),
         confirmLabel: t('quitConfirm'), cancelLabel: t('quitCancel'), onConfirm: onExit,
       }}>
-        <WaitingRoom lobby={lobby} gameId={entry.id} title={entry.title} matchID={matchID} me={seat.playerID}
-          credentials={seat.credentials} onExit={onExit}>
-          <GameClient matchID={matchID} playerID={seat.playerID} credentials={seat.credentials} />
-        </WaitingRoom>
+        <InviteContext.Provider value={{
+          code: matchID, url: window.location.href, roomLabel: t('roomCode'),
+          copyLabel: t('copyInvite'), copiedLabel: t('copied'), failedLabel: t('copyFailed'),
+        }}>
+          <WaitingRoom lobby={lobby} gameId={entry.id} title={entry.title} matchID={matchID} me={seat.playerID}
+            credentials={seat.credentials} onExit={onExit}>
+            <GameClient matchID={matchID} playerID={seat.playerID} credentials={seat.credentials} />
+          </WaitingRoom>
+        </InviteContext.Provider>
       </ExitContext.Provider>
     );
   }
@@ -82,7 +87,7 @@ export const Room = ({ entry, matchID, onExit }: RoomProps) => {
       <h1 className="lobby-title">{entry.title}</h1>
       <section className="lobby-panel">
         <div><Button size="sm" onClick={onExit}>{t('back')}</Button></div>
-        <CopyLink url={window.location.href} />
+        <CopyLink url={window.location.href} code={matchID} />
         <label className="lobby-field">{t('yourName')}
           <input className="lobby-input" value={name} onChange={(e) => setName(e.target.value)} />
         </label>

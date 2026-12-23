@@ -1,2 +1,2 @@
-export { Home } from './Home';
-export { Room } from './Room';
+export { Home } from './home/Home';
+export { Room } from './room/Room';

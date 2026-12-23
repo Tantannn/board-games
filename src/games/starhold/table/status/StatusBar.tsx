@@ -4,7 +4,7 @@ import { t } from '../../messages';
 import type { StarholdView } from '../../types';
 import { ROLE_ICON } from '../cards/roleIcons';
 import { PhaseClock } from '../../timer/PhaseClock';
-import { Button, ConfirmDialog, SoundToggle } from '@/ui';
+import { Button, ConfirmDialog, InviteButton, SoundToggle } from '@/ui';
 
 interface StatusBarProps {
   readonly G: StarholdView;
@@ -45,6 +45,7 @@ export const StatusBar = ({ G, me, names, winnerName, onQuit, onRules, onTimeUp 
       <span className="sh-spacer" />
       <SoundToggle muteLabel={t('soundOn')} unmuteLabel={t('soundOff')} />
       <Button size="sm" onClick={onRules}>{t('rules')}</Button>
+      <InviteButton />
       {onQuit && (
         <ConfirmDialog triggerLabel={t('quit')} title={t('quitTitle')} message={t('quitMessage')}
           confirmLabel={t('quitConfirm')} cancelLabel={t('quitCancel')} onConfirm={onQuit} />

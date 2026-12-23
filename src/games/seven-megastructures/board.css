@@ -1,0 +1,36 @@
+/* 7 Megastructures; the table layout lives in src/ui/table. */
+.sm-brown { --sm-tone: var(--c-p7); }
+.sm-grey { --sm-tone: var(--c-muted); }
+.sm-blue { --sm-tone: var(--c-p1); }
+.sm-yellow { --sm-tone: var(--c-p3); }
+.sm-red { --sm-tone: var(--c-p0); }
+.sm-green { --sm-tone: var(--c-p2); }
+.sm-purple { --sm-tone: var(--c-p4); }
+
+.sm-hand, .sm-group { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; margin: 6px 0; }
+.sm-card {
+  display: grid; align-content: start; gap: 2px; text-align: left; font: inherit; font-size: 0.8rem; color: var(--c-text);
+  background: var(--c-stall); border: 1px solid transparent; border-top: 5px solid var(--sm-tone); border-radius: 8px; padding: 6px 8px;
+}
+.sm-pick { cursor: pointer; }
+.sm-pick[aria-pressed='true'] { border-color: var(--c-accent); box-shadow: 0 0 0 2px var(--c-accent); }
+/* Art sheets differ slightly in aspect, so crop to one shape. */
+.sm-card-art { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4px; margin-bottom: 4px; }
+.sm-card-name { font-size: 0.9rem; }
+.sm-card-kind { color: var(--sm-tone); }
+.sm-card-effect { font-weight: 600; }
+
+.sm-actions { display: grid; gap: 4px; margin-top: 8px; }
+.sm-mega { margin: 0 0 6px; }
+.sm-stages { margin: 0 0 6px; padding-left: 20px; display: grid; gap: 3px; font-size: 0.85rem; }
+.sm-stage-done { color: var(--c-p2); }
+
+.sm-players { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.sm-player { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; background: var(--c-stall); border-radius: 8px; padding: 5px 8px; font-size: 0.85rem; }
+
+.sm-score { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.sm-score th, .sm-score td { padding: 3px 6px; text-align: right; }
+.sm-score th:first-child { text-align: left; }
+.sm-score tbody tr { border-top: 1px solid var(--c-stall); }
+.sm-winner { background: color-mix(in srgb, var(--c-accent) 20%, transparent); font-weight: 700; }
+.sm-side-option { display: block; margin: 4px 0; }

@@ -1,6 +1,7 @@
 import { INVALID_MOVE } from 'boardgame.io/core';
 import { SHIPS, SPOT_IDS, UNDERWRITER_BONUS } from '../constants';
 import { nextStep } from '../flow/flow';
+import { isBroke, walletOf } from '../rules/moneyLogic';
 import { mustPlace, openSlot, shipPrice, spotPrice } from '../rules/placeLogic';
 import type { CloudportState } from '../types';
 import { acting, isIndex, serverMove, type MoveFn } from './guards';
@@ -21,7 +22,7 @@ const spend = (G: CloudportState, id: string, cost: number): void => {
 const placeShip: MoveFn = ({ G, ctx, playerID }, index) => {
   if (!acting(G, playerID, 'place') || !isIndex(index, SHIPS)) return INVALID_MOVE;
   const ship = G.ships[index];
-  const cost = shipPrice(G.ships, index, G.cash[playerID] ?? 0);
+  const cost = shipPrice(G.ships, index, G.cash[playerID] ?? 0, isBroke(walletOf(G, playerID)));
   const slot = ship ? openSlot(ship) : null;
   if (!ship || cost === null || slot === null) return INVALID_MOVE;
   spend(G, playerID, cost);
@@ -35,10 +36,11 @@ const placeSpot: MoveFn = ({ G, ctx, playerID }, raw) => {
   if (!acting(G, playerID, 'place') || spot === undefined) return INVALID_MOVE;
   const cost = spotPrice(G.spots, spot, G.cash[playerID] ?? 0);
   if (cost === null) return INVALID_MOVE;
+  const stowaway = spot === 'underwriter' && isBroke(walletOf(G, playerID));
   spend(G, playerID, cost);
   G.spots[spot] = playerID;
   G.log.push({ kind: 'placeSpot', player: playerID, spot, cost });
-  if (spot === 'underwriter') G.cash[playerID] = (G.cash[playerID] ?? 0) + UNDERWRITER_BONUS;
+  if (stowaway) G.cash[playerID] = (G.cash[playerID] ?? 0) + UNDERWRITER_BONUS;
   nextPlacer(G, ctx.playOrder);
 };
 

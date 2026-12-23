@@ -12,6 +12,8 @@ const en = {
   bag: 'Bag {n}',
   rules: 'Rules',
   you: '(you)',
+  'seat.quit': '(quit)',
+  'seat.offline': '(offline)',
   gameOver: 'Game over! Winner: {name}',
   yourTurn: 'Your turn',
   turnOf: "{name}'s turn",

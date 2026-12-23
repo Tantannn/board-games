@@ -17,16 +17,18 @@ interface FleetPanelProps {
   readonly avatars: Readonly<Record<string, AvatarId>>;
   /** Null when the viewer is not placing an Agent. */
   readonly cash: number | null;
+  /** No cash and no unmortgaged shares: may board free as a Stowaway. */
+  readonly broke: boolean;
   readonly onPlace: (ship: number) => void;
 }
 
-export const FleetPanel = ({ G, names, avatars, cash, onPlace }: FleetPanelProps) => (
+export const FleetPanel = ({ G, names, avatars, cash, broke, onPlace }: FleetPanelProps) => (
   <section className="tb-panel">
     <h3>{t('fleet')}</h3>
     {G.ships.length === 0 && <p className="tb-muted">{t('noShips')}</p>}
     <div className="cp-fleet">
       {G.ships.map((ship, i) => {
-        const price = cash === null ? null : shipPrice(G.ships, i, cash);
+        const price = cash === null ? null : shipPrice(G.ships, i, cash, broke);
         return (
           <div key={ship.cargo} className={`cp-ship cp-${ship.cargo}`}>
             <ZoomImage className="cp-ship-img" src={airshipSprite(ship.cargo)} alt={t(`cargo.${ship.cargo}`)}

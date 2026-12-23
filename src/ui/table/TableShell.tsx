@@ -1,6 +1,7 @@
 import { useRef, type ReactNode } from 'react';
 import { Button } from '../Button';
 import { ExitButton } from '../ExitButton';
+import { InviteButton } from '../InviteButton';
 import { SoundToggle } from '../SoundToggle';
 import './table.css';
 
@@ -32,6 +33,7 @@ export const TableShell = ({ title, status, turn, labels, rules, left, right, wi
         <span className="tb-spacer" />
         <SoundToggle muteLabel={labels.mute} unmuteLabel={labels.unmute} />
         <Button size="sm" onClick={() => dialog.current?.showModal()}>{labels.rules}</Button>
+        <InviteButton />
         <ExitButton />
       </header>
       <dialog ref={dialog} className="ui-dialog tb-rules">

@@ -1,9 +1,12 @@
 export { assertNever } from './assertNever';
 export { playChime } from './chime';
+export { CODE_LENGTH, randomRoomCode } from './roomCode';
 export { createT } from './i18n';
 export type { Messages } from './i18n';
 export { log } from './log';
 export { displayNames } from './playerNames';
+export { seatStatus } from './seatStatus';
+export type { SeatStatus } from './seatStatus';
 export { isMuted, playSfx, setMuted, subscribeMuted } from './sfx';
 export type { SfxName } from './sfx';
 export { useWhen } from './useWhen';

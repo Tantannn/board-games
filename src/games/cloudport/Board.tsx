@@ -1,6 +1,7 @@
 import type { BoardProps } from 'boardgame.io/react';
-import { displayNames, useLogSfx, useSfxOnRise } from '@/lib';
+import { displayNames, seatStatus, useLogSfx, useSfxOnRise } from '@/lib';
 import { t } from './messages';
+import { unmortgaged } from './rules/moneyLogic';
 import { sfxFor } from './sounds';
 import { BoardMap } from './table/board/BoardMap';
 import { ExchangePanel } from './table/board/ExchangePanel';
@@ -27,10 +28,12 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
   const me = playerID ?? '';
   const names = displayNames(Object.keys(G.cash), matchData);
   const avatars = seatAvatars(Object.keys(G.cash), matchData);
+  const status = seatStatus(Object.keys(G.cash), matchData);
   const result = asResult(ctx.gameover);
   const seated = G.cash[me] !== undefined;
   const myTurn = G.stage.kind !== 'over' && G.stage.actor === me;
   const cash = myTurn && G.stage.kind === 'place' ? (G.cash[me] ?? 0) : null;
+  const broke = cash === 0 && unmortgaged(G.myShares) === 0;
   const winnerName = result ? result.winners.map((id) => names[id] ?? id).join(' & ') : null;
   // boardgame.io types moves loosely; the shape is fixed by game.ts.
   const moves = rawMoves as unknown as CloudportMoves;
@@ -54,14 +57,14 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
         <>
           <ActionPanel G={G} me={me} names={names} moves={moves} cash={cash} />
           <BoardMap G={G} names={names} avatars={avatars} cash={cash} onPlace={(spot) => moves.placeSpot(spot)} />
-          <FleetPanel G={G} names={names} avatars={avatars} cash={cash} onPlace={(ship) => moves.placeShip(ship)} />
+          <FleetPanel G={G} names={names} avatars={avatars} cash={cash} broke={broke} onPlace={(ship) => moves.placeShip(ship)} />
         </>
       )}
       right={(
         <>
           {seated && <SharesPanel G={G} me={me} moves={moves} />}
           <ExchangePanel G={G} />
-          <PlayersPanel G={G} me={me} names={names} avatars={avatars} />
+          <PlayersPanel G={G} me={me} names={names} avatars={avatars} status={status} />
           <LogPanel log={G.log} names={names} />
         </>
       )}

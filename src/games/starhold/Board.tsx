@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { InspectContext, InspectDialog, type InspectTarget } from './table/cards/inspect';
 import type { BoardProps } from 'boardgame.io/react';
-import { displayNames, useLogSfx, useSfxOnRise, useWhen } from '@/lib';
+import { displayNames, seatStatus, useLogSfx, useSfxOnRise, useWhen } from '@/lib';
 import { sfxFor } from './sounds';
 import type { StarholdResult } from './game';
 import { t } from './messages';
@@ -51,6 +51,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
   const me = playerID ?? '';
   const names = displayNames(Object.keys(G.players), matchData);
   const avatars = seatAvatars(Object.keys(G.players), matchData);
+  const status = seatStatus(Object.keys(G.players), matchData, G.left);
   const result = asResult(ctx.gameover);
   const seated = G.players[me] !== undefined;
   const iLeft = G.left.includes(me);
@@ -98,7 +99,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
       <main className="sh-main">
         <div className="sh-table">
           {result && <ScorePanel result={result} names={names} />}
-          <PlayersPanel G={G} me={me} names={names} avatars={avatars} renderSectorAction={sectorAction} />
+          <PlayersPanel G={G} me={me} names={names} avatars={avatars} status={status} renderSectorAction={sectorAction} />
         </div>
         <aside className="sh-side">
           {playing && <DraftPanel G={G} me={me} names={names} moves={moves} />}

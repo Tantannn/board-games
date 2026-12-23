@@ -9,6 +9,9 @@ export const unmortgaged = (shares: readonly Share[]): number => shares.filter((
 export const walletOf = (G: CloudportState, id: string): Wallet =>
   ({ cash: G.cash[id] ?? 0, unmortgaged: unmortgaged(G.shares[id] ?? []) });
 
+/** CPR-027: no cash and nothing left to mortgage. */
+export const isBroke = (w: Wallet): boolean => w.cash === 0 && w.unmortgaged === 0;
+
 export const spendable = (w: Wallet): number => w.cash + w.unmortgaged * MORTGAGE_LOAN;
 
 export const shareValue = (track: Readonly<Record<CargoId, number>>, cargo: CargoId): number =>

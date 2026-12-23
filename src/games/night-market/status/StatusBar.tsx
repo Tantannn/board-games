@@ -6,7 +6,7 @@ import { PhaseClock } from '../timer/PhaseClock';
 import type { TimerMode } from '../timer/timerLogic';
 import { QuitButton } from '../session/QuitButton';
 import { RulesDialog } from './RulesDialog';
-import { Button, SoundToggle } from '@/ui';
+import { Button, InviteButton, SoundToggle } from '@/ui';
 
 const PHASES = ['claim', 'draw', 'trade', 'place', 'income'] as const;
 
@@ -50,6 +50,7 @@ export const StatusBar = ({ night, stage, winnerName, endsAt, timerMode, onTimeU
       <SoundToggle muteLabel={t('soundOn')} unmuteLabel={t('soundOff')} />
       <RulesDialog />
       <Button onClick={toggleFullscreen}>⛶ {t('fullscreen')}</Button>
+      <InviteButton />
       {onQuit && <QuitButton onQuit={onQuit} />}
     </div>
   </header>

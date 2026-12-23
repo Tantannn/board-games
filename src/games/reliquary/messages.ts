@@ -15,6 +15,8 @@ const en = {
   soundOn: 'Mute sound',
   soundOff: 'Unmute sound',
   you: '(you)',
+  'seat.quit': '(quit)',
+  'seat.offline': '(offline)',
   sovereigns: 'Sovereigns',
   'workshop.obsidian': 'Obsidian Forge',
   'workshop.sunburst': 'Sunburst Kiln',

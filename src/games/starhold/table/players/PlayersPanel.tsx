@@ -1,4 +1,5 @@
-import { AvatarZoom, type AvatarId } from '@/ui';
+import type { SeatStatus } from '@/lib';
+import { AvatarZoom, SeatTag, type AvatarId } from '@/ui';
 import type { ReactNode } from 'react';
 import { slotOf } from '../../constants';
 import { chipSprite, creditsSprite, sectorBackSprite } from '../../assets';
@@ -13,6 +14,7 @@ interface PlayersPanelProps {
   readonly me: string;
   readonly names: Readonly<Record<string, string>>;
   readonly avatars: Readonly<Record<string, AvatarId>>;
+  readonly status: Readonly<Record<string, SeatStatus>>;
   /** Show a button on each sector; used by targeting abilities. */
   readonly renderSectorAction?: ((player: string, index: number) => ReactNode) | undefined;
 }
@@ -20,7 +22,7 @@ interface PlayersPanelProps {
 const revealedRole = (G: StarholdView, id: string): string =>
   G.roleDeck.filter((r) => G.reveals[r] === id).map((r) => t(`role.${r}`)).join(', ');
 
-export const PlayersPanel = ({ G, me, names, avatars, renderSectorAction }: PlayersPanelProps) => (
+export const PlayersPanel = ({ G, me, names, avatars, status, renderSectorAction }: PlayersPanelProps) => (
   <section className="sh-panel">
     <h3>{t('players')}</h3>
     <ul className="sh-players">
@@ -34,7 +36,7 @@ export const PlayersPanel = ({ G, me, names, avatars, renderSectorAction }: Play
             <summary className="sh-player-head">
               <span className="sh-swatch" aria-hidden="true" />
               <AvatarZoom id={avatars[id] ?? 'propeller'} name={names[id] ?? id}
- labels={{ enlarge: t('enlargePawn'), close: t('close') }} /><strong>{names[id] ?? id}</strong>
+ labels={{ enlarge: t('enlargePawn'), close: t('close') }} /><strong>{names[id] ?? id}</strong><SeatTag status={status[id] ?? null} labels={{ quit: t('seat.quit'), offline: t('seat.offline') }} />
               {turnStage && <span className="sh-turn-tag">{ROLE_ICON[turnStage.call]} {t('roleBadge', { n: slotOf(turnStage.call) })}</span>}
               {picking && <span className="sh-turn-tag">🎲 {t('pickingNow', { name: '' }).trim()}</span>}
               {id === me && <span className="sh-muted">{t('you')}</span>}

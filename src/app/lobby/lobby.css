@@ -5,6 +5,8 @@
 .lobby-panel fieldset { margin: 0; border: 1px solid var(--c-stall); border-radius: 8px; }
 .lobby-games { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
 .lobby-game { display: flex; flex-direction: column; gap: 4px; padding: 12px 8px; font: inherit; color: var(--c-text); background: var(--c-stall); border: 0; border-radius: 8px; cursor: pointer; }
+.lobby-game { justify-content: center; text-align: center; }
+.lobby-game strong { font-size: 0.8rem; text-wrap: balance; }
 .lobby-game[aria-pressed='true'] { outline: 2px solid var(--c-accent); }
 .lobby-muted { color: var(--c-muted); font-size: 0.85rem; }
 .lobby-field { display: flex; flex-direction: column; gap: 4px; }
@@ -16,3 +18,10 @@
 .lobby-seat { background: var(--c-stall); border-radius: 8px; padding: 8px 10px; }
 
 .lobby-desc { margin: 0; color: var(--c-muted); line-height: 1.45; }
+.lobby-sub { margin: 0; font-size: 1rem; }
+.lobby-rooms { display: flex; flex-direction: column; gap: 6px; }
+.lobby-roomlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.lobby-room { display: flex; align-items: center; gap: 8px; background: var(--c-stall); border-radius: 8px; padding: 6px 10px; }
+.lobby-room-code { font-weight: 700; letter-spacing: 0.1em; color: var(--c-accent); }
+.lobby-room-who { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lobby-check { display: flex; align-items: center; gap: 8px; color: var(--c-muted); }

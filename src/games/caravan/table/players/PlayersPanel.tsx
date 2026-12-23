@@ -1,4 +1,5 @@
-import { AvatarZoom, type AvatarId } from '@/ui';
+import type { SeatStatus } from '@/lib';
+import { AvatarZoom, SeatTag, type AvatarId } from '@/ui';
 import { tileKind, TILE_IDS, type TileId } from '../../constants';
 import { useState } from 'react';
 import { t, tileName } from '../../messages';
@@ -13,13 +14,14 @@ interface PlayersPanelProps {
   readonly me: string;
   readonly names: Readonly<Record<string, string>>;
   readonly avatars: Readonly<Record<string, AvatarId>>;
+  readonly status: Readonly<Record<string, SeatStatus>>;
 }
 
 const ORDER = TILE_IDS.filter((id) => tileKind(id) !== 'bell' && tileKind(id) !== 'setback');
 const grouped = (tiles: readonly TileId[]) =>
   ORDER.map((id) => ({ id, count: tiles.filter((x) => x === id).length })).filter((g) => g.count > 0);
 
-export const PlayersPanel = ({ G, me, names, avatars }: PlayersPanelProps) => {
+export const PlayersPanel = ({ G, me, names, avatars, status }: PlayersPanelProps) => {
   const [shown, setShown] = useState<{ player: string; id: TileId } | null>(null);
 
   const projected = projectedLines(G.tableau, true);
@@ -33,7 +35,7 @@ export const PlayersPanel = ({ G, me, names, avatars }: PlayersPanelProps) => {
           <li key={id} className={`cv-player cv-p${Number(id) % 8} ${active === id ? 'cv-player-active' : ''}`}>
             <div className="cv-player-head">
               <strong><AvatarZoom id={avatars[id] ?? 'propeller'} name={names[id] ?? id}
- labels={{ enlarge: t('enlargePawn'), close: t('close') }} /> {names[id] ?? id}{id === me ? ` ${t('you')}` : ''}</strong>
+ labels={{ enlarge: t('enlargePawn'), close: t('close') }} /> {names[id] ?? id}{id === me ? ` ${t('you')}` : ''}<SeatTag status={status[id] ?? null} labels={{ quit: t('seat.quit'), offline: t('seat.offline') }} /></strong>
               <span>{t('score')}: <strong>{G.score[id]}</strong></span>
               <span className="cv-muted" title={t('proj.help')}>
                 {t('proj.line', { n: Math.max(0, (G.score[id] ?? 0) + sumLines(projected[id] ?? [])) })}

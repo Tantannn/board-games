@@ -34,6 +34,13 @@ describe('placement prices', () => {
     expect(mustPlace(ships, emptySpots(), 2)).toBe(true);
   });
 
+  it('lets a broke player board free, but only on the cheapest open slot (Stowaway)', () => {
+    expect(shipPrice(ships, 0, 0)).toBeNull();
+    expect(shipPrice(ships, 0, 0, true)).toBe(0);
+    expect(shipPrice(ships, 1, 0, true)).toBeNull();
+    expect(shipPrice(ships, 2, 0, true)).toBeNull();
+  });
+
   it('needs a Captain before a Mate', () => {
     expect(spotPrice(emptySpots(), 'mate', 30)).toBeNull();
   });

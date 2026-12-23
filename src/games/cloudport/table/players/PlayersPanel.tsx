@@ -1,4 +1,5 @@
-import { AvatarZoom, type AvatarId } from '@/ui';
+import type { SeatStatus } from '@/lib';
+import { AvatarZoom, SeatTag, type AvatarId } from '@/ui';
 import { florinSprite } from '../../assets';
 import { t } from '../../messages';
 import { fortune } from '../../rules/moneyLogic';
@@ -9,9 +10,10 @@ interface PlayersPanelProps {
   readonly me: string;
   readonly names: Readonly<Record<string, string>>;
   readonly avatars: Readonly<Record<string, AvatarId>>;
+  readonly status: Readonly<Record<string, SeatStatus>>;
 }
 
-export const PlayersPanel = ({ G, me, names, avatars }: PlayersPanelProps) => {
+export const PlayersPanel = ({ G, me, names, avatars, status }: PlayersPanelProps) => {
   const actor = G.stage.kind === 'over' ? null : G.stage.actor;
 
   return (
@@ -25,7 +27,7 @@ export const PlayersPanel = ({ G, me, names, avatars }: PlayersPanelProps) => {
           return (
             <li key={id} className={`cp-player tb-p${id} ${actor === id ? 'tb-active' : ''}`}>
               <strong className="tb-who"><AvatarZoom id={avatars[id] ?? 'propeller'} name={names[id] ?? id}
- labels={{ enlarge: t('enlargePawn'), close: t('close') }} /> {names[id] ?? id}{id === me ? ` ${t('you')}` : ''}</strong>
+ labels={{ enlarge: t('enlargePawn'), close: t('close') }} /> {names[id] ?? id}{id === me ? ` ${t('you')}` : ''}<SeatTag status={status[id] ?? null} labels={{ quit: t('seat.quit'), offline: t('seat.offline') }} /></strong>
               {G.admiral === id && <span className="tb-badge">{t('admiral')}</span>}
               <span>
                 <img className="cp-cargo-img" src={florinSprite()} alt="" loading="lazy" />

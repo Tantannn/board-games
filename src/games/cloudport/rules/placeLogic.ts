@@ -10,14 +10,21 @@ export const openSlot = (ship: Ship): number | null => {
 
 export const slotPrice = (ship: Ship, slot: number): number => CARGOS[ship.cargo].costs[slot] ?? 0;
 
-/** Price to board this airship, or null when the player cannot with the cash in hand. */
-export const shipPrice = (ships: readonly Ship[], index: number, cash: number): number | null => {
+const cheapestOpenPrice = (ships: readonly Ship[]): number =>
+  Math.min(...ships.map((s) => { const slot = openSlot(s); return slot === null ? Infinity : slotPrice(s, slot); }));
+
+/**
+ * Price to board this airship, or null when the player cannot with the cash in hand.
+ * A broke player boards free, but only on the cheapest open slot of any airship (Stowaway).
+ */
+export const shipPrice = (ships: readonly Ship[], index: number, cash: number, broke = false): number | null => {
   const ship = ships[index];
   if (!ship) return null;
   const slot = openSlot(ship);
   if (slot === null) return null;
   const price = slotPrice(ship, slot);
-  return price <= cash ? price : null;
+  if (price <= cash) return price;
+  return broke && price === cheapestOpenPrice(ships) ? 0 : null;
 };
 
 export const spotPrice = (

@@ -12,6 +12,8 @@ const en = {
   gameOver: 'Game over! Winner: {name}',
   roundStatus: 'Round {round}',
   you: '(you)',
+  'seat.quit': '(quit)',
+  'seat.offline': '(offline)',
   leftTag: 'left',
   chip: 'Command Chip',
   credits: '{n} Credits',

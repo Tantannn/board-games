@@ -2,7 +2,7 @@ import { useEffect, type ReactNode } from 'react';
 import type { LobbyClient } from 'boardgame.io/client';
 import { displayNames } from '@/lib';
 import { t } from '../../messages';
-import { CopyLink } from '../CopyLink';
+import { CopyLink } from './CopyLink';
 import { isFull, useSeats } from './useSeats';
 import { Avatar, Button, firstFreeAvatar, lostAvatarTie, seatAvatars, takenAvatars } from '@/ui';
 
@@ -56,7 +56,7 @@ export const WaitingRoom = ({ lobby, gameId, title, matchID, me, credentials, on
                 </li>
               ))}
             </ul>
-            <CopyLink url={window.location.href} />
+            <CopyLink url={window.location.href} code={matchID} />
           </>
         )}
       </section>

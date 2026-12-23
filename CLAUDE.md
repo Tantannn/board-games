@@ -11,8 +11,9 @@ Not published or sold. Many games over time; each game is a self-contained modul
 4. **Second game:** proves the registry. Extract shared pieces only when two games need them.
 5. **Later:** match history per user, rematch, spectators, mobile layout.
 
-Out of scope: public matchmaking, payments, recreating published games (build originals or
-same-genre games with our own name, look and numbers).
+Out of scope: public matchmaking, payments, publishing or selling any game. Private
+friends-only reskins of published games are allowed (7 Megastructures reskins 7 Wonders, from the
+owner's own CSV data); keep names, text and art our own, and never ship them publicly.
 
 ## Stack
 React 18 + TypeScript (strict, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`),
@@ -45,6 +46,8 @@ src/games/                 one folder per game, flat catalog of peers
   cloudport/             airship bidding, shares and placement game (3–5). constants.ts, flow/ (step script, settle),
                            moves/, rules/ (pure logic), table/{board,play,players,status} (UI), view.ts (hides secrets)
   reliquary/             auction and card-value game (3–5). cards.ts (deck), flow/, moves/, rules/, table/, view.ts
+  seven-megastructures/  simultaneous card-draft game (3–7, reskin of 7 Wonders). data/ (cards.ts generated from the CSV, boards.ts: 7 megastructures, sides A/B), setup/ (room options), assets/ (78 card art crops),
+                           rules/ (quoteLogic = neighbor trade plans, scoreLogic), flow/ (turns, passing, conflict), moves/, table/{cards,play,players,sector,status} (UI), view.ts (hides hands)
 src/ui/                    design system: tokens (ui.css), Button, IconButton, NumberStepper, Select, Pressable, ConfirmDialog
                            table/ (TableShell, LogList): shared game-table layout
 src/lib/                   generic, domain-free (log, createT i18n, assertNever, playChime, displayNames)

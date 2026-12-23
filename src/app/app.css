@@ -1,3 +1,4 @@
+html { scrollbar-gutter: stable; }
 body { margin: 0; background: var(--c-bg); color: var(--c-text); font-family: system-ui, sans-serif; }
 .app-root { padding: 12px; }
 .app-panel { background: var(--c-panel); border-radius: 8px; padding: 8px 12px; }

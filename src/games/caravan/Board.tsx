@@ -1,7 +1,7 @@
 import { seatAvatars } from '@/ui';
 import { useRef, useState } from 'react';
 import type { BoardProps } from 'boardgame.io/react';
-import { displayNames, useLogSfx, useSfxOnRise } from '@/lib';
+import { displayNames, seatStatus, useLogSfx, useSfxOnRise } from '@/lib';
 import { sfxFor } from './sounds';
 import { t } from './messages';
 import { MarketPanel } from './table/market/MarketPanel';
@@ -44,6 +44,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
   const me = playerID ?? '';
   const names = displayNames(Object.keys(G.score), matchData);
   const avatars = seatAvatars(Object.keys(G.score), matchData);
+  const status = seatStatus(Object.keys(G.score), matchData);
   const result = asResult(ctx.gameover);
   const seated = G.score[me] !== undefined;
   const stage = G.stage;
@@ -85,7 +86,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
             <SealRack G={G} me={me} selected={sealPick}
               onPick={bidding ? (n) => setSealPick((cur) => (cur === n ? null : n)) : null} />
           )}
-          <PlayersPanel G={G} me={me} names={names} avatars={avatars} />
+          <PlayersPanel G={G} me={me} names={names} avatars={avatars} status={status} />
           {stage.kind !== 'over' && <ScorePreview G={G} names={names} />}
           <LogPanel log={G.log} names={names} />
         </div>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { t } from '../messages';
+import { t } from '../../messages';
 import { Button } from '@/ui';
 
 type CopyState = 'idle' | 'copied' | 'failed';
@@ -7,7 +7,7 @@ type CopyState = 'idle' | 'copied' | 'failed';
 const LABEL = { idle: 'copyLink', copied: 'copied', failed: 'copyLink' } as const;
 const RESET_MS = 2000;
 
-export const CopyLink = ({ url }: { readonly url: string }) => {
+export const CopyLink = ({ url, code }: { readonly url: string; readonly code: string }) => {
   const [state, setState] = useState<CopyState>('idle');
 
   useEffect(() => {
@@ -28,6 +28,7 @@ export const CopyLink = ({ url }: { readonly url: string }) => {
 
   return (
     <div className="lobby-field">
+      <p className="lobby-room-code">{t('roomCode')} <strong>{code}</strong></p>
       <label htmlFor="invite-link">{t('shareLink')}</label>
       <div className="lobby-row">
         <input id="invite-link" className="lobby-input" readOnly value={url} onFocus={(e) => e.target.select()} />

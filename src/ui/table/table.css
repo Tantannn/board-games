@@ -20,6 +20,9 @@
 .tb-p2 { --tb-player: var(--c-p2); }
 .tb-p3 { --tb-player: var(--c-p3); }
 .tb-p4 { --tb-player: var(--c-p4); }
+.tb-p5 { --tb-player: var(--c-p5); }
+.tb-p6 { --tb-player: var(--c-p6); }
+.tb-p7 { --tb-player: var(--c-p7); }
 .tb-who { color: var(--tb-player, var(--c-text)); font-weight: 700; }
 
 .tb-log { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; max-height: 320px; overflow-y: auto; font-size: 0.85rem; scrollbar-width: thin; }
@@ -48,3 +51,6 @@
 .tb-board-zoom { position: absolute; top: 6px; right: 6px; z-index: 2; opacity: 0.85; }
 .tb-board-dialog { max-width: none; width: min(96vw, calc((100dvh - 96px) * var(--ratio))); padding: 8px; }
 .tb-board-dialog .ui-dialog-actions { margin-top: 8px; }
+
+.tb-seat-tag { font-size: 0.8rem; font-style: italic; color: var(--c-muted); }
+.tb-seat-quit { color: var(--c-p0); }
