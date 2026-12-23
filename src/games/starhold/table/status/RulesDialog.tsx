@@ -1,6 +1,6 @@
 import { forwardRef } from 'react';
 import { t } from '../../messages';
-import { RULE_SECTIONS } from '../../rulesMessages';
+import { RULE_SECTIONS } from '../../messages/rules';
 import { Button } from '@/ui';
 
 // Players -> [8 roles up/down, 9 roles up/down]. `*` = last player also sees the face-down role.

@@ -25,6 +25,7 @@
 /* Artifact art cards: the picture carries name and workshop */
 .rq-card:has(.rq-art) { padding: 3px; gap: 3px; background: transparent; border: 2px solid transparent; border-radius: 12px; }
 .rq-card:has(.rq-art).rq-pickable { border-color: var(--c-accent); }
+.rq-card-wrap { position: relative; display: inline-block; }
 .rq-art { width: 100%; height: auto; display: block; border-radius: 10px; }
 .rq-auction { font-size: 0.7rem; text-align: center; color: var(--c-muted, inherit); }
 
@@ -32,3 +33,14 @@
 .rq-sov { width: 1.2rem; height: 1.2rem; object-fit: contain; }
 
 .ui-zoomimg:has(.rq-art) { display: block; }
+
+/* Live standings */
+.rq-live-list { list-style: none; margin: 0 0 4px; padding: 0; display: grid; gap: 6px; }
+.rq-live-card { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; grid-template-areas: 'rank name total' 'parts parts parts'; gap: 2px 8px; align-items: center; padding: 6px 10px; border-radius: 10px; border-left: 5px solid var(--tb-player); background: linear-gradient(90deg, color-mix(in srgb, var(--tb-player) 22%, var(--c-stall)), var(--c-stall)); }
+.rq-live-rank { grid-area: rank; text-align: center; font-weight: 700; font-size: 1.1rem; }
+.rq-live-name { grid-area: name; }
+.rq-live-total { grid-area: total; font-size: 1.6rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.rq-live-parts { grid-area: parts; display: flex; flex-wrap: wrap; gap: 4px; }
+.rq-part { font-size: 0.72rem; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--c-muted); }
+.rq-preview { margin: 0; padding: 4px 10px; border-radius: 8px; font-size: 0.85rem; background: color-mix(in srgb, var(--c-accent) 14%, var(--c-stall)); border-left: 4px solid var(--c-accent); }
+.rq-player { border-left: 5px solid var(--tb-player); background: linear-gradient(90deg, color-mix(in srgb, var(--tb-player) 18%, var(--c-stall)), var(--c-stall)); }

@@ -5,12 +5,12 @@ import {
   activeIds, allClaimed, allDone, autoPick, drawAll, drawFor, dropFromClaim, keepFor, nextPlacer,
   resolveClaims, skipDrawer, startNight, startPlacing,
 } from './flow/nightFlow';
-import { MARKET } from './market/marketLayout';
+import { MARKET } from './plots/marketLayout';
 import { findWinners } from './scoring/rankLogic';
-import { parseTimer, phaseDeadline, TIME_UP_SKEW_MS } from './timer/timerLogic';
+import { parseTimer, phaseDeadline, TIME_UP_SKEW_MS } from './flow/timerLogic';
 import {
   dealHolds, dealParticipants, holds, isBundle, isEmptyBundle, isLegList, isVendorType, mergeBundles, transfer,
-} from './trading/tradeLogic';
+} from './trading/offers/tradeLogic';
 import type { NightMarketResult, NightMarketState, VendorType } from './types';
 import { toView } from './view';
 

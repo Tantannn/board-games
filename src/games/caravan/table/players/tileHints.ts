@@ -1,13 +1,25 @@
 import {
   canTakeWithBroker, CRAFT_IDS, CRAFT_POINTS, LANDMARK_IDS, LANDMARK_SET_POINTS, LANDMARK_VARIETY_POINTS, tileKind, type SetbackId, type TileId,
 } from '../../constants';
+import { signed } from '@/lib';
 import { t } from '../../messages';
 import { countKind, extremes } from '../../scoring/scoringLogic';
 
 type Tableaus = Readonly<Record<string, readonly TileId[]>>;
 
-const signed = (n: number): string => (n > 0 ? `+${n}` : `${n}`);
 const distinct = (tiles: readonly TileId[], ids: readonly TileId[]): number => ids.filter((i) => tiles.includes(i)).length;
+
+const patronStatus = (pts: number, n: number, best: number, need: number, others: readonly number[]): string => {
+  if (pts > 0) return t('tip.patron.lead', { n });
+  if (pts < 0) return t('tip.patron.behind', { n, max: best, need: Math.max(1, Math.min(...others) - n + 1) });
+  return t('tip.patron.mid', { n, max: best, need });
+};
+
+const setNoteOf = (n: number, setNext: number | undefined): string => {
+  if (n >= 5) return t('tip.landmark.setMax');
+  if (setNext === undefined) return t('tip.landmark.setNeed');
+  return t('tip.landmark.setNext', { pts: signed(setNext) });
+};
 
 const patronHint = (me: string, tableaus: Tableaus): string[] => {
   const counts = Object.fromEntries(Object.entries(tableaus).map(([id, tiles]) => [id, countKind(tiles, 'patron')]));
@@ -16,10 +28,7 @@ const patronHint = (me: string, tableaus: Tableaus): string[] => {
   const best = Math.max(n, ...others);
   const pts = extremes(counts, 5, -2)[me] ?? 0;
   const need = best - n + 1;
-  const status = pts > 0
-    ? t('tip.patron.lead', { n })
-    : pts < 0 ? t('tip.patron.behind', { n, max: best, need: Math.max(1, Math.min(...others) - n + 1) })
-      : t('tip.patron.mid', { n, max: best, need });
+  const status = patronStatus(pts, n, best, need, others);
   return [t('tip.patron.1'), status];
 };
 
@@ -42,9 +51,7 @@ const landmarkHint = (id: TileId, tiles: readonly TileId[]): string[] => {
   const varietyNext = LANDMARK_VARIETY_POINTS[d + 1];
   const setNow = LANDMARK_SET_POINTS[n] ?? 0;
   const setNext = LANDMARK_SET_POINTS[n + 1];
-  const setNote = n >= 5 ? t('tip.landmark.setMax')
-    : setNext === undefined ? t('tip.landmark.setNeed')
-      : t('tip.landmark.setNext', { pts: signed(setNext) });
+  const setNote = setNoteOf(n, setNext);
   return [
     t('tip.landmark.1'),
     t('tip.landmark.variety', {

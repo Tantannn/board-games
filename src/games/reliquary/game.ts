@@ -1,6 +1,6 @@
 import type { Game } from 'boardgame.io';
 import { ActivePlayers } from 'boardgame.io/core';
-import { CARDS } from './cards';
+import { CARDS } from './rules/cards';
 import { MAX_PLAYERS, MIN_PLAYERS, START_CASH } from './constants';
 import { startConclave } from './flow/turnFlow';
 import { bidMoves } from './moves/bidMoves';

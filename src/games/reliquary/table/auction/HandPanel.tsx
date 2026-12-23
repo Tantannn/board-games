@@ -1,4 +1,4 @@
-import { CARDS } from '../../cards';
+import { CARDS } from '../../rules/cards';
 import { t } from '../../messages';
 import type { ReliquaryMoves, ReliquaryView } from '../../types';
 import { ArtifactCard } from './ArtifactCard';

@@ -1,3 +1,5 @@
+import { previewBid } from '../../rules/previewLogic';
+import { ChoicePreviewLine } from './ChoicePreviewLine';
 import { t } from '../../messages';
 import type { CaravanMoves, CaravanView, Stage } from '../../types';
 import { Button } from '@/ui';
@@ -12,7 +14,7 @@ interface AuctionPanelProps {
   readonly onSpent: () => void;
 }
 
-export const AuctionPanel = ({ auction, me, names, moves, sealPick, onSpent }: AuctionPanelProps) => {
+export const AuctionPanel = ({ G, auction, me, names, moves, sealPick, onSpent }: AuctionPanelProps) => {
   const bidder = auction.order[auction.step] ?? '';
   const mine = bidder === me;
   const highSeal = auction.high?.seal ?? 0;
@@ -28,6 +30,7 @@ export const AuctionPanel = ({ auction, me, names, moves, sealPick, onSpent }: A
       {mine && (
         <>
           <p>{forced ? t('bid.forced') : t('bid.turn', { high: highSeal })}</p>
+          {sealPick !== null && valid && <ChoicePreviewLine preview={previewBid(G, me, sealPick)} />}
           <div className="cv-row">
             <Button variant="primary" disabled={!valid}
               onClick={() => { if (sealPick !== null) { moves.bid(sealPick); onSpent(); } }}>

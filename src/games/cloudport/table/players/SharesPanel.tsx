@@ -3,7 +3,9 @@ import { MORTGAGE_REDEEM } from '../../constants';
 import { t } from '../../messages';
 import { shareValue } from '../../rules/moneyLogic';
 import type { CloudportMoves, CloudportView } from '../../types';
-import { Button } from '@/ui';
+import { signed } from '@/lib';
+import { previewMortgage, previewRedeem } from '../../rules/previewLogic';
+import { Button, Collapsible } from '@/ui';
 
 interface SharesPanelProps {
   readonly G: CloudportView;
@@ -16,8 +18,7 @@ export const SharesPanel = ({ G, me, moves }: SharesPanelProps) => {
   const over = G.stage.kind === 'over';
 
   return (
-    <section className="tb-panel">
-      <h3>{t('myShares')}</h3>
+    <Collapsible title={t('myShares')}>
       {G.myShares.length === 0 && <p className="tb-muted">{t('noShares')}</p>}
       <ul className="cp-shares">
         {G.myShares.map((share, i) => (
@@ -29,9 +30,12 @@ export const SharesPanel = ({ G, me, moves }: SharesPanelProps) => {
             {!over && (share.mortgaged
               ? <Button size="sm" disabled={cash < MORTGAGE_REDEEM} onClick={() => moves.redeem(i)}>{t('redeem')}</Button>
               : <Button size="sm" onClick={() => moves.mortgage(i)}>{t('mortgage')}</Button>)}
+            {!over && <span className="cp-preview">{t('preview.line', share.mortgaged
+              ? { cash: signed(previewRedeem().cash), worth: signed(previewRedeem().netWorth) }
+              : { cash: signed(previewMortgage().cash), worth: signed(previewMortgage().netWorth) })}</span>}
           </li>
         ))}
       </ul>
-    </section>
+    </Collapsible>
   );
 };

@@ -134,3 +134,18 @@ button.cv-tile { cursor: pointer; }
 
 .cv-bag { display: inline-flex; align-items: center; gap: 4px; }
 .cv-bag-img { height: 1.6rem; width: 1.6rem; border-radius: 4px; }
+
+/* Progress, choice previews, live scores */
+.cv-progress { font-size: 0.85rem; color: var(--c-muted); }
+.cv-preview { margin: 6px 0; padding: 4px 8px; border-radius: 8px; background: var(--c-bg); display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; font-size: 0.85rem; }
+.cv-delta { font-weight: 800; padding: 0 8px; border-radius: 999px; background: var(--c-stall); }
+.cv-delta-up { color: var(--c-p2); }
+.cv-delta-down { color: var(--c-p0); }
+.cv-part { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--c-stall); font-size: 0.8rem; }
+.cv-player-grad { background: linear-gradient(90deg, color-mix(in srgb, var(--cv-p, var(--c-muted)) 22%, var(--c-stall)), var(--c-stall)); }
+.cv-live-list { list-style: none; margin: 0 0 4px; padding: 0; display: grid; gap: 6px; }
+.cv-live-card { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; grid-template-areas: 'rank name total' 'parts parts parts'; gap: 2px 8px; align-items: center; padding: 6px 10px; border-radius: 10px; border-left: 5px solid var(--cv-p, var(--c-muted)); background: linear-gradient(90deg, color-mix(in srgb, var(--cv-p, var(--c-muted)) 22%, var(--c-stall)), var(--c-stall)); }
+.cv-live-rank { grid-area: rank; text-align: center; font-weight: 700; font-size: 1.1rem; }
+.cv-live-name { grid-area: name; color: var(--cv-p, var(--c-text)); font-weight: 600; }
+.cv-live-total { grid-area: total; font-size: 1.3rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.cv-live-parts { grid-area: parts; display: flex; flex-wrap: wrap; gap: 4px; }

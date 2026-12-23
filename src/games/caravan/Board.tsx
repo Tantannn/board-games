@@ -87,7 +87,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
               onPick={bidding ? (n) => setSealPick((cur) => (cur === n ? null : n)) : null} />
           )}
           <PlayersPanel G={G} me={me} names={names} avatars={avatars} status={status} />
-          {stage.kind !== 'over' && <ScorePreview G={G} names={names} />}
+          {stage.kind !== 'over' && <ScorePreview G={G} names={names} me={me} />}
           <LogPanel log={G.log} names={names} />
         </div>
       </main>

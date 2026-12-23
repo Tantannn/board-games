@@ -1,6 +1,6 @@
 import { useRef, type ReactNode } from 'react';
-import { Button } from './Button';
-import { Pressable } from './Pressable';
+import { Button } from './controls/Button';
+import { Pressable } from './controls/Pressable';
 
 interface ZoomImageProps {
   readonly src: string;

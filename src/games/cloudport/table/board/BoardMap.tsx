@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react';
 import { boardSprite, cargoSprite } from '../../assets';
 import { CARGO_IDS, SPOT_COST, SPOT_IDS, type SpotId } from '../../constants';
 import { t } from '../../messages';
-import { spotPrice } from '../../rules/placeLogic';
+import { previewSpot } from '../../rules/previewLogic';
 import type { CloudportView } from '../../types';
 import { EXCHANGE_CELL, SPOT_BOX, exchangePoint, shipPoint, type Box, type Point } from './boardCoords';
 import { Avatar, BoardFrame, Pressable, type AvatarId } from '@/ui';
@@ -29,13 +29,14 @@ export const BoardMap = ({ G, names, avatars, cash, onPlace }: BoardMapProps) =>
       ))}
       {SPOT_IDS.map((spot) => {
         const owner = G.spots[spot];
-        const price = cash === null ? null : spotPrice(G.spots, spot, cash);
+        const preview = cash === null ? null : previewSpot(G.spots, spot, cash);
+        const price = preview === null ? null : -preview.cash;
         const label = t(`spot.${spot}`);
         const tip = `${label} · ${t('florins', { n: SPOT_COST[spot] })} · ${t(`hint.${spot}`)}`;
         return (
           <Pressable key={spot} className={`cp-spot ${price === null ? '' : 'cp-open'}`} style={boxAt(SPOT_BOX[spot])}
-            disabled={price === null} title={tip}
-            aria-label={price === null ? tip : t('takeSpot', { spot: label, n: price })} onClick={() => onPlace(spot)}>
+            disabled={price === null} title={price === null || cash === null ? tip : `${tip} · ${t('cashAfter', { n: cash - price })}`}
+            aria-label={price === null || cash === null ? tip : `${t('takeSpot', { spot: label, n: price })}. ${t('cashAfter', { n: cash - price })}`} onClick={() => onPlace(spot)}>
             {owner !== null && (
               <span className={`cp-owner tb-p${owner}`} title={names[owner] ?? owner}>
                 <Avatar id={avatars[owner] ?? 'propeller'} label={names[owner] ?? owner} />

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { VENDOR_TARGET } from '../../constants';
-import { MARKET } from '../../market/marketLayout';
+import { MARKET } from '../../plots/marketLayout';
 import type { Stall, VendorType } from '../../types';
 import { nightlyIncome } from '../scoringLogic';
 

@@ -1,12 +1,13 @@
 import { log } from '@/lib';
 import { NIGHTS } from '../constants';
+import { nightsLeft } from './progressLogic';
 import { t } from '../messages';
 import type { MarketStage } from '../types';
-import { PhaseClock } from '../timer/PhaseClock';
-import type { TimerMode } from '../timer/timerLogic';
+import { PhaseClock } from '../flow/PhaseClock';
+import type { TimerMode } from '../flow/timerLogic';
 import { QuitButton } from '../session/QuitButton';
 import { RulesDialog } from './RulesDialog';
-import { Button, InviteButton, SoundToggle } from '@/ui';
+import { Button, InviteButton, LocaleToggle, SoundToggle } from '@/ui';
 
 const PHASES = ['claim', 'draw', 'trade', 'place', 'income'] as const;
 
@@ -33,7 +34,7 @@ export const StatusBar = ({ night, stage, winnerName, endsAt, timerMode, onTimeU
     <h1 className="nm-title">{t('title')}</h1>
     {winnerName === null ? (
       <>
-        <span className="nm-night">{t('nightStatus', { night: Math.min(night, NIGHTS), total: NIGHTS, stage: t(`stage.${stage}`) })}</span>
+        <span className="nm-night">🌙 {t(nightsLeft(night) === 0 ? 'nightsLeftLast' : 'nightsLeftStatus', { night: Math.min(night, NIGHTS), total: NIGHTS, left: nightsLeft(night), stage: t(`stage.${stage}`) })}</span>
         <ol className="nm-phases">
           {PHASES.map((p) => (
             <li key={p} className={p === stage ? 'nm-phase-on' : ''} aria-current={p === stage ? 'step' : undefined}>
@@ -47,6 +48,7 @@ export const StatusBar = ({ night, stage, winnerName, endsAt, timerMode, onTimeU
       <span className="nm-night">{t('gameOver', { name: winnerName })}</span>
     )}
     <div className="nm-status-actions">
+      <LocaleToggle />
       <SoundToggle muteLabel={t('soundOn')} unmuteLabel={t('soundOff')} />
       <RulesDialog />
       <Button onClick={toggleFullscreen}>⛶ {t('fullscreen')}</Button>

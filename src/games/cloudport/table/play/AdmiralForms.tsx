@@ -1,7 +1,9 @@
 import { useState } from 'react';
-import { CARGO_IDS, MAX_START, MIN_SHARE_PRICE, SHIPS, START_SUM, type CargoId } from '../../constants';
+import { CARGO_IDS, MAX_START, SHIPS, START_SUM, type CargoId } from '../../constants';
 import { t } from '../../messages';
-import { shareValue, spendable, unmortgaged } from '../../rules/moneyLogic';
+import { spendable, unmortgaged } from '../../rules/moneyLogic';
+import { signed } from '@/lib';
+import { previewBuy } from '../../rules/previewLogic';
 import type { CloudportMoves, CloudportView, Stage } from '../../types';
 import { Button, NumberStepper, Pressable } from '@/ui';
 
@@ -44,11 +46,15 @@ export const BuyForm = ({ G, me, moves }: FormProps) => (
     <h3>{t('buyTitle')}</h3>
     <div className="tb-row">
       {CARGO_IDS.map((cargo) => {
-        const price = Math.max(MIN_SHARE_PRICE, shareValue(G.track, cargo));
+        const preview = previewBuy(G.track, cargo);
+        const price = -preview.cash;
         return (
-          <Button key={cargo} disabled={G.bank[cargo] === 0 || price > (G.cash[me] ?? 0)} onClick={() => moves.buyShare(cargo)}>
-            {t('buyCargo', { cargo: t(`cargo.${cargo}`), n: price })}
-          </Button>
+          <span key={cargo} className="cp-buy">
+            <Button disabled={G.bank[cargo] === 0 || price > (G.cash[me] ?? 0)} onClick={() => moves.buyShare(cargo)}>
+              {t('buyCargo', { cargo: t(`cargo.${cargo}`), n: price })}
+            </Button>
+            <span className="cp-preview">{t('preview.line', { cash: signed(preview.cash), worth: signed(preview.netWorth) })}</span>
+          </span>
         );
       })}
       <Button variant="primary" onClick={() => moves.buyShare(null)}>{t('skipBuy')}</Button>

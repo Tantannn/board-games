@@ -4,6 +4,8 @@ import type { ReliquaryMoves, ReliquaryView, Stage } from '../../types';
 import { AmountControl } from './AmountControl';
 import { ArtifactCard } from './ArtifactCard';
 import { Button } from '@/ui';
+import { previewBid } from '../../rules/previewLogic';
+import { relicsValueNow } from '../../rules/standingsLogic';
 
 interface ControlProps {
   readonly G: ReliquaryView;
@@ -18,9 +20,14 @@ const HELP = { open: 'help.open', single: 'help.single', sealed: 'help.sealed', 
 
 const Controls = ({ G, me, names, moves, stage }: ControlProps & { readonly stage: LiveStage }) => {
   const cash = G.cash[me] ?? 0;
+  const lotValue = relicsValueNow(stage.kind === 'price' ? [] : stage.cards, G.board, G.played);
+  const bidPreview = (key: 'previewBid' | 'previewBuy') => (amount: number): string => {
+    const p = previewBid(cash, amount, lotValue);
+    return t(key, { cash: p.cashAfter, value: lotValue, net: p.net >= 0 ? `+${p.net}` : `${p.net}` });
+  };
   const waitFor = (id: string) => <p className="tb-muted">{t('waiting', { name: names[id] ?? id })}</p>;
   const raise = (floor: number) => (
-    <AmountControl key={floor} label={t('yourBid')} action={t('bid')} min={floor} max={cash} onSubmit={moves.bid} />
+    <AmountControl key={floor} label={t('yourBid')} action={t('bid')} min={floor} max={cash} onSubmit={moves.bid} preview={bidPreview('previewBid')} />
   );
   const highLine = (high: { player: string; amount: number } | null) =>
     <p>{high ? <>{t('highBid', { name: names[high.player] ?? high.player })} <Money n={high.amount} /></> : t('noBid')}</p>;
@@ -55,7 +62,7 @@ const Controls = ({ G, me, names, moves, stage }: ControlProps & { readonly stag
       );
     case 'sealed':
       return stage.waiting.includes(me)
-        ? <div className="tb-row"><AmountControl label={t('yourBid')} action={t('seal')} min={0} max={cash} onSubmit={moves.bid} /></div>
+        ? <div className="tb-row"><AmountControl label={t('yourBid')} action={t('seal')} min={0} max={cash} onSubmit={moves.bid} preview={bidPreview('previewBid')} /></div>
         : <p className="tb-muted">{t('sealedSent')} <Money n={G.myBid ?? 0} /> {t('sealedWait')}</p>;
     case 'price':
       return stage.seller === me

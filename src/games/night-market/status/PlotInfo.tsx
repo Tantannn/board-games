@@ -1,6 +1,6 @@
 import { stallSprite } from '../assets';
 import { COMPLETE_PAYOUT, INCOMPLETE_PAYOUT, VENDOR_BLURB, VENDOR_TARGET } from '../constants';
-import { MARKET } from '../market/marketLayout';
+import { MARKET } from '../plots/marketLayout';
 import { t } from '../messages';
 import { chainPay, groupSizeAt } from '../scoring/scoringLogic';
 import type { Stall } from '../types';

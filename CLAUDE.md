@@ -46,11 +46,11 @@ src/games/                 one folder per game, flat catalog of peers
   cloudport/             airship bidding, shares and placement game (3–5). constants.ts, flow/ (step script, settle),
                            moves/, rules/ (pure logic), table/{board,play,players,status} (UI), view.ts (hides secrets)
   reliquary/             auction and card-value game (3–5). cards.ts (deck), flow/, moves/, rules/, table/, view.ts
-  seven-megastructures/  simultaneous card-draft game (3–7, reskin of 7 Wonders). data/ (cards.ts generated from the CSV, boards.ts: 7 megastructures, sides A/B), setup/ (room options), assets/ (78 card art crops),
+  seven-megastructures/  simultaneous card-draft game (3–7, reskin of 7 Wonders). data/ (cards.ts generated from the CSV, boards.ts: 7 megastructures, sides A/B), setup/ (room options), assets/ (78 card crops + 7 megastructure banners),
                            rules/ (quoteLogic = neighbor trade plans, scoreLogic), flow/ (turns, passing, conflict), moves/, table/{cards,play,players,sector,status} (UI), view.ts (hides hands)
-src/ui/                    design system: tokens (ui.css), Button, IconButton, NumberStepper, Select, Pressable, ConfirmDialog
+src/ui/                    design system: tokens (ui.css); controls/ (Button, IconButton, NumberStepper, Select, Pressable, SeatTag, LocaleToggle), dialogs/ (ConfirmDialog, ExitButton, InviteButton)
                            table/ (TableShell, LogList): shared game-table layout
-src/lib/                   generic, domain-free (log, createT i18n, assertNever, playChime, displayNames)
+src/lib/                   generic, domain-free: i18n/ (createT, locale, displayNames), audio/ (chime, sfx), log, assertNever, seatStatus
 docs/adr/                  decisions
 ```
 Layers: `app → games → ui / lib`. Raw `<button>` is banned outside `src/ui/` (lint): use a primitive. A game never imports `app`. Games never import each other.
@@ -67,8 +67,8 @@ Layers: `app → games → ui / lib`. Raw `<button>` is banned outside `src/ui/`
 scenarios on :8123) · `archlint` (personal lint gate, local only).
 
 ## Conventions: project overrides
-- **i18n:** no strings in components. Each module owns `messages.ts` (`createT` from `@/lib`, typed keys);
-  game state stores events (`LogEvent`), never display text. Only `en` today; add a locale = same keys.
+- **i18n:** no strings in components. Each module owns `messages/` (`index.ts` builds `t` with `createT(en, { vi })`; `en.ts`, `vi.ts` must have the same keys);
+  game state stores events (`LogEvent`), never display text. Locales: `en`, `vi` (picker in the lobby, page reloads on switch); add a locale = same keys.
 - **Seat credentials in `localStorage`:** boardgame.io per-match seat secrets, not login tokens.
   Revisit at step 3 (accounts): move to HttpOnly cookie / server session.
 - **No router / query cache yet:** two screens, URL params `?game=&match=` read in `App`.

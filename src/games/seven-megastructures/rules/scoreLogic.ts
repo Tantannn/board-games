@@ -75,7 +75,7 @@ export const scoreOf = (table: PublicTable, credits: number, player: string): Sc
   return { conflict, treasury, stages, civic, logistics, syndicate: best.syndicate, research: best.research, total, credits };
 };
 
-export const scoreAll = (G: MegaState): Record<string, ScoreSheet> =>
+export const scoreAll = (G: PublicTable): Record<string, ScoreSheet> =>
   Object.fromEntries(G.seats.map((id) => [id, scoreOf(G, G.credits[id] ?? 0, id)]));
 
 /** Highest Prestige wins; ties go to the most Credits; still tied = shared. */

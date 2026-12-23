@@ -1,5 +1,5 @@
 import { assertNever } from '@/lib';
-import { CARDS } from '../cards';
+import { CARDS } from '../rules/cards';
 import { t } from '../messages';
 import type { LogEvent } from '../types';
 

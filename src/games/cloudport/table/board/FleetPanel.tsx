@@ -1,9 +1,11 @@
 import { airshipSprite, cargoSprite } from '../../assets';
 import { CARGOS } from '../../constants';
 import { t } from '../../messages';
-import { openSlot, shipPrice, slotPrice } from '../../rules/placeLogic';
+import { openSlot, slotPrice } from '../../rules/placeLogic';
+import { signed } from '@/lib';
+import { previewShip } from '../../rules/previewLogic';
 import type { CloudportView, Ship } from '../../types';
-import { Avatar, Pressable, ZoomImage, type AvatarId } from '@/ui';
+import { Avatar, Collapsible, Pressable, ZoomImage, type AvatarId } from '@/ui';
 
 const position = (ship: Ship): string => {
   if (ship.status === 'sailing') return t('space', { n: ship.space });
@@ -23,12 +25,12 @@ interface FleetPanelProps {
 }
 
 export const FleetPanel = ({ G, names, avatars, cash, broke, onPlace }: FleetPanelProps) => (
-  <section className="tb-panel">
-    <h3>{t('fleet')}</h3>
+  <Collapsible title={t('fleet')}>
     {G.ships.length === 0 && <p className="tb-muted">{t('noShips')}</p>}
     <div className="cp-fleet">
       {G.ships.map((ship, i) => {
-        const price = cash === null ? null : shipPrice(G.ships, i, cash, broke);
+        const preview = cash === null ? null : previewShip(G.ships, i, cash, broke);
+        const price = preview === null ? null : -preview.cash;
         return (
           <div key={ship.cargo} className={`cp-ship cp-${ship.cargo}`}>
             <ZoomImage className="cp-ship-img" src={airshipSprite(ship.cargo)} alt={t(`cargo.${ship.cargo}`)}
@@ -53,6 +55,7 @@ export const FleetPanel = ({ G, names, avatars, cash, broke, onPlace }: FleetPan
                     return (
                       <Pressable key={slot} className="cp-seat cp-open" onClick={() => onPlace(i)}>
                         {t('board', { cargo: t(`cargo.${ship.cargo}`), n: price })}
+                        {preview && cash !== null && <small className="cp-preview"> {t('cashAfter', { n: cash + preview.cash })} ({signed(preview.netWorth)})</small>}
                       </Pressable>
                     );
                   }
@@ -64,5 +67,5 @@ export const FleetPanel = ({ G, names, avatars, cash, broke, onPlace }: FleetPan
         );
       })}
     </div>
-  </section>
+  </Collapsible>
 );

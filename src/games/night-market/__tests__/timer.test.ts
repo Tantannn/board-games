@@ -3,7 +3,7 @@ import type { Game } from 'boardgame.io';
 import { Client } from 'boardgame.io/client';
 import { Local } from 'boardgame.io/multiplayer';
 import { NightMarket } from '../game';
-import type { TimerMode } from '../timer/timerLogic';
+import type { TimerMode } from '../flow/timerLogic';
 import type { NightMarketMoves, NightMarketState, NightMarketView } from '../types';
 
 const T0 = new Date('2026-12-21T12:00:00Z').getTime();

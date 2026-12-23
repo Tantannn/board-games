@@ -1,6 +1,6 @@
 import { useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { Button } from '../Button';
-import { IconButton } from '../IconButton';
+import { Button } from '../controls/Button';
+import { IconButton } from '../controls/IconButton';
 
 interface BoardFrameProps {
   /** Width / height of the board artwork. */

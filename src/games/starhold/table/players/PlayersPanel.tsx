@@ -1,5 +1,5 @@
 import type { SeatStatus } from '@/lib';
-import { AvatarZoom, SeatTag, type AvatarId } from '@/ui';
+import { AvatarZoom, Collapsible, SeatTag, type AvatarId } from '@/ui';
 import type { ReactNode } from 'react';
 import { slotOf } from '../../constants';
 import { chipSprite, creditsSprite, sectorBackSprite } from '../../assets';
@@ -23,8 +23,7 @@ const revealedRole = (G: StarholdView, id: string): string =>
   G.roleDeck.filter((r) => G.reveals[r] === id).map((r) => t(`role.${r}`)).join(', ');
 
 export const PlayersPanel = ({ G, me, names, avatars, status, renderSectorAction }: PlayersPanelProps) => (
-  <section className="sh-panel">
-    <h3>{t('players')}</h3>
+  <Collapsible title={t('players')} className="sh-panel">
     <ul className="sh-players">
       {Object.entries(G.players).map(([id, p]) => {
         const turnStage = G.stage.kind === 'turn' && G.stage.actor === id ? G.stage : null;
@@ -63,5 +62,5 @@ export const PlayersPanel = ({ G, me, names, avatars, status, renderSectorAction
         );
       })}
     </ul>
-  </section>
+  </Collapsible>
 );

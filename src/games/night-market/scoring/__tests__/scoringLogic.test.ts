@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseLayout } from '../../market/marketLayout';
+import { parseLayout } from '../../plots/marketLayout';
 import type { Stall } from '../../types';
 import { findGroups, groupIncome } from '../scoringLogic';
 

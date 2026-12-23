@@ -1,5 +1,7 @@
 import { TILES, type TileId } from '../../constants';
 import { t, tileName } from '../../messages';
+import { previewDiscard } from '../../rules/previewLogic';
+import { ChoicePreviewLine } from './ChoicePreviewLine';
 import { planSetback } from '../../setbacks/setbackLogic';
 import type { CaravanMoves, CaravanView, Stage } from '../../types';
 import { TileChip } from '../market/TileChip';
@@ -27,8 +29,8 @@ export const SetbackPanel = ({ G, stage, me, names, moves, picks, onToggle, onSp
   const plan = planSetback(head, G.tableau[me] ?? []);
   if (plan.kind !== 'choose') return null;
   const ready = picks.length === plan.count;
+  const chosen = picks.map((i) => plan.options[i]).filter((x): x is TileId => x !== undefined && x in TILES);
   const confirm = () => {
-    const chosen = picks.map((i) => plan.options[i]).filter((x): x is TileId => x !== undefined && x in TILES);
     moves.chooseDiscards(chosen);
     onSpent();
   };
@@ -42,6 +44,7 @@ export const SetbackPanel = ({ G, stage, me, names, moves, picks, onToggle, onSp
           <TileChip key={`${id}-${i}`} id={id} selected={picks.includes(i)} onClick={() => onToggle(i)} />
         ))}
       </div>
+      {picks.length > 0 && <ChoicePreviewLine preview={previewDiscard(G, me, chosen)} />}
       <Button variant="primary" disabled={!ready} onClick={confirm}>{t('sb.confirm')}</Button>
     </section>
   );

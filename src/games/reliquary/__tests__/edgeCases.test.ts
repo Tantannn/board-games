@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { Client } from 'boardgame.io/client';
 import { Local } from 'boardgame.io/multiplayer';
-import { CARDS } from '../cards';
+import { CARDS } from '../rules/cards';
 import type { AuctionType, WorkshopId } from '../constants';
 import { Reliquary } from '../game';
 import { emptyRow } from '../rules/valuationLogic';

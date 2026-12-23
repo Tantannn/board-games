@@ -1,5 +1,5 @@
 import type { SeatStatus } from '@/lib';
-import { AvatarZoom, SeatTag, type AvatarId } from '@/ui';
+import { AvatarZoom, Collapsible, SeatTag, type AvatarId } from '@/ui';
 import { tileKind, TILE_IDS, type TileId } from '../../constants';
 import { useState } from 'react';
 import { t, tileName } from '../../messages';
@@ -28,20 +28,19 @@ export const PlayersPanel = ({ G, me, names, avatars, status }: PlayersPanelProp
   const active = G.stage.kind === 'turn' || G.stage.kind === 'setback' ? G.stage.actor : null;
 
   return (
-    <section className="cv-panel">
-      <h3>{t('players')}</h3>
+    <Collapsible title={<><span aria-hidden="true">👥</span> {t('players')}</>}>
       <ul className="cv-players">
         {Object.keys(G.score).map((id) => (
-          <li key={id} className={`cv-player cv-p${Number(id) % 8} ${active === id ? 'cv-player-active' : ''}`}>
+          <li key={id} className={`cv-player cv-player-grad cv-p${Number(id) % 8} ${active === id ? 'cv-player-active' : ''}`}>
             <div className="cv-player-head">
               <strong><AvatarZoom id={avatars[id] ?? 'propeller'} name={names[id] ?? id}
  labels={{ enlarge: t('enlargePawn'), close: t('close') }} /> {names[id] ?? id}{id === me ? ` ${t('you')}` : ''}<SeatTag status={status[id] ?? null} labels={{ quit: t('seat.quit'), offline: t('seat.offline') }} /></strong>
-              <span>{t('score')}: <strong>{G.score[id]}</strong></span>
+              <span><span aria-hidden="true">🏆</span> {t('score')}: <strong>{G.score[id]}</strong></span>
               <span className="cv-muted" title={t('proj.help')}>
                 {t('proj.line', { n: Math.max(0, (G.score[id] ?? 0) + sumLines(projected[id] ?? [])) })}
               </span>
               <span className="cv-muted">
-                {t('sealsUp', { n: G.up[id]?.length ?? 0 })} · {t('sealsDown', { n: G.downCount[id] ?? 0 })}
+                <span aria-hidden="true">🔏</span> {t('sealsUp', { n: G.up[id]?.length ?? 0 })} · {t('sealsDown', { n: G.downCount[id] ?? 0 })}
               </span>
             </div>
             <div className="cv-tiles">
@@ -54,6 +53,6 @@ export const PlayersPanel = ({ G, me, names, avatars, status }: PlayersPanelProp
           </li>
         ))}
       </ul>
-    </section>
+    </Collapsible>
   );
 };

@@ -3,8 +3,10 @@ import { sectorBackSprite } from '../../assets';
 import { t } from '../../messages';
 import type { StarholdView } from '../../types';
 import { ROLE_ICON } from '../cards/roleIcons';
+import { gameProgress } from '../../flow/progressLogic';
+import { STAT_ICON } from '../icons';
 import { PhaseClock } from '../../timer/PhaseClock';
-import { Button, ConfirmDialog, InviteButton, SoundToggle } from '@/ui';
+import { Button, ConfirmDialog, InviteButton, LocaleToggle, SoundToggle } from '@/ui';
 
 interface StatusBarProps {
   readonly G: StarholdView;
@@ -19,6 +21,7 @@ interface StatusBarProps {
 
 export const StatusBar = ({ G, me, names, winnerName, onQuit, onRules, onTimeUp }: StatusBarProps) => {
   const stage = G.stage;
+  const progress = gameProgress(G.players, G.goal, G.completed);
   return (
     <header className="sh-status">
       <h1 className="sh-title">{t('title')}</h1>
@@ -28,6 +31,12 @@ export const StatusBar = ({ G, me, names, winnerName, onQuit, onRules, onTimeUp 
         <span>
           {t('roundStatus', { round: G.round })}
           {stage.kind === 'draft' && ` - ${t('draft.title')}`}
+        </span>
+      )}
+      {winnerName === null && (
+        <span className={`sh-progress ${progress.finalRound ? 'sh-progress-final' : ''}`}>
+          <span aria-hidden="true">{progress.finalRound ? STAT_ICON.final : STAT_ICON.goal}</span>{' '}
+          {progress.finalRound ? t('progressFinal') : t('progressStations', { n: progress.leaderSectors, goal: progress.goal })}
         </span>
       )}
       {stage.kind === 'turn' && winnerName === null && (
@@ -43,6 +52,7 @@ export const StatusBar = ({ G, me, names, winnerName, onQuit, onRules, onTimeUp 
       <span className="sh-muted"><img className="sh-back-img" src={sectorBackSprite()} alt="" /> {t('deckInfo', { deck: G.deckSize, discard: G.discardSize })}</span>
       {winnerName === null && <PhaseClock endsAt={G.phaseEndsAt} mode={G.timer.mode} onTimeUp={onTimeUp} />}
       <span className="sh-spacer" />
+      <LocaleToggle />
       <SoundToggle muteLabel={t('soundOn')} unmuteLabel={t('soundOff')} />
       <Button size="sm" onClick={onRules}>{t('rules')}</Button>
       <InviteButton />

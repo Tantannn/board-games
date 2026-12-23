@@ -54,3 +54,10 @@
 
 .tb-seat-tag { font-size: 0.8rem; font-style: italic; color: var(--c-muted); }
 .tb-seat-quit { color: var(--c-p0); }
+
+.tb-collapse-head { display: flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; }
+.tb-collapse-head::-webkit-details-marker { display: none; }
+.tb-collapse-head::before { content: '▾'; color: var(--c-muted); transition: transform 0.15s; }
+.tb-collapse:not([open]) > .tb-collapse-head::before { transform: rotate(-90deg); }
+.tb-collapse-head h3 { margin: 0; flex: 1; }
+.tb-collapse[open] > .tb-collapse-head { margin-bottom: 6px; }

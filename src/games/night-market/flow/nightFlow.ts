@@ -1,7 +1,7 @@
 import { NIGHTS, scheduleFor } from '../constants';
-import { MARKET } from '../market/marketLayout';
+import { MARKET } from '../plots/marketLayout';
 import { nightlyIncome } from '../scoring/scoringLogic';
-import { phaseDeadline } from '../timer/timerLogic';
+import { phaseDeadline } from './timerLogic';
 import type { NightMarketState } from '../types';
 
 export interface Rng { Shuffle: <T>(deck: T[]) => T[] }

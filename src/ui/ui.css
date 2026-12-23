@@ -55,6 +55,7 @@
 /* ZoomImage */
 .ui-zoomimg { position: relative; display: inline-block; line-height: 0; }
 .ui-zoomimg-btn { padding: 0; border: 0; background: none; cursor: zoom-in; line-height: 0; display: block; }
+.ui-card-zoom { position: absolute; top: 6px; right: 6px; width: 26px; height: 26px; font-size: 0.85rem; opacity: 0.92; }
 .ui-zoomimg-dialog { max-width: none; padding: 8px; }
 .ui-zoomimg-dialog img { display: block; max-width: 92vw; max-height: calc(100dvh - 96px); width: auto; height: auto; border-radius: 12px; }
 .ui-zoomimg-dialog .ui-dialog-actions { margin-top: 8px; line-height: normal; }

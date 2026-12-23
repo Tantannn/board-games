@@ -1,5 +1,5 @@
 import type { VendorType } from './constants';
-import type { TimerSettings } from './timer/timerLogic';
+import type { TimerSettings } from './flow/timerLogic';
 
 export type { VendorType };
 

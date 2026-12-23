@@ -1,8 +1,9 @@
 import type { SeatStatus } from '@/lib';
-import { AvatarZoom, SeatTag, type AvatarId } from '@/ui';
+import { AvatarZoom, Collapsible, SeatTag, type AvatarId } from '@/ui';
 import { t } from '../../messages';
 import { neighborsOf } from '../../rules/cardLogic';
 import { fleetOf } from '../../rules/cityLogic';
+import { STAT_ICON } from '../icons';
 import type { MegaView } from '../../types';
 
 interface PlayersPanelProps {
@@ -21,8 +22,7 @@ const sideTag = (id: string, near: { left: string; right: string }): string | nu
 export const PlayersPanel = ({ G, me, names, avatars, status }: PlayersPanelProps) => {
   const near = neighborsOf(G.seats, me);
   return (
-    <section className="tb-panel">
-      <h3>{t('players')}</h3>
+    <Collapsible title={t('players')}>
       <ul className="sm-players">
         {G.seats.map((id) => {
           const waiting = G.phase === 'play' && (G.handSize[id] ?? 0) > 0 && !G.ready[id];
@@ -35,16 +35,16 @@ export const PlayersPanel = ({ G, me, names, avatars, status }: PlayersPanelProp
                 <SeatTag status={status[id] ?? null} labels={{ quit: t('seat.quit'), offline: t('seat.offline') }} />
               </strong>
               {tag && <span className="tb-badge">{tag}</span>}
-              <span>{t('credits', { n: G.credits[id] ?? 0 })}</span>
-              <span>{t('fleet', { n: fleetOf(G, id) })}</span>
-              <span>{t('stages', { n: G.stages[id] ?? 0 })}</span>
-              <span>{t('victory', { n: (G.victory[id] ?? []).reduce((a, b) => a + b, 0) })}</span>
-              <span>{t('attrition', { n: G.attrition[id] ?? 0 })}</span>
+              <span className="sm-stat"><span aria-hidden="true">{STAT_ICON.credits}</span> {t('credits', { n: G.credits[id] ?? 0 })}</span>
+              <span className="sm-stat"><span aria-hidden="true">{STAT_ICON.fleet}</span> {t('fleet', { n: fleetOf(G, id) })}</span>
+              <span className="sm-stat"><span aria-hidden="true">{STAT_ICON.stages}</span> {t('stages', { n: G.stages[id] ?? 0 })}</span>
+              <span className="sm-stat"><span aria-hidden="true">{STAT_ICON.victory}</span> {t('victory', { n: (G.victory[id] ?? []).reduce((a, b) => a + b, 0) })}</span>
+              <span className="sm-stat"><span aria-hidden="true">{STAT_ICON.attrition}</span> {t('attrition', { n: G.attrition[id] ?? 0 })}</span>
               {G.phase === 'play' && <span className="tb-muted">{waiting ? t('thinking') : t('ready')}</span>}
             </li>
           );
         })}
       </ul>
-    </section>
+    </Collapsible>
   );
 };

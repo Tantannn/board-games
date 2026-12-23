@@ -3,6 +3,7 @@ import { t } from '../../messages';
 import { buildCost, hasSector } from '../../sectors/sectorLogic';
 import type { BuildPayment, StarholdMoves, StarholdView } from '../../types';
 import { SectorCard } from '../cards/SectorCard';
+import { previewBuild } from '../../scoring/liveScoreLogic';
 import { Button } from '@/ui';
 
 interface BuildPanelProps {
@@ -12,6 +13,8 @@ interface BuildPanelProps {
   readonly moves: StarholdMoves;
   readonly onSpent: () => void;
 }
+
+const signed = (n: number): string => (n > 0 ? `+${n}` : `${n}`);
 
 type Why = 'pick' | 'wait' | 'gather' | 'limit' | 'afford' | 'ok' | 'noBuild';
 
@@ -39,6 +42,7 @@ export const BuildPanel = ({ G, me, selected, moves, onSpent }: BuildPanelProps)
     return player.credits < toPay ? 'afford' : 'ok';
   };
   const why = reason();
+  const preview = card === undefined ? null : previewBuild(G, me, card, toPay);
   const act = (payment: BuildPayment) => {
     if (index === undefined) return;
     moves.build(index, payment);
@@ -58,6 +62,7 @@ export const BuildPanel = ({ G, me, selected, moves, onSpent }: BuildPanelProps)
           <p>{t('build.cost', { cost: toPay, credits: player.credits })}</p>
         </div>
       )}
+      {preview && <p className="sh-preview">{t('build.preview', { points: signed(preview.points), credits: signed(preview.credits), left: preview.sectorsToGoal })}</p>}
       <p className="sh-muted">{t(`build.${why}`)}</p>
       {card === 'smugglersCove' && <p className="sh-muted">{t('build.cove')}</p>}
       <div className="sh-row">

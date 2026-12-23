@@ -1,8 +1,10 @@
 import { bagBackSprite } from '../../assets';
 import { SEASONS } from '../../constants';
+import { progressOf } from '../../rules/progressLogic';
+import { STAT_ICON } from '../icons';
 import { t } from '../../messages';
 import type { CaravanView } from '../../types';
-import { Button, ExitButton, InviteButton, SoundToggle } from '@/ui';
+import { Button, ExitButton, InviteButton, LocaleToggle, SoundToggle } from '@/ui';
 
 interface StatusBarProps {
   readonly G: CaravanView;
@@ -14,6 +16,7 @@ interface StatusBarProps {
 
 export const StatusBar = ({ G, me, names, winnerName, onRules }: StatusBarProps) => {
   const actor = G.stage.kind === 'turn' ? G.stage.actor : null;
+  const progress = progressOf(G.season, G.bells, G.trackSize);
   return (
     <header className="cv-status">
       <h1 className="cv-title">{t('title')}</h1>
@@ -27,8 +30,16 @@ export const StatusBar = ({ G, me, names, winnerName, onRules }: StatusBarProps)
           {actor === me ? t('yourTurn') : t('turnOf', { name: names[actor] ?? actor })}
         </span>
       )}
+      {winnerName === null && G.stage.kind !== 'over' && (
+        <span className="cv-progress">
+          <span aria-hidden="true">{STAT_ICON.bells}</span> {t('progress.bells', { n: progress.bellsLeft })} ·{' '}
+          <span aria-hidden="true">{STAT_ICON.seasons}</span>{' '}
+          {progress.seasonsAfter === 0 ? t('progress.last') : t('progress.seasons', { n: progress.seasonsAfter })}
+        </span>
+      )}
       <span className="cv-muted cv-bag"><img className="cv-bag-img" src={bagBackSprite()} alt="" /> {t('bag', { n: G.bagSize })}</span>
       <span className="cv-spacer" />
+      <LocaleToggle />
       <SoundToggle muteLabel={t('soundOn')} unmuteLabel={t('soundOff')} />
       <Button size="sm" onClick={onRules}>{t('rules')}</Button>
       <InviteButton />

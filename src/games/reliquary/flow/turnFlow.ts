@@ -1,4 +1,4 @@
-import { CARDS } from '../cards';
+import { CARDS } from '../rules/cards';
 import { CLOSE_AT, CONCLAVES, DEAL, WORKSHOP_IDS } from '../constants';
 import { leftOf } from '../rules/seatLogic';
 import { artifactValue, emptyRow, prestigeRow, rankWorkshops } from '../rules/valuationLogic';

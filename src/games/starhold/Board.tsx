@@ -13,6 +13,8 @@ import { RulesDialog } from './table/status/RulesDialog';
 import { ScorePanel } from './table/players/ScorePanel';
 import { SectorActions } from './table/play/SectorActions';
 import { SectorCard } from './table/cards/SectorCard';
+import { LiveScores } from './table/status/LiveScores';
+import { liveScores } from './scoring/liveScoreLogic';
 import { StatusBar } from './table/status/StatusBar';
 import { ToastStack } from './table/log/ToastStack';
 import { useToasts } from './table/log/useToasts';
@@ -141,6 +143,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
             </section>
           )}
           {playing && <BuildPanel G={G} me={me} selected={selected} moves={moves} onSpent={() => setSelected([])} />}
+          {seated && result === null && <LiveScores scores={liveScores(G, me)} names={names} me={me} />}
           <LogPanel log={G.log} names={names} />
         </aside>
       </main>

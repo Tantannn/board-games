@@ -1,7 +1,7 @@
 import { t } from '../messages';
 import type { NightMarketView } from '../types';
 import { emptyBundle, emptyDraft, OPEN, type TradeDraft } from './draftLogic';
-import { OfferSide } from './OfferSide';
+import { OfferSide } from './offers/OfferSide';
 import { Button, Select } from '@/ui';
 
 interface TradePanelProps {

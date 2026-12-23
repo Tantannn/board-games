@@ -1,7 +1,9 @@
 import type { BoardProps } from 'boardgame.io/react';
 import { displayNames, seatStatus, useLogSfx, useSfxOnRise } from '@/lib';
+import { TRACK } from './constants';
 import { t } from './messages';
 import { unmortgaged } from './rules/moneyLogic';
+import { progressOf } from './rules/progressLogic';
 import { sfxFor } from './sounds';
 import { BoardMap } from './table/board/BoardMap';
 import { ExchangePanel } from './table/board/ExchangePanel';
@@ -29,6 +31,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
   const names = displayNames(Object.keys(G.cash), matchData);
   const avatars = seatAvatars(Object.keys(G.cash), matchData);
   const status = seatStatus(Object.keys(G.cash), matchData);
+  const progress = progressOf(G.track);
   const result = asResult(ctx.gameover);
   const seated = G.cash[me] !== undefined;
   const myTurn = G.stage.kind !== 'over' && G.stage.actor === me;
@@ -44,7 +47,9 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
     <TableShell
       title={t('title')}
       status={winnerName === null
-        ? <span>{t('run', { n: G.run })}</span>
+        ? <span>{t('run', { n: G.run })} · {progress.runsAtLeast === 0
+          ? t('progressLast', { cargo: t(`cargo.${progress.leader}`) })
+          : t('progress', { n: progress.runsAtLeast, cargo: t(`cargo.${progress.leader}`), price: TRACK[G.track[progress.leader]] ?? 0 })}</span>
         : <strong role="status">{t('gameOver', { name: winnerName })}</strong>}
       turn={actor === null ? null : {
         mine: actor === me,

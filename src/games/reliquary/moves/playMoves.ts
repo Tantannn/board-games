@@ -1,5 +1,5 @@
 import { INVALID_MOVE } from 'boardgame.io/core';
-import { CARDS } from '../cards';
+import { CARDS } from '../rules/cards';
 import { openSale, sell } from '../flow/saleFlow';
 import { countCard } from '../flow/turnFlow';
 import { clockwise } from '../rules/seatLogic';

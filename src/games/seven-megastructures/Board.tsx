@@ -3,6 +3,8 @@ import { displayNames, seatStatus, useLogSfx, useSfxOnRise } from '@/lib';
 import { seatAvatars, TableShell } from '@/ui';
 import { t } from './messages';
 import { neighborsOf } from './rules/cardLogic';
+import { turnsLeft } from './rules/progressLogic';
+import { scoreAll } from './rules/scoreLogic';
 import { sfxFor } from './table/sounds';
 import { HandPanel } from './table/play/HandPanel';
 import { RevivePanel } from './table/play/RevivePanel';
@@ -10,6 +12,7 @@ import { PlayersPanel } from './table/players/PlayersPanel';
 import { SectorPanel } from './table/sector/SectorPanel';
 import { LogPanel } from './table/status/LogPanel';
 import { RulesBody } from './table/status/RulesBody';
+import { LiveScores } from './table/status/LiveScores';
 import { ScoreTable } from './table/status/ScoreTable';
 import type { MegaMoves, MegaResult, MegaView } from './types';
 import './board.css';
@@ -49,7 +52,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
     <TableShell
       title={t('title')}
       status={winnerName === null
-        ? <span>{t('epochTurn', { epoch: G.epoch, turn: G.turn })}</span>
+        ? <span>{t('epochTurn', { epoch: G.epoch, turn: G.turn })} · {t('turnsLeft', { n: turnsLeft(G.epoch, G.turn) })}</span>
         : <strong role="status">{t('gameOver', { name: winnerName })}</strong>}
       turn={banner === null ? null : { mine: needsPick || reviving, text: banner }}
       labels={{ rules: t('rules'), close: t('close'), mute: t('soundOn'), unmute: t('soundOff') }}
@@ -57,6 +60,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
       left={(
         <>
           {result && <ScoreTable result={result} names={names} />}
+          {!result && <LiveScores scores={scoreAll(G)} names={names} me={me} />}
           {seated && reviving && <RevivePanel G={G} me={me} moves={moves} />}
           {seated && !reviving && !result && <HandPanel G={G} me={me} names={names} moves={moves} />}
           {seated && <SectorPanel G={G} owner={me} name={names[me] ?? me} />}
@@ -66,7 +70,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
         <>
           <PlayersPanel G={G} me={me} names={names} avatars={avatars} status={status} />
           {near && [near.left, near.right].filter((id, i, all) => all.indexOf(id) === i).map((id) => (
-            <SectorPanel key={id} G={G} owner={id} name={names[id] ?? id} tag={id === near.left ? t('left') : t('right')} />
+            <SectorPanel key={id} G={G} owner={id} name={names[id] ?? id} tag={id === near.left ? t('left') : t('right')} defaultOpen={false} />
           ))}
           <LogPanel log={G.log} names={names} />
         </>

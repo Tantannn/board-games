@@ -209,3 +209,19 @@ button.sh-art:hover { filter: brightness(1.12); }
 .sh-back-img { height: 1.3rem; width: auto; vertical-align: middle; border-radius: 3px; }
 .sh-pool-backs { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; }
 .sh-pool-backs img { height: 3.4rem; width: auto; border-radius: 4px; box-shadow: 0 2px 4px rgb(0 0 0 / 0.5); }
+
+/* Live scores, progress, build preview */
+.sh-live-list { list-style: none; margin: 0 0 4px; padding: 0; display: grid; gap: 6px; }
+.sh-live-card { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; grid-template-areas: 'rank name total' 'parts parts parts'; gap: 2px 8px; align-items: center; padding: 6px 10px; border-radius: 10px; border-left: 5px solid var(--owner); background: linear-gradient(90deg, color-mix(in srgb, var(--owner) 22%, var(--c-panel)), var(--c-panel)); }
+.sh-live-rank { grid-area: rank; text-align: center; font-weight: 700; font-size: 1.1rem; }
+.sh-live-name { grid-area: name; font-weight: 600; }
+.sh-live-total { grid-area: total; font-size: 1.6rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.sh-live-parts { grid-area: parts; display: flex; flex-wrap: wrap; gap: 4px; }
+.sh-part { font-size: 0.72rem; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--c-muted); }
+.sh-part-sectors { border-color: var(--c-p1); } .sh-part-spectrum { border-color: var(--c-p2); }
+.sh-part-online { border-color: var(--c-p3); } .sh-part-experimental { border-color: var(--c-p4); }
+.sh-part-upgrades { border-color: var(--c-accent); }
+.sh-progress { font-weight: 600; color: var(--c-accent); }
+.sh-progress-final { color: var(--c-p0); }
+.sh-preview { font-size: 0.85rem; font-weight: 600; color: var(--c-accent); }
+.sh-player { background: linear-gradient(90deg, color-mix(in srgb, var(--owner) 14%, transparent), transparent); }

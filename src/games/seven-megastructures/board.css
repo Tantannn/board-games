@@ -12,6 +12,8 @@
   display: grid; align-content: start; gap: 2px; text-align: left; font: inherit; font-size: 0.8rem; color: var(--c-text);
   background: var(--c-stall); border: 1px solid transparent; border-top: 5px solid var(--sm-tone); border-radius: 8px; padding: 6px 8px;
 }
+.sm-card-wrap { position: relative; display: grid; }
+.sm-card-wrap > .sm-card { height: 100%; }
 .sm-pick { cursor: pointer; }
 .sm-pick[aria-pressed='true'] { border-color: var(--c-accent); box-shadow: 0 0 0 2px var(--c-accent); }
 /* Art sheets differ slightly in aspect, so crop to one shape. */
@@ -21,6 +23,7 @@
 .sm-card-effect { font-weight: 600; }
 
 .sm-actions { display: grid; gap: 4px; margin-top: 8px; }
+.sm-preview { font-size: 0.8rem; font-weight: 600; color: var(--c-accent); }
 .sm-mega { margin: 0 0 6px; }
 .sm-stages { margin: 0 0 6px; padding-left: 20px; display: grid; gap: 3px; font-size: 0.85rem; }
 .sm-stage-done { color: var(--c-p2); }
@@ -34,3 +37,60 @@
 .sm-score tbody tr { border-top: 1px solid var(--c-stall); }
 .sm-winner { background: color-mix(in srgb, var(--c-accent) 20%, transparent); font-weight: 700; }
 .sm-side-option { display: block; margin: 4px 0; }
+
+/* Resource colours are data colours: named once, used by chips. */
+:root {
+  --sm-res-carbon: #6d6d7a; --sm-res-titanium: #8fa3b8; --sm-res-silicon: #d4b483; --sm-res-plasma: #ff7043;
+  --sm-res-optics: #26c6da; --sm-res-data: #66bb6a; --sm-res-nanoweave: #ec6fb0;
+  --sm-part-conflict: var(--c-p0); --sm-part-treasury: var(--c-p3); --sm-part-stages: var(--c-accent); --sm-part-civic: var(--c-p1);
+  --sm-part-logistics: var(--c-p7); --sm-part-syndicate: var(--c-p4); --sm-part-research: var(--c-p2); --sm-part-credits: var(--c-muted);
+}
+
+.sm-chips { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.sm-chip { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; background: var(--c-stall); color: var(--c-text); border: 1px solid transparent; }
+.sm-chip-free { color: var(--c-p2); border-color: var(--c-p2); }
+.sm-chip-cr { color: var(--c-p3); border-color: var(--c-p3); }
+.sm-side { color: var(--c-accent); border-color: var(--c-accent); }
+.sm-res-carbon { border-color: var(--sm-res-carbon); } .sm-res-titanium { border-color: var(--sm-res-titanium); }
+.sm-res-silicon { border-color: var(--sm-res-silicon); } .sm-res-plasma { border-color: var(--sm-res-plasma); }
+.sm-res-optics { border-color: var(--sm-res-optics); } .sm-res-data { border-color: var(--sm-res-data); }
+.sm-res-nanoweave { border-color: var(--sm-res-nanoweave); }
+.sm-res-carbon { background: color-mix(in srgb, var(--sm-res-carbon) 25%, var(--c-stall)); }
+.sm-res-titanium { background: color-mix(in srgb, var(--sm-res-titanium) 25%, var(--c-stall)); }
+.sm-res-silicon { background: color-mix(in srgb, var(--sm-res-silicon) 25%, var(--c-stall)); }
+.sm-res-plasma { background: color-mix(in srgb, var(--sm-res-plasma) 25%, var(--c-stall)); }
+.sm-res-optics { background: color-mix(in srgb, var(--sm-res-optics) 25%, var(--c-stall)); }
+.sm-res-data { background: color-mix(in srgb, var(--sm-res-data) 25%, var(--c-stall)); }
+.sm-res-nanoweave { background: color-mix(in srgb, var(--sm-res-nanoweave) 25%, var(--c-stall)); }
+
+/* Megastructure: banner beside its stages */
+.sm-mega-row { display: grid; grid-template-columns: minmax(120px, 38%) minmax(0, 1fr); gap: 10px; align-items: start; margin-bottom: 8px; }
+.sm-mega-art { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 8px; border: 2px solid var(--tb-player, var(--c-stall)); box-shadow: 0 0 14px color-mix(in srgb, var(--tb-player, var(--c-accent)) 40%, transparent); }
+.sm-mega { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 6px; }
+.sm-stages { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.sm-stage { display: flex; gap: 8px; align-items: flex-start; padding: 5px 8px; border-radius: 8px; background: var(--c-stall); border-left: 4px solid var(--c-muted); }
+.sm-stage-no { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 0.75rem; font-weight: 700; background: var(--c-bg); }
+.sm-stage-body { display: grid; gap: 3px; font-size: 0.82rem; }
+.sm-stage-effect { font-weight: 600; }
+.sm-stage-next { border-left-color: var(--c-accent); box-shadow: inset 0 0 0 1px var(--c-accent); }
+.sm-stage-done { border-left-color: var(--c-p2); opacity: 0.85; }
+.sm-stage-done .sm-stage-no { background: var(--c-p2); color: var(--c-bg); }
+@media (max-width: 560px) { .sm-mega-row { grid-template-columns: minmax(0, 1fr); } }
+
+/* Live scores */
+.sm-live-list { list-style: none; margin: 0 0 4px; padding: 0; display: grid; gap: 6px; }
+.sm-live-card { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; grid-template-areas: 'rank name total' 'parts parts parts'; gap: 2px 8px; align-items: center; padding: 6px 10px; border-radius: 10px; border-left: 5px solid var(--tb-player); background: linear-gradient(90deg, color-mix(in srgb, var(--tb-player) 22%, var(--c-stall)), var(--c-stall)); }
+.sm-live-rank { grid-area: rank; text-align: center; font-weight: 700; font-size: 1.1rem; }
+.sm-live-name { grid-area: name; }
+.sm-live-total { grid-area: total; font-size: 1.6rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.sm-live-parts { grid-area: parts; display: flex; flex-wrap: wrap; gap: 4px; }
+.sm-part { font-size: 0.72rem; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--sm-part-credits); }
+.sm-part-conflict { border-color: var(--sm-part-conflict); } .sm-part-treasury { border-color: var(--sm-part-treasury); }
+.sm-part-stages { border-color: var(--sm-part-stages); } .sm-part-civic { border-color: var(--sm-part-civic); }
+.sm-part-logistics { border-color: var(--sm-part-logistics); } .sm-part-syndicate { border-color: var(--sm-part-syndicate); }
+.sm-part-research { border-color: var(--sm-part-research); } .sm-part-credits { color: var(--c-muted); }
+
+/* Players */
+.sm-player { border-left: 5px solid var(--tb-player); background: linear-gradient(90deg, color-mix(in srgb, var(--tb-player) 18%, var(--c-stall)), var(--c-stall)); }
+.sm-stat { display: inline-flex; gap: 3px; align-items: center; padding: 0 8px; border-radius: 999px; background: color-mix(in srgb, var(--c-bg) 45%, transparent); }
+.sm-card { box-shadow: inset 0 -3px 0 var(--sm-tone); }

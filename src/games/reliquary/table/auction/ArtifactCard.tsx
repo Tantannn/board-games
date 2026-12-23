@@ -1,7 +1,7 @@
 import { artifactSprite } from '../../assets';
-import { CARDS } from '../../cards';
+import { CARDS } from '../../rules/cards';
 import { t } from '../../messages';
-import { Pressable, ZoomImage } from '@/ui';
+import { CardZoom, Pressable, ZoomImage } from '@/ui';
 
 interface ArtifactCardProps {
   readonly card: number;
@@ -25,7 +25,12 @@ export const ArtifactCard = ({ card, onPick }: ArtifactCardProps) => {
   );
   const className = `rq-card rq-${def.workshop}`;
 
-  return onPick
-    ? <Pressable className={`${className} rq-pickable`} onClick={onPick}>{body}</Pressable>
-    : <span className={className}>{body}</span>;
+  if (!onPick) return <span className={className}>{body}</span>;
+
+  return (
+    <span className="rq-card-wrap">
+      <Pressable className={`${className} rq-pickable`} onClick={onPick}>{body}</Pressable>
+      <CardZoom src={artifactSprite(card)} name={def.name} caption={t(`auction.${def.auction}`)} labels={{ enlarge: t('enlargeImage'), close: t('close') }} />
+    </span>
+  );
 };

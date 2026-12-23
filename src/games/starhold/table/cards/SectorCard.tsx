@@ -2,7 +2,7 @@ import { sectorSprite } from '../../assets';
 import { SECTOR_BY_ID, type SectorId } from '../../constants';
 import { t } from '../../messages';
 import { useInspect } from './inspect';
-import { Pressable } from '@/ui';
+import { IconButton, Pressable } from '@/ui';
 
 interface SectorCardProps {
   readonly id: SectorId;
@@ -25,12 +25,12 @@ export const SectorCard = ({ id, selected = false, onClick }: SectorCardProps) =
   const zoom = () => inspect({ kind: 'sector', id });
   // A card with its own action keeps single click for it and zooms on double click.
   const card = onClick
-    ? <Pressable className={cls} aria-label={label} aria-pressed={selected} onClick={onClick} onDoubleClick={zoom}>{art}</Pressable>
-    : <Pressable className={cls} aria-label={label} onClick={zoom}>{art}</Pressable>;
+    ? <Pressable className={cls} aria-label={label} title={label} aria-pressed={selected} onClick={onClick} onDoubleClick={zoom}>{art}</Pressable>
+    : <Pressable className={cls} aria-label={label} title={label} onClick={zoom}>{art}</Pressable>;
   return (
     <div className="sh-card-wrap">
       {card}
-      <Pressable className="sh-sr" aria-label={t('zoom', { name })} onClick={zoom} />
+      <IconButton className="ui-card-zoom" label={t('zoom', { name })} onClick={zoom}><span aria-hidden="true">🔍</span></IconButton>
     </div>
   );
 };

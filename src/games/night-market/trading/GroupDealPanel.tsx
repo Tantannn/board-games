@@ -1,7 +1,7 @@
 import { t } from '../messages';
 import type { DealLeg, NightMarketView } from '../types';
 import { emptyBundle } from './draftLogic';
-import { OfferSide } from './OfferSide';
+import { OfferSide } from './offers/OfferSide';
 import { Button, Select } from '@/ui';
 
 interface GroupDealPanelProps {

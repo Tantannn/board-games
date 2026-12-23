@@ -114,7 +114,7 @@ export const RulesDialog = forwardRef<HTMLDialogElement>((_, ref) => (
           <tr>
             <td><Icons ids={LANDMARK_IDS} /></td>
             <td>{t('rules.variety')}</td>
-            <td className="cv-rule-pts">1-6: +1 each · 7: +10 · 8: +15</td>
+            <td className="cv-rule-pts">{t('rules.landmarkPts')}</td>
           </tr>
           <tr>
             <td><Icons ids={['minaret', 'minaret', 'minaret']} /></td>

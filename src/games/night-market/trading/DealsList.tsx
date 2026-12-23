@@ -1,7 +1,7 @@
 import { t } from '../messages';
 import type { GroupDeal } from '../types';
-import { dealParticipants } from './tradeLogic';
-import { describeBundle } from './OffersList';
+import { dealParticipants } from './offers/tradeLogic';
+import { describeBundle } from './offers/OffersList';
 import { Button } from '@/ui';
 
 interface DealsListProps {

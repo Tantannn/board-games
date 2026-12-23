@@ -1,29 +1,31 @@
 import { useState } from 'react';
 import { useLogSfx, useSfxOnRise, useWhen } from '@/lib';
 import { sfxFor } from './sounds';
-import { AlertToasts } from './alerts/AlertToasts';
-import { useGameAlerts } from './alerts/useGameAlerts';
+import { AlertToasts } from './session/AlertToasts';
+import { useGameAlerts } from './session/useGameAlerts';
 import type { BoardProps } from 'boardgame.io/react';
-import { ClaimPanel } from './claim/ClaimPanel';
-import { DrawPanel } from './claim/DrawPanel';
+import { ClaimPanel } from './plots/ClaimPanel';
+import { DrawPanel } from './plots/DrawPanel';
 import { scheduleFor } from './constants';
 import { DealsList } from './trading/DealsList';
 import { GroupDealPanel } from './trading/GroupDealPanel';
-import { OffersList } from './trading/OffersList';
-import { StallGrid } from './market/StallGrid';
-import { ZoomableBoard } from './market/ZoomableBoard';
+import { OffersList } from './trading/offers/OffersList';
+import { StallGrid } from './plots/StallGrid';
+import { ZoomableBoard } from './plots/ZoomableBoard';
 import { TradePanel } from './trading/TradePanel';
 
 import { VendorCards } from './cards/VendorCards';
 import { emptyDraft, OPEN, toggleStall, type TradeDraft } from './trading/draftLogic';
 import { t } from './messages';
 import { LogPanel } from './status/LogPanel';
-import { PlayersPanel } from './status/PlayersPanel';
-import { EarningsPanel } from './status/EarningsPanel';
+import { LiveStandings } from './panels/LiveStandings';
+import { PlacePreview } from './plots/PlacePreview';
+import { PlayersPanel } from './panels/PlayersPanel';
+import { EarningsPanel } from './panels/EarningsPanel';
 import { PlotInfo } from './status/PlotInfo';
 import { StatusBar } from './status/StatusBar';
-import { SupplyPanel } from './status/SupplyPanel';
-import { TonightPanel } from './status/TonightPanel';
+import { SupplyPanel } from './panels/SupplyPanel';
+import { TonightPanel } from './panels/TonightPanel';
 import { presenceFromMatch } from './session/presenceLogic';
 import { useReadyIntent, useResend } from './useReadyIntent';
 import type { DealLeg, NightMarketMoves, NightMarketView, VendorType } from './types';
@@ -185,6 +187,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
                   {myBuildTurn ? t('placeHint') : t('buildWait', { name: names[builder ?? ''] ?? '' })}
                 </p>
               )}
+              {myBuildTurn && pickedVendor !== null && <PlacePreview stalls={G.stalls} me={me} vendor={pickedVendor} />}
               <VendorCards
                 vendors={mine.vendors}
                 selected={pickedVendor}
@@ -203,7 +206,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
           {playing && G.stage === 'trade' && (
             <>
               <TonightPanel draw={G.lastDraw[me]} />
-              <OffersList offers={G.offers} me={me} names={names}
+              <OffersList offers={G.offers} me={me} stalls={G.stalls} names={names}
                 onRespond={(id, ok) => moves.respondOffer(id, ok)} onCancel={(id) => moves.cancelOffer(id)} />
               <DealsList deals={G.deals} me={me} names={names}
                 onRespond={(id, ok) => moves.respondDeal(id, ok)} onCancel={(id) => moves.cancelOffer(id)} />
@@ -220,6 +223,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
             </section>
           )}
           {playing && G.stage !== 'claim' && G.stage !== 'draw' && <EarningsPanel stalls={G.stalls} me={me} />}
+          <LiveStandings G={G} me={me} names={names} over={winnerName !== null} />
           <PlayersPanel G={G} me={me} names={names} avatars={avatars} presence={presence} over={winnerName !== null}
             onTradeWith={playing && G.stage === 'trade' ? (id) => setDraft({ ...emptyDraft(), to: id }) : undefined} />
           <SupplyPanel G={G} />

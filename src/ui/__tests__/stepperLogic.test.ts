@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { clampStep } from '../stepperLogic';
+import { clampStep } from '../controls/stepperLogic';
 
 describe('clampStep', () => {
   it.each([

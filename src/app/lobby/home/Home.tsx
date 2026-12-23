@@ -6,7 +6,7 @@ import { OpenRooms } from './OpenRooms';
 import { failed, IDLE, PENDING, type RequestState } from '../api/requestState';
 import { t } from '../../messages';
 import { SERVER_URL } from '../api/serverUrl';
-import { Button, NumberStepper, Pressable } from '@/ui';
+import { Button, LocaleToggle, NumberStepper, Pressable } from '@/ui';
 import '../lobby.css';
 
 const lobby = new LobbyClient({ server: SERVER_URL });
@@ -64,6 +64,7 @@ export const Home = ({ onCreated }: HomeProps) => {
   return (
     <main className="lobby-root">
       <h1 className="lobby-title">{t('appTitle')}</h1>
+      <LocaleToggle label={t('language')} />
       <section className="lobby-panel">
         <div className="lobby-games" role="group" aria-label={t('game')}>
           {CATALOG.map((c) => (

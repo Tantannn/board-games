@@ -5,6 +5,8 @@ import { sfxFor } from './sounds';
 import { AuctionPanel } from './table/auction/AuctionPanel';
 import { HandPanel } from './table/auction/HandPanel';
 import { RulesBody } from './table/RulesBody';
+import { Standings } from './table/standings/Standings';
+import { auctionsLeftMax, conclavesLeft } from './rules/progressLogic';
 import { LogPanel } from './table/standings/LogPanel';
 import { PlayersPanel } from './table/standings/PlayersPanel';
 import { ValuationBoard } from './table/standings/ValuationBoard';
@@ -54,6 +56,8 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
       status={winnerName === null ? (
         <>
           <span>{t('conclave', { n: G.conclave })}</span>
+          <span>{t('left', { n: conclavesLeft(G.conclave) })}</span>
+          <span className="tb-muted">{t('auctionsMax', { n: auctionsLeftMax(G.handCounts, G.deckSize) })}</span>
           <span className="tb-muted">{t('deck', { n: G.deckSize })}</span>
         </>
       ) : <strong role="status">{t('gameOver', { name: winnerName })}</strong>}
@@ -69,6 +73,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
       )}
       right={(
         <>
+          <Standings G={G} me={me} names={names} />
           <ValuationBoard G={G} />
           <PlayersPanel G={G} me={me} names={names} avatars={avatars} status={status} />
           <LogPanel log={G.log} names={names} />

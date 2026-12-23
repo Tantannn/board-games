@@ -1,3 +1,4 @@
+import { Collapsible } from '@/ui';
 import { slotOf } from '../../constants';
 import { t } from '../../messages';
 import type { LogEvent } from '../../types';
@@ -18,8 +19,7 @@ export const LogPanel = ({ log, names }: LogPanelProps) => {
   const recent = log.slice(start).map((e, i) => ({ e, key: start + i })).reverse();
 
   return (
-    <section className="sh-panel">
-      <h3>{t('log')}</h3>
+    <Collapsible title={t('log')} className="sh-panel">
       <ol className="sh-log">
         {recent.map(({ e, key }) => {
           const role = toastMeta(e)?.role ?? null;
@@ -33,6 +33,6 @@ export const LogPanel = ({ log, names }: LogPanelProps) => {
           );
         })}
       </ol>
-    </section>
+    </Collapsible>
   );
 };

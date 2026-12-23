@@ -3,7 +3,7 @@ import { slotOf, type RoleId } from '../../constants';
 import { t } from '../../messages';
 import { ROLE_ICON } from './roleIcons';
 import { useInspect } from './inspect';
-import { Pressable } from '@/ui';
+import { IconButton, Pressable } from '@/ui';
 
 interface RoleCardProps {
   readonly id: RoleId;
@@ -27,7 +27,7 @@ export const RoleCard = ({ id, selected = false, onClick }: RoleCardProps) => {
       <span className="sh-role-text">{t(`role.${id}.text`)}</span>
     </Pressable>
   ) : (
-    <Pressable className={`sh-art ${selected ? 'sh-art-on' : ''}`} aria-pressed={selected}
+    <Pressable className={`sh-art ${selected ? 'sh-art-on' : ''}`} aria-pressed={selected} title={`${name}: ${t(`role.${id}.text`)}`}
       aria-label={`${t('roleBadge', { n: slotOf(id) })}: ${name}. ${t(`role.${id}.text`)}`} {...press}>
       <img src={art} alt="" loading="lazy" draggable={false} />
     </Pressable>
@@ -36,7 +36,7 @@ export const RoleCard = ({ id, selected = false, onClick }: RoleCardProps) => {
   return (
     <div className="sh-card-wrap">
       {tile}
-      <Pressable className="sh-sr" aria-label={t('zoom', { name })} onClick={zoom} />
+      <IconButton className="ui-card-zoom" label={t('zoom', { name })} onClick={zoom}><span aria-hidden="true">🔍</span></IconButton>
     </div>
   );
 };

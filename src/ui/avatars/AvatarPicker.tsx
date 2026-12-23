@@ -1,6 +1,6 @@
 import { Avatar } from './Avatar';
 import { AVATAR_IDS, type AvatarId } from './avatarLogic';
-import { Pressable } from '../Pressable';
+import { Pressable } from '../controls/Pressable';
 
 interface AvatarPickerProps {
   readonly value: AvatarId;

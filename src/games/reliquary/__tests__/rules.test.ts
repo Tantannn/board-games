@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CARDS } from '../cards';
+import { CARDS } from '../rules/cards';
 import { DEAL, WORKSHOP_IDS } from '../constants';
 import { sealedWinner } from '../rules/seatLogic';
 import { artifactValue, emptyRow, prestigeRow } from '../rules/valuationLogic';
