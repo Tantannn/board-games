@@ -37,7 +37,7 @@ export const PlayersPanel = ({ G, me, names, avatars, status, scores, renderSect
             <details className="sh-fold" open={id === me || actor}>
             <summary className="sh-player-head">
               <span className="sh-swatch" aria-hidden="true" />
-              <AvatarZoom id={avatars[id] ?? 'propeller'} name={names[id] ?? id}
+              <AvatarZoom seat={id} id={avatars[id] ?? 'propeller'} name={names[id] ?? id}
  labels={{ enlarge: t('enlargePawn'), close: t('close') }} /><strong>{names[id] ?? id}</strong>
               {scores?.[id] && <span className="sh-score-tag" title={`${t('score.live')}. ${t('score.liveHint')}`} aria-label={`${t('score.live')}: ${scores[id].total}`}>★ {scores[id].total}</span>}
               <SeatTag status={status[id] ?? null} labels={{ quit: t('seat.quit'), offline: t('seat.offline') }} />

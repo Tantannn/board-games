@@ -24,7 +24,7 @@ export const PlayersPanel = ({ G, me, names, avatars, status, actor }: PlayersPa
         <li key={id} className={`cd-opp ${actor === id ? 'cd-opp-on' : ''} ${dead ? 'cd-opp-dead' : ''}`}>
           <div className="cd-opp-head">
             <strong className="cd-opp-name">
-              <AvatarZoom id={avatars[id] ?? 'propeller'} name={names[id] ?? id} labels={{ enlarge: t('enlargePawn'), close: t('close') }} />
+              <AvatarZoom seat={id} id={avatars[id] ?? 'propeller'} name={names[id] ?? id} labels={{ enlarge: t('enlargePawn'), close: t('close') }} />
               {' '}{names[id] ?? id}
               <SeatTag status={status[id] ?? null} labels={{ quit: t('seat.quit'), offline: t('seat.offline') }} />
             </strong>

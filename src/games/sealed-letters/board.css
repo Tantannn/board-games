@@ -1,5 +1,6 @@
 /* Sealed Letters: candlelit royal parlor. Velvet table, glass HUD, parchment cards, wax seals. Shell layout lives in src/ui/table. */
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,500;0,600;0,700;1,500;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,500;0,600;0,700;1,500;1,700&family=Alegreya+SC:wght@500;700&display=swap');
+.sl-root:lang(vi) { --sl-display: 'Alegreya SC', Georgia, serif; }
 
 .sl-root {
   --velvet-center: #3b2036; --velvet-mid: #231220; --velvet-edge: #130912;
@@ -142,10 +143,16 @@ button.sl-card:disabled { cursor: not-allowed; filter: grayscale(0.55) brightnes
 .sl-card-back::before { display: none; }
 .sl-back-mark { font-size: 1.6rem; color: var(--gold-light); }
 .sl-back-art { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
-.sl-c-guard { --sl-emblem-bg: #274c77; } .sl-c-priest { --sl-emblem-bg: #5b6b86; } .sl-c-baron { --sl-emblem-bg: #6a4a2a; }
-.sl-c-handmaid { --sl-emblem-bg: #b4546f; } .sl-c-prince { --sl-emblem-bg: #3b6b52; } .sl-c-chancellor { --sl-emblem-bg: #5a3a6a; }
-.sl-c-king { --sl-emblem-bg: #8c6a25; } .sl-c-countess { --sl-emblem-bg: #7a2a4a; } .sl-c-princess { --sl-emblem-bg: var(--wax-dark); }
-.sl-c-spy { --sl-emblem-bg: #22222f; }
+/* Role colours: frame, rank seal and name strip, so a card reads at a glance */
+.sl-c-guard { --sl-role: #2f5fb3; } .sl-c-priest { --sl-role: #0f7c8c; } .sl-c-baron { --sl-role: #2f7d3a; }
+.sl-c-handmaid { --sl-role: #c2457a; } .sl-c-prince { --sl-role: #b3581b; } .sl-c-chancellor { --sl-role: #7244b0; }
+.sl-c-king { --sl-role: #8f6b00; } .sl-c-countess { --sl-role: #8a1f63; } .sl-c-princess { --sl-role: #b81f24; }
+.sl-c-spy { --sl-role: #3d3d52; }
+.sl-card:not(.sl-card-back) { border: 5px solid var(--sl-role); }
+.sl-card-mini:not(.sl-card-back) { border-width: 3px; }
+.sl-card:not(.sl-card-back) .sl-value { background: var(--sl-role); }
+.sl-card:not(.sl-card-back) .sl-card-name { align-self: stretch; padding: 3px 2px; border-radius: 5px; background: var(--sl-role); color: var(--parch-top); }
+.sl-emblem { --sl-emblem-bg: var(--sl-role); }
 
 /* Hero hand: fanned, equal size, lifts on hover */
 .sl-hero .sl-card, .sl-hand .sl-card { width: 168px; height: 236px; }
@@ -169,10 +176,8 @@ button.sl-card:disabled { cursor: not-allowed; filter: grayscale(0.55) brightnes
 .sl-card-wrap-mini:hover { transform: translateY(-8px) scale(1.12); z-index: 20; }
 .sl-card-wrap-mini .ui-card-zoom { top: 3px; right: 3px; width: 18px; height: 18px; font-size: 0.6rem; opacity: 0; transition: opacity 0.15s; }
 .sl-card-wrap-mini:hover .ui-card-zoom, .sl-card-wrap-mini .ui-card-zoom:focus-visible { opacity: 0.95; }
-.sl-tip { position: absolute; bottom: calc(100% + 10px); left: 50%; z-index: 30; width: 180px; padding: 8px 10px; transform: translateX(-50%) translateY(6px); border-radius: 10px; border: 1px solid var(--gold-mid); background: var(--glass-strong); color: #f4e9d8; font-family: var(--sl-serif); font-size: 0.86rem; line-height: 1.25; text-align: center; pointer-events: none; opacity: 0; transition: opacity 0.2s, transform 0.2s; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65); }
+.sl-tip { position: fixed; inset: auto; margin: 0; overflow: visible; width: 180px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--gold-mid); background: var(--glass-strong); color: #f4e9d8; font-family: var(--sl-serif); font-size: 0.86rem; line-height: 1.25; text-align: center; pointer-events: none; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65); }
 .sl-tip strong { display: block; margin-bottom: 2px; font-family: var(--sl-display); font-size: 0.74rem; letter-spacing: 0.06em; color: var(--gold-light); }
-.sl-card-wrap-mini:hover .sl-tip { opacity: 1; transform: translateX(-50%) translateY(0); }
-
 @media (prefers-reduced-motion: reduce) { .sl-pulse { animation: none; } .sl-hero .sl-card-wrap, .sl-card-wrap-mini { transition: none; } }
 @media (max-width: 900px) {
   .sl-dock { grid-template-columns: 1fr; justify-items: center; }
@@ -291,7 +296,14 @@ button.sl-card:disabled { cursor: not-allowed; filter: grayscale(0.55) brightnes
 
 /* Accuse grid: a magnifier on each tile opens the card large, with its rule. */
 .sl-popover { width: min(560px, calc(100vw - 32px)); }
+.sl-suspect { background: color-mix(in srgb, var(--sl-role) 28%, transparent); border-color: var(--sl-role); }
+.sl-suspect:hover { background: color-mix(in srgb, var(--sl-role) 48%, transparent); }
+.sl-suspect-rank { background: var(--sl-role); }
+.sl-suspect-on, .sl-suspect-on:hover { background: color-mix(in srgb, var(--sl-role) 75%, transparent); border-color: var(--gold-light); }
 .sl-suspect-wrap { position: relative; display: flex; }
+/* Magnified card: same role colour as the card it came from */
+.sl-root .ui-zoomimg-dialog { border: 5px solid var(--sl-role); }
+.sl-root .ui-zoomimg-caption strong { display: block; padding: 6px 10px; border-radius: 6px; background: var(--sl-role); color: var(--parch-top); text-align: center; }
 .sl-suspect-wrap .sl-suspect { flex: 1; padding-right: 34px; }
 .sl-suspect-wrap .ui-card-zoom { top: 50%; right: 6px; transform: translateY(-50%); width: 24px; height: 24px; }
 

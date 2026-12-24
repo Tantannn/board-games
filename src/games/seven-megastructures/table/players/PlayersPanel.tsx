@@ -30,7 +30,7 @@ export const PlayersPanel = ({ G, me, names, avatars, status }: PlayersPanelProp
           return (
             <li key={id} className={`sm-player tb-p${id}`}>
               <strong className="tb-who">
-                <AvatarZoom id={avatars[id] ?? 'propeller'} name={names[id] ?? id} labels={{ enlarge: names[id] ?? id, close: t('close') }} />
+                <AvatarZoom seat={id} id={avatars[id] ?? 'propeller'} name={names[id] ?? id} labels={{ enlarge: names[id] ?? id, close: t('close') }} />
                 {' '}{names[id] ?? id}{id === me ? ` ${t('you')}` : ''}
                 <SeatTag status={status[id] ?? null} labels={{ quit: t('seat.quit'), offline: t('seat.offline') }} />
               </strong>

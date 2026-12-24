@@ -53,8 +53,8 @@ export const PlayBar = ({ me, names, moves, choice, edition }: PlayBarProps) => 
             {guessable(edition).map((c) => {
               const art = cardArt(c);
               return (
-                <span key={c} className="sl-suspect-wrap">
-                  <Pressable className={`sl-suspect ${guess === c ? 'sl-suspect-on' : ''}`} aria-pressed={guess === c} title={t(`card.${c}.rule`)} onClick={() => choice.toggleGuess(c)}>
+                <span key={c} className={`sl-suspect-wrap sl-c-${c}`}>
+                  <Pressable className={`sl-suspect sl-c-${c} ${guess === c ? 'sl-suspect-on' : ''}`} aria-pressed={guess === c} title={t(`card.${c}.rule`)} onClick={() => choice.toggleGuess(c)}>
                     <span className="sl-suspect-rank">{VALUE[c]}</span>
                     <span className="sl-suspect-name">{nameOf('card', c)}</span>
                   </Pressable>

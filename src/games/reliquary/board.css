@@ -1,5 +1,6 @@
 /* Reliquary: gothic relic auction house. Shell header/layout come from src/ui/table. */
-@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Alegreya+SC:wght@700;900&display=swap');
+.rq-root:lang(vi) { --rq-display: 'Alegreya SC', Georgia, serif; }
 
 .rq-root {
   --c-bg: #070d0c; --c-panel: #111c1a; --c-text: #ece3cc; --c-muted: #a9b5a6;

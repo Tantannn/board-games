@@ -4,6 +4,7 @@ import { CATALOG } from '@/games';
 import { LocaleToggle } from '@/ui';
 import { GameLibrary } from './GameLibrary';
 import { JoinByCode } from './JoinByCode';
+import { OpenRooms } from './OpenRooms';
 import { RoomPanel } from './RoomPanel';
 import { t } from '../../messages';
 import { SERVER_URL } from '../api/serverUrl';
@@ -54,6 +55,7 @@ export const Home = ({ onCreated }: HomeProps) => {
           {entry && <RoomPanel key={entry.id} lobby={lobby} entry={entry} wantedPlayers={wantedPlayers} onWantedPlayers={setWantedPlayers} onOpen={onCreated} />}
           <div className="lb-join"><JoinByCode onJoin={(id, game) => void joinByCode(id, game)} /></div>
           {notFound && <p role="alert" className="lobby-error">{t('roomNotFound')}</p>}
+          <div className="lb-join"><OpenRooms lobby={lobby} onJoin={onCreated} /></div>
         </aside>
       </main>
     </div>

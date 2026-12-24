@@ -7,7 +7,6 @@ import { t } from '../../messages';
 import { tutorialOf } from '../../tutorialInfo';
 import { GameIcon } from './GameIcon';
 import { themeOf } from './gameTheme';
-import { OpenRooms } from './OpenRooms';
 import { usePreviews } from './usePreviews';
 
 
@@ -23,7 +22,7 @@ interface RoomPanelProps {
   readonly onOpen: (gameId: string, matchID: string) => void;
 }
 
-/** Selected game: what it is, how to start a room, and which rooms are waiting. Remount per game (`key`). */
+/** Selected game: what it is, and how to start a room. Remount per game (`key`). */
 export const RoomPanel = ({ lobby, entry, wantedPlayers, onWantedPlayers, onOpen }: RoomPanelProps) => {
   const [showPreview, setShowPreview] = usePreviews();
 
@@ -97,8 +96,6 @@ export const RoomPanel = ({ lobby, entry, wantedPlayers, onWantedPlayers, onOpen
           </Button>
           {request.status === 'error' && <p role="alert" className="lobby-error">{request.message}</p>}
         </div>
-        <hr className="lb-divider" />
-        <OpenRooms lobby={lobby} gameId={entry.id} onJoin={(id) => onOpen(entry.id, id)} />
       </div>
     </div>
   );

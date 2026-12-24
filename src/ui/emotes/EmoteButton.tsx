@@ -26,7 +26,7 @@ export const EmoteButton = () => {
     <span ref={root} className="ui-emote">
       <IconButton label={info.openLabel} aria-expanded={open} disabled={!info.connected} onClick={() => setOpen(!open)}>😀</IconButton>
       {open && (
-        <span className="ui-emote-palette" role="group" aria-label={info.openLabel} onKeyDown={(e) => { if (e.key === 'Escape') setOpen(false); }}>
+        <span className="ui-emote-palette" role="group" aria-label={info.openLabel} onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); setOpen(false); } }}>
           {EMOTES.map((e) => (
             <Pressable key={e} className="ui-emote-opt" aria-label={e} onClick={() => { info.send(e); setOpen(false); }}>{e}</Pressable>
           ))}
@@ -36,7 +36,7 @@ export const EmoteButton = () => {
   );
 };
 
-/** Latest reactions from other players, fading out; mount once per table. */
+/** Echo of my own reactions (others show beside their names); mount once per table. */
 export const EmoteToasts = () => {
   const info = useContext(EmoteContext);
 
@@ -54,15 +54,14 @@ export const EmoteToasts = () => {
   }, [events.length]);
 
   if (!info) return null;
-  const live = events.filter((e) => now - (stamps.current.get(e.id) ?? 0) < SHOW_MS).slice(-4);
+  const live = events.filter((e) => e.sender === info.me && now - (stamps.current.get(e.id) ?? 0) < SHOW_MS).slice(-4);
   if (live.length === 0) return null;
 
   return (
     <div className="ui-emote-toasts" role="status" aria-live="polite">
       {live.map((e) => (
         <span key={e.id} className="ui-emote-toast">
-          <span className="ui-emote-big" aria-hidden="true">{e.emote}</span>
-          {e.sender === info.me ? '' : info.senderLabel(e.sender)}
+          <span className="ui-emote-big ui-emote-move" data-emote={e.emote} aria-hidden="true">{e.emote}</span>
           <span className="ui-sr-only">{e.emote}</span>
         </span>
       ))}

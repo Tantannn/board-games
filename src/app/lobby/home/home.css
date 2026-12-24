@@ -66,6 +66,12 @@
 .lb-root .lobby-sub { font-family: var(--lb-display); font-size: 0.95rem; }
 .lb-root .lobby-room { background: var(--c-stall); border: 1px solid var(--lb-line); border-radius: 12px; padding: 10px 12px; }
 .lb-root .lobby-room-code { font-family: var(--lb-mono); font-size: 0.85rem; }
+.lb-root .lb-room { border-left: 3px solid var(--card-accent); gap: 12px; }
+.lb-room-icon { display: grid; place-items: center; flex-shrink: 0; width: 36px; height: 36px; border-radius: 10px; color: var(--card-accent); background: color-mix(in srgb, var(--card-accent) 16%, transparent); }
+.lb-room-info { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.lb-room-title, .lb-room-who { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb-room-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.lb-seats.lb-room-pips { width: 56px; gap: 3px; margin: 0; }
 .lb-root .lobby-muted { font-size: 0.8rem; }
 .lb-root .lobby-roomlist + .lobby-muted, .lb-root .lobby-rooms > .lobby-muted { padding: 14px; border: 1px dashed var(--lb-line-hover); border-radius: 12px; text-align: center; }
 .lb-join { padding: 18px 22px; background: var(--c-panel); border: 1px solid var(--lb-line); border-radius: 20px; }

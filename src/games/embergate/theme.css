@@ -1,5 +1,6 @@
 /* Embergate: ember-lit space empire. Deep indigo, ember-orange rim light, molten-gold accents. */
-@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Alegreya+SC:wght@500;700&display=swap');
+.eg-root:lang(vi) { --eg-display: 'Alegreya SC', Georgia, serif; --eg-title: 'Alegreya SC', Georgia, serif; }
 
 .eg-root {
   --c-bg: #0b0920; --c-panel: #15123a; --c-text: #f7ead6; --c-muted: #bdb2dc;

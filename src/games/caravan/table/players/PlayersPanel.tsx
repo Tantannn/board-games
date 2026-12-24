@@ -33,7 +33,7 @@ export const PlayersPanel = ({ G, me, names, avatars, status }: PlayersPanelProp
         {Object.keys(G.score).map((id) => (
           <li key={id} className={`cv-player cv-player-grad cv-p${Number(id) % 8} ${active === id ? 'cv-player-active' : ''}`}>
             <div className="cv-player-head">
-              <strong><AvatarZoom id={avatars[id] ?? 'propeller'} name={names[id] ?? id}
+              <strong><AvatarZoom seat={id} id={avatars[id] ?? 'propeller'} name={names[id] ?? id}
  labels={{ enlarge: t('enlargePawn'), close: t('close') }} /> {names[id] ?? id}{id === me ? ` ${t('you')}` : ''}<SeatTag status={status[id] ?? null} labels={{ quit: t('seat.quit'), offline: t('seat.offline') }} /></strong>
               <span><span aria-hidden="true">🏆</span> {t('score')}: <strong>{G.score[id]}</strong></span>
               <span className="cv-muted" title={t('proj.help')}>

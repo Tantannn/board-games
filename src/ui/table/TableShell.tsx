@@ -25,9 +25,11 @@ interface TableShellProps {
   readonly right: ReactNode;
   /** The column holding a big board gets 3/4 of the width. */
   readonly wide?: 'left' | 'right';
+  /** The right column is only reference (a log): move it under the table on mid-size screens. */
+  readonly asideRight?: boolean;
 }
 
-export const TableShell = ({ title, status, turn, labels, rules, left, right, wide }: TableShellProps) => {
+export const TableShell = ({ title, status, turn, labels, rules, left, right, wide, asideRight = false }: TableShellProps) => {
   useTurnTitle(turn?.mine ?? false, turn?.text ?? '');
 
   const dialog = useRef<HTMLDialogElement>(null);
@@ -57,7 +59,7 @@ export const TableShell = ({ title, status, turn, labels, rules, left, right, wi
           <Button type="submit" variant="primary">{labels.close}</Button>
         </form>
       </dialog>
-      <main className={`tb-main ${wide ? `tb-wide-${wide}` : ''}`}>
+      <main className={`tb-main ${wide ? `tb-wide-${wide}` : ''} ${asideRight ? 'tb-aside' : ''}`}>
         <div className="tb-col">{left}</div>
         <div className="tb-col">{right}</div>
       </main>

@@ -7,13 +7,19 @@ import { tutorialOf } from '../../tutorialInfo';
 import { loadSeat, type Seat } from '../api/seat';
 import { t } from '../../messages';
 import { SERVER_URL } from '../api/serverUrl';
-import { ExitContext, InviteContext, TutorialContext, withEmotes } from '@/ui';
+import { ExitContext, InviteContext, TutorialContext, withChat, withEmotes } from '@/ui';
 import { JoinForm } from './JoinForm';
 import { WaitingRoom } from './WaitingRoom';
 
 const lobby = new LobbyClient({ server: SERVER_URL });
 
 const emoteLabels = () => ({ openLabel: t('emote'), senderLabel: (sender: string) => t('emoteFrom', { n: Number(sender) + 1 }) });
+
+const chatLabels = () => ({
+  title: t('chatTitle'), open: t('chatOpen'), close: t('chatClose'), send: t('chatSend'),
+  placeholder: t('chatPlaceholder'), empty: t('chatEmpty'), unread: (n: number) => t('chatUnread', { n }),
+  fallbackName: (sender: string) => t('emoteFrom', { n: Number(sender) + 1 }),
+});
 
 interface RoomProps {
   readonly entry: CatalogEntry;
@@ -24,7 +30,7 @@ interface RoomProps {
 export const Room = ({ entry, matchID, onExit }: RoomProps) => {
   // Lazy init: one client component per mounted room (Room is keyed by match in App).
   const [GameClient] = useState(() =>
-    Client({ game: entry.game, board: withEmotes(entry.board, emoteLabels), multiplayer: SocketIO({ server: SERVER_URL }), debug: false }),
+    Client({ game: entry.game, board: withEmotes(withChat(entry.board, chatLabels), emoteLabels), multiplayer: SocketIO({ server: SERVER_URL }), debug: false }),
   );
   const [seat, setSeat] = useState<Seat | null>(() => loadSeat(matchID));
 

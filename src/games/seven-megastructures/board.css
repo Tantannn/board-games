@@ -1,5 +1,6 @@
 /* 7 Megastructures: cosmic archive. Violet-black glass, holographic magenta/gold. Layout lives in src/ui/table. */
-@import url('https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Outfit:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Outfit:wght@400;500;600;700&family=Lexend:wght@400;500;600;700&display=swap');
+.sm-root:lang(vi) { --sm-display: 'Lexend', 'Segoe UI', system-ui, sans-serif; --sm-body: 'Lexend', 'Segoe UI', system-ui, sans-serif; }
 
 .sm-root {
   --c-bg: #0a0614; --c-panel: #1a1033; --c-text: #f3ecff; --c-muted: #b9aadb;

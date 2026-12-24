@@ -33,6 +33,8 @@ export { useTurnTitle } from './useTurnTitle';
 export { ToolsMenu } from './table/ToolsMenu';
 export { EmoteButton, EmoteToasts } from './emotes/EmoteButton';
 export { withEmotes } from './emotes/withEmotes';
+export { EmoteBubble } from './emotes/EmoteBubble';
+export { withChat } from './chat/withChat';
 export { TutorialButton } from './tutorial/TutorialButton';
 export { TourButton } from './tutorial/TourButton';
 export { TutorialContext } from './tutorial/tutorialContext';

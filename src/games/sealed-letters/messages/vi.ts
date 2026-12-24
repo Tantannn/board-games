@@ -118,7 +118,7 @@ export const vi: Record<keyof typeof en, string> = {
   'setup.full': 'Bộ đầy đủ (21 lá, 2-6 người)',
   'setup.classic': 'Bộ cổ điển (16 lá, 2-4 người)',
   'setup.classicNote': 'Bộ cổ điển chỉ dành cho tối đa 4 người; nếu đông hơn sẽ dùng bộ đầy đủ.',
-  'tut.1.title': 'Trao thư đến nơi',
+  'tut.1.title': 'Đưa thư đến đích',
   'tut.1.body': 'Mỗi ván, bạn cầm một lá bài bí mật. Hãy ở lại trong ván và đảm bảo lá thư của bạn là lá đến đích.\nThắng một ván để nhận một thẻ. Ai đạt đủ số thẻ mục tiêu trước sẽ thắng cả trò chơi.',
   'tut.2.title': 'Bài trên tay',
   'tut.2.body': 'Đầu ván, mỗi người nhận một lá. Vài lá được úp bỏ riêng, và ván 2 người có thêm 3 lá lật ngửa. Các lá này đều nằm ngoài cuộc.\nSố càng cao càng mạnh, Người thương cao nhất. Bộ đầy đủ có 21 lá. Bộ cổ điển có 16 lá, không có Điệp viên và Quản gia.',

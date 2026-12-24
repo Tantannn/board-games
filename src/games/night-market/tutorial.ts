@@ -9,12 +9,12 @@ const slide = (n: 1 | 2 | 3 | 4 | 5 | 6, image: string | null): TutorialSlide =>
 });
 
 export const TUTORIAL: readonly TutorialSlide[] = [
-  slide(1, tutorialArt('table')),
   slide(2, null),
   slide(3, tutorialArt('turn')),
   slide(4, null),
   slide(5, tutorialArt('detail')),
   slide(6, null),
+  slide(1, tutorialArt('table')),
 ];
 
 export const previewArt = (): string | null => tutorialArt('preview');
@@ -26,11 +26,11 @@ const tourStep = (n: 1 | 2 | 3 | 4 | 5 | 6 | 7, target: string | null): TourStep
 });
 
 export const TOUR: readonly TourStep[] = [
-  tourStep(1, null),
-  tourStep(2, null),
   tourStep(3, 'status'),
   tourStep(4, 'hand'),
   tourStep(5, 'board'),
   tourStep(6, 'side'),
   tourStep(7, 'log'),
+  tourStep(1, null),
+  tourStep(2, null),
 ];

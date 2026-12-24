@@ -12,7 +12,7 @@ interface Labels {
 const toEvent = (m: { id: string; sender: string; payload: unknown }): EmoteEvent | null => {
   const p = m.payload;
   if (typeof p !== 'object' || p === null || !('emote' in p) || !isEmote(p.emote)) return null;
-  return { id: m.id, sender: m.sender, emote: p.emote };
+  return { id: m.id, sender: m.sender, emote: p.emote, at: Date.now() };
 };
 
 /** Feeds boardgame.io's built-in chat channel to the table as emote-only reactions (no free text). */

@@ -7,6 +7,8 @@ export interface EmoteEvent {
   readonly id: string;
   readonly sender: string;
   readonly emote: Emote;
+  /** When this client received it, in ms. */
+  readonly at: number;
 }
 
 export interface EmoteInfo {

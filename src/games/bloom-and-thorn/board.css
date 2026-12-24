@@ -1,5 +1,6 @@
 /* Bloom & Thorn: dusk garden, moss green, petal pink and gold leaf. Shell header/layout come from src/ui/table. */
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Karla:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Karla:ital,wght@0,400;0,600;0,700;1,400&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+.bt-root:lang(vi) { --bt-body: 'Nunito Sans', 'Segoe UI', sans-serif; }
 
 .bt-root {
   --c-bg: #0f1a14; --c-panel: #182a20; --c-text: #eaf3e4; --c-muted: #a9c3a2;

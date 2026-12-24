@@ -1,5 +1,6 @@
 /* Starhold: station command HUD. Gunmetal panels, cyan/blue neon, amber for warnings. Tokens from src/ui/ui.css are overridden here. */
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Exo+2:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Exo+2:wght@400;500;600&family=Chakra+Petch:wght@500;700&display=swap');
+.sh-root:lang(vi) { --sh-display: 'Chakra Petch', 'Segoe UI', system-ui, sans-serif; }
 
 .sh-root {
   --c-bg: #070b12; --c-panel: #0f1824; --c-stall: #172536; --c-text: #e3f1fb; --c-muted: #8fa9bf;

@@ -1,5 +1,6 @@
 /* Crown & Dagger: velvet court, gold trim, parchment cards. Shell header/layout come from src/ui/table. */
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Alegreya+SC:wght@500;700;900&display=swap');
+.cd-root:lang(vi) { --cd-display: 'Alegreya SC', Georgia, serif; }
 
 .cd-root {
   --c-bg: #140b0e; --c-panel: #261318; --c-text: #f4e7ce; --c-muted: #cbb082;
@@ -71,18 +72,20 @@
 .cd-house-title h3 { margin: 0; font-size: 1.05rem; color: var(--cd-gold-bright); text-transform: uppercase; }
 .cd-house-title small { font-style: italic; color: var(--cd-parch-3); }
 .cd-wax { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #c92a2a, #751115); border: 2px solid #e87a7a; box-shadow: 0 3px 8px #0009; font-family: var(--cd-display); font-weight: 900; font-size: 0.85rem; color: #f8d7a4; }
+/* Sized by the panel, not the window: the panel is narrower when the log sits beside it. */
+.cd-house { container-type: inline-size; }
 .cd-house-body { display: grid; gap: 16px; }
-@media (min-width: 900px) { .cd-house-body { grid-template-columns: auto 1fr; align-items: start; } }
+@container (min-width: 900px) { .cd-house-body { grid-template-columns: auto minmax(0, 1fr); align-items: start; } }
 .cd-hand { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
 
 /* Decree tiles */
 .cd-eyebrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 8px; font-size: 0.82rem; color: var(--cd-gold-bright); text-transform: uppercase; letter-spacing: 0.08em; }
 .cd-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 8px; }
-@media (min-width: 900px) { .cd-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container (min-width: 600px) { .cd-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .cd-tile { display: flex; flex-direction: column; justify-content: space-between; gap: 6px; width: 100%; min-width: 0; min-height: 78px; padding: 9px 11px; text-align: left; border-radius: 6px; border: 1.5px solid var(--cd-gold); background: linear-gradient(180deg, #3c2320, #241312); color: var(--c-text); box-shadow: 0 3px 8px #0007, inset 0 1px 0 #ffe09633; font: inherit; cursor: pointer; transition: transform 0.14s, border-color 0.18s; }
 .cd-tile:hover:not(:disabled), .cd-tile-on { transform: translateY(-1px); border-color: var(--cd-gold-bright); background: linear-gradient(180deg, #4e2d28, #2e1817); }
 .cd-tile:disabled { opacity: 0.42; cursor: not-allowed; filter: grayscale(0.4); }
-.cd-tile-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+.cd-tile-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 6px; }
 .cd-tile-top .cd-badge { flex-shrink: 0; }
 .cd-tile-top strong { font-family: var(--cd-display); font-size: 0.82rem; text-transform: uppercase; }
 .cd-tile small { font-size: 0.85rem; color: var(--cd-parch-3); line-height: 1.15; }

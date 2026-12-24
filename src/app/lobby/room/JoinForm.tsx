@@ -50,10 +50,10 @@ export const JoinForm = ({ lobby, entry, matchID, onJoined, onExit }: JoinFormPr
   }, [lobby, entry.id, matchID]);
 
   const join = async () => {
-    if (request.status === 'pending' || missing) return;
+    if (request.status === 'pending' || missing || !shownName) return;
     setRequest(PENDING);
     try {
-      const res = await lobby.joinMatch(entry.id, matchID, { playerName: shownName || t('defaultPlayerName'), data: { avatar: chosen } });
+      const res = await lobby.joinMatch(entry.id, matchID, { playerName: shownName, data: { avatar: chosen } });
       const seat = { playerID: res.playerID, credentials: res.playerCredentials };
       saveSeat(matchID, seat);
       onJoined(seat);
@@ -89,14 +89,17 @@ export const JoinForm = ({ lobby, entry, matchID, onJoined, onExit }: JoinFormPr
           <div className="rm-field">
             <label htmlFor="rm-name" className="rm-label">{t('yourName')}</label>
             <input id="rm-name" className="rm-name" value={name} maxLength={20} autoComplete="nickname"
-              placeholder={t('namePlaceholder')} onChange={(e) => setName(e.target.value)} />
+              required autoFocus aria-describedby={shownName ? undefined : 'rm-name-hint'}
+              placeholder={t('namePlaceholder')} onChange={(e) => setName(e.target.value)}
+              onKeyDown={(e) => { if (e.key === 'Enter' && !e.nativeEvent.isComposing) void join(); }} />
+            {!shownName && <p id="rm-name-hint" className="lobby-muted">{t('nameRequired')}</p>}
           </div>
           <div className="rm-field">
             <span className="rm-label">{t('choosePawn')}</span>
             <AvatarPicker value={chosen} taken={taken} label={t('avatar')} takenLabel={t('avatarTaken')}
               nameOf={(id) => t(`avatar.${id}`)} onChange={setAvatar} />
           </div>
-          <Button variant="primary" size="lg" disabled={request.status === 'pending' || missing} onClick={() => void join()}>
+          <Button variant="primary" size="lg" disabled={request.status === 'pending' || missing || !shownName} onClick={() => void join()}>
             {request.status === 'pending' ? t('joining') : `${t('join')} →`}
           </Button>
           {missing && <p role="alert" className="lobby-error">{t('roomMissing')}</p>}

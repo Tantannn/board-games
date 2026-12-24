@@ -1,5 +1,6 @@
 /* Silk Road caravan: sand and parchment, terracotta + saffron, lapis and jade, brass trim. */
-@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:wght@600;700&family=Nunito+Sans:wght@400;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:wght@600;700&family=Nunito+Sans:wght@400;600;700;800&family=Alegreya+SC:wght@700&display=swap');
+.cv-root:lang(vi) { --cv-deco: 'Alegreya SC', Georgia, serif; }
 
 .cv-root {
   --c-bg: #e8d5ac; --c-panel: #f8eed6; --c-text: #3a2616; --c-muted: #6a4f33;

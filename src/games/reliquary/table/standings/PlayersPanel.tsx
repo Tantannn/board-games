@@ -24,7 +24,7 @@ export const PlayersPanel = ({ G, me, names, avatars, status }: PlayersPanelProp
         return (
           <li key={id} className={`rq-player tb-p${id}`}>
             <div className="tb-row">
-              <strong className="tb-who"><AvatarZoom id={avatars[id] ?? 'propeller'} name={names[id] ?? id}
+              <strong className="tb-who"><AvatarZoom seat={id} id={avatars[id] ?? 'propeller'} name={names[id] ?? id}
  labels={{ enlarge: t('enlargePawn'), close: t('close') }} /> {names[id] ?? id}{id === me ? ` ${t('you')}` : ''}<SeatTag status={status[id] ?? null} labels={{ quit: t('seat.quit'), offline: t('seat.offline') }} /></strong>
               <span><span aria-hidden="true">{ICON.cash}</span> {t('cash')} {cash === null ? t('secret') : <Money n={cash} />}</span>
               <span className="tb-muted"><span aria-hidden="true">{ICON.cards}</span> {t('cards', { n: G.handCounts[id] ?? 0 })}</span>

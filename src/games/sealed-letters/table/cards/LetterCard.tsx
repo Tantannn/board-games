@@ -2,6 +2,7 @@ import { CardZoom, Pressable } from '@/ui';
 import { cardArt, cardBack } from '../../assets';
 import { CARD_GLYPH, VALUE, type CardId } from '../../constants';
 import { nameOf, t } from '../../messages';
+import { MiniTip } from './MiniTip';
 
 interface LetterCardProps {
   /** Null = a face-down card. */
@@ -40,9 +41,9 @@ export const LetterCard = ({ card, mini = false, selected = false, badge, disabl
     : <div className={cls}>{body}</div>;
   if (card === null || art === null) return face;
   return (
-    <span className={`sl-card-wrap ${mini ? 'sl-card-wrap-mini' : ''}`}>
+    <span className={`sl-card-wrap sl-c-${card} ${mini ? 'sl-card-wrap-mini' : ''}`}>
       {face}
-      {mini && <span className="sl-tip" role="tooltip"><strong>{VALUE[card]} · {nameOf('card', card)}</strong>{t(`card.${card}.rule`)}</span>}
+      {mini && <MiniTip title={`${VALUE[card]} · ${nameOf('card', card)}`} text={t(`card.${card}.rule`)} />}
       <CardZoom src={art} name={nameOf('card', card)} caption={t(`card.${card}.rule`)} labels={{ enlarge: t('enlargeCard'), close: t('close') }} />
     </span>
   );

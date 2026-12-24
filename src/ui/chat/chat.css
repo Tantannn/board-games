@@ -1,0 +1,23 @@
+.ui-chat { position: fixed; bottom: 12px; left: 12px; z-index: 50; }
+.ui-chat-bar { display: flex; align-items: center; gap: 8px; }
+/* At the bottom-left of the screen the reaction palette has to open upwards and rightwards. */
+.ui-chat .ui-emote { margin-left: 0; }
+.ui-chat .ui-emote-palette { top: auto; bottom: calc(100% + 6px); left: 0; right: auto; width: max-content; }
+.ui-chat-preview { margin: 0 0 8px; max-width: min(260px, calc(100vw - 24px)); padding: 8px 12px; border-radius: 12px 12px 12px 2px; background: var(--c-panel); color: var(--c-text); border: 1px solid var(--c-accent); font-size: 0.9rem; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+/* Unread: the button turns accent-coloured and pulses until the chat is opened. */
+.ui-chat-lit { animation: ui-chat-glow 1.4s ease-in-out infinite; }
+@keyframes ui-chat-glow {
+  0%, 100% { box-shadow: 0 0 4px var(--c-accent); }
+  50% { box-shadow: 0 0 20px 6px var(--c-accent); }
+}
+@media (prefers-reduced-motion: reduce) { .ui-chat-lit { animation: none; box-shadow: 0 0 14px 3px var(--c-accent); } }
+.ui-chat-badge { margin-left: 8px; padding: 0 7px; border-radius: 999px; background: var(--c-bg); color: var(--c-accent); font-size: 0.8rem; }
+.ui-chat-panel { width: min(320px, calc(100vw - 24px)); display: flex; flex-direction: column; border-radius: 12px; background: var(--c-panel); color: var(--c-text); border: 1px solid var(--c-muted); box-shadow: 0 6px 18px color-mix(in srgb, var(--c-bg) 70%, transparent); }
+.ui-chat-head { display: flex; align-items: center; justify-content: space-between; padding: 4px 8px 4px 12px; }
+.ui-chat-head h2 { margin: 0; font-size: 0.95rem; }
+.ui-chat-list { list-style: none; margin: 0; padding: 4px 12px; height: min(240px, 40dvh); overflow-y: auto; overflow-wrap: anywhere; font-size: 0.9rem; }
+.ui-chat-list li { margin-bottom: 4px; }
+.ui-chat-mine strong { color: var(--c-accent); }
+.ui-chat-empty { color: var(--c-muted); }
+.ui-chat-form { display: flex; gap: 6px; padding: 8px; }
+.ui-chat-form input { flex: 1; min-width: 0; font: inherit; background: var(--c-bg); color: var(--c-text); border: 1px solid var(--c-muted); border-radius: 8px; padding: 6px 8px; }

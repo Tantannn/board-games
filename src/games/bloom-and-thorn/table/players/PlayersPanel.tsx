@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import type { SeatStatus } from '@/lib';
-import { AvatarZoom, ConfirmBar, SeatTag, useMark, type AvatarId } from '@/ui';
+import { AvatarZoom, ConfirmBar, EmoteBubble, SeatTag, useMark, type AvatarId } from '@/ui';
 import { gardenerArt, matArt } from '../../assets';
 import { canFlip, topDownIndex } from '../../rules/ruleLogic';
 import { t } from '../../messages';
@@ -55,6 +55,7 @@ export const PlayersPanel = ({ G, me, names, avatars, status, actor, moves }: Pl
               <strong className="bt-mat-name">
                 <Portrait seat={G.order.indexOf(id)} avatar={avatars[id] ?? 'propeller'} name={names[id] ?? id} />
                 {' '}{names[id] ?? id}{id === me ? ` ${t('you')}` : ''}
+                <EmoteBubble seat={id} />
                 <SeatTag status={status[id] ?? null} labels={{ quit: t('seat.quit'), offline: t('seat.offline') }} />
               </strong>
               <span className="bt-pips" aria-label={t('points', { n: g.points })}>{g.points > 0 ? '🌼' : '○'}</span>

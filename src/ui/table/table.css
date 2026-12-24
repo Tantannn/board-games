@@ -34,6 +34,11 @@
 .tb-wide-left { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
 .tb-wide-right { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
 
+@media (max-width: 1300px) {
+  .tb-main.tb-aside { grid-template-columns: minmax(0, 1fr); grid-auto-rows: max-content; overflow-y: auto; }
+  .tb-aside > .tb-col { overflow: visible; min-height: auto; }
+}
+
 @media (max-width: 800px) {
   .tb-main { grid-template-columns: minmax(0, 1fr); grid-auto-rows: max-content; overflow-y: auto; }
   .tb-col { overflow: visible; min-height: auto; }

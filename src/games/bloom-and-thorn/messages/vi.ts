@@ -113,7 +113,7 @@ export const vi = {
   "tour.4.title": "Người làm vườn và tấm thảm",
   "tour.4.body": "Mỗi người có một tấm thảm với chồng đĩa úp. Hãy để ý ai còn nhiều đĩa và ai cược liều.",
   "tour.5.title": "Việc cần làm lúc này",
-  "tour.5.body": "Bảng này cho biết bàn chơi đang chờ ai. Đến lượt bạn, hãy đặt đĩa, mở vòng cược, tố thêm hoặc bỏ lượt tại đây.",
+  "tour.5.body": "Bảng này cho biết bàn chơi đang chờ ai. Đến lượt bạn, hãy đặt đĩa, mở cược, tăng cược hoặc bỏ qua tại đây.",
   "tour.6.title": "Nhật ký",
   "tour.6.body": "Bên phải là nhật ký, sự kiện mới nhất nằm trên cùng. Xem lại để nhớ ai đã cược bao nhiêu.",
 } satisfies Record<keyof typeof en, string>;

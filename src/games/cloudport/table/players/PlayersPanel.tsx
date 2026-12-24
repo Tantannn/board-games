@@ -24,7 +24,7 @@ export const PlayersPanel = ({ G, me, names, avatars, status }: PlayersPanelProp
         {standingsOf(G, me).map((s, i) => (
           <li key={s.id} className={`cp-player tb-p${s.id} ${actor === s.id ? 'tb-active' : ''}`}>
             <span className="cp-rank" aria-hidden="true">{i === 0 ? STAT_ICON.leader : i + 1}</span>
-            <strong className="cp-pname tb-who"><AvatarZoom id={avatars[s.id] ?? 'propeller'} name={names[s.id] ?? s.id}
+            <strong className="cp-pname tb-who"><AvatarZoom seat={s.id} id={avatars[s.id] ?? 'propeller'} name={names[s.id] ?? s.id}
               labels={{ enlarge: t('enlargePawn'), close: t('close') }} /> {names[s.id] ?? s.id}{s.id === me ? ` ${t('you')}` : ''}<SeatTag status={status[s.id] ?? null} labels={{ quit: t('seat.quit'), offline: t('seat.offline') }} /></strong>
             <span className="cp-worth" title={s.netWorth === null ? t('netWorthSecret') : t('networth', { n: s.netWorth })}>
               {s.netWorth === null ? t('secret') : s.netWorth}

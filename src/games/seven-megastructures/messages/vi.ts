@@ -167,7 +167,7 @@ export const vi = {
   'tour.3.title': 'Kỷ nguyên và lượt',
   'tour.3.body': 'Ở đây là Kỷ nguyên, lượt hiện tại và số lượt còn lại. Biểu ngữ cho bạn biết khi nào đến lượt mình.',
   'tour.4.title': 'Bài trên tay',
-  'tour.4.body': 'Bấm vào một thẻ để chọn, rồi chọn xây module, xây giai đoạn Megastructure hoặc bỏ thẻ lấy 3 CR. Mọi người chọn bí mật rồi cùng lật.',
+  'tour.4.body': 'Bấm vào một thẻ để chọn, rồi chọn xây module, xây giai đoạn Megastructure hoặc bán thẻ lấy 3 CR. Mọi người chọn bí mật rồi cùng lật.',
   'tour.5.title': 'Khu vực của bạn',
   'tour.5.body': 'Các giai đoạn Megastructure và module bạn đã xây nằm ở đây. Hãy xây các giai đoạn theo thứ tự để lấy Prestige và thưởng.',
   'tour.6.title': 'Người chơi',

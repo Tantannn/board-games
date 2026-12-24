@@ -33,7 +33,7 @@ export const OpponentsRow = ({ G, me, names, avatars, status, actor, pick }: Opp
           {pickable && <Pressable className="sl-opp-hit" aria-pressed={chosen} aria-label={t('pickThem', { name: names[id] ?? id })} onClick={() => pick.onPick(id)} />}
           {chosen && <span className="sl-target-tag">{t('targeted')}</span>}
           <div className="sl-opp-id">
-            <AvatarZoom id={avatars[id] ?? 'propeller'} name={names[id] ?? id} labels={{ enlarge: t('enlargePawn'), close: t('close') }} />
+            <AvatarZoom seat={id} id={avatars[id] ?? 'propeller'} name={names[id] ?? id} labels={{ enlarge: t('enlargePawn'), close: t('close') }} />
             <div className="sl-opp-meta">
               <strong className="sl-opp-name">
                 {names[id] ?? id}

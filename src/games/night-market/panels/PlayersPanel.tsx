@@ -37,7 +37,7 @@ export const PlayersPanel = ({ G, me, names, avatars, presence, over, onTradeWit
           <li key={id} className={`nm-player nm-owner-${id} ${G.left.includes(id) ? 'nm-player-left' : ''}`}>
             <span className="nm-swatch" aria-hidden="true" />
             <span className="nm-player-name">
-              <AvatarZoom id={avatars[id] ?? 'propeller'} name={names[id] ?? id}
+              <AvatarZoom seat={id} id={avatars[id] ?? 'propeller'} name={names[id] ?? id}
  labels={{ enlarge: t('enlargePawn'), close: t('close') }} /> {names[id] ?? id} {id === me && <span className="nm-muted">{t('you')}</span>}
               {id === G.lead && <span className="nm-badge" title={t('lead')}>👑 {t('lead')}</span>}
               {builder === id && <span className="nm-badge">{G.stage === 'draw' ? '🎴' : '🏗️'} {G.stage === 'draw' ? t('drawTitle') : t('buildTurn')}</span>}

@@ -4,6 +4,7 @@ import type { CatalogEntry } from '@/games';
 import { displayNames } from '@/lib';
 import { Avatar, firstFreeAvatar, lostAvatarTie, seatAvatars, takenAvatars } from '@/ui';
 import { t } from '../../messages';
+import { HEARTBEAT_MS } from '../api/presence';
 import { CopyLink } from './CopyLink';
 import { RoomShell } from './RoomShell';
 import { SeatPips } from './SeatPips';
@@ -25,6 +26,7 @@ export const WaitingRoom = ({ lobby, entry, matchID, me, credentials, onExit, ch
   const state = useSeats(lobby, gameId, matchID);
 
   const players = state.status === 'ready' ? state.seats : null;
+  const loaded = players !== null;
 
   // Two people can pick the same pawn at the same moment; the lower seat keeps it, the other switches.
   useEffect(() => {
@@ -32,6 +34,22 @@ export const WaitingRoom = ({ lobby, entry, matchID, me, credentials, onExit, ch
     const avatar = firstFreeAvatar(takenAvatars(players, me));
     lobby.updatePlayer(gameId, matchID, { playerID: me, credentials, data: { avatar } }).catch(() => undefined);
   }, [players, me, credentials, lobby, gameId, matchID]);
+
+  const full = players !== null && isFull(players);
+  const myData = players?.find((p) => String(p.id) === me)?.data;
+  const myAvatar = typeof myData === 'object' && myData !== null && 'avatar' in myData ? myData.avatar : undefined;
+
+  // Heartbeat: the home page lists a room only while someone is still waiting in it.
+  useEffect(() => {
+    if (!loaded || full) return undefined;
+    const beat = () => {
+      lobby.updatePlayer(gameId, matchID, { playerID: me, credentials, data: { avatar: myAvatar, seenAt: Date.now() } })
+        .catch(() => undefined);
+    };
+    beat();
+    const timer = window.setInterval(beat, HEARTBEAT_MS);
+    return () => window.clearInterval(timer);
+  }, [loaded, full,myAvatar, me, credentials, lobby, gameId, matchID]);
 
   if (state.status === 'ready' && isFull(state.seats)) return children;
 

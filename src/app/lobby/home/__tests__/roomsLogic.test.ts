@@ -1,14 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import type { LobbyAPI } from 'boardgame.io';
 import { CODE_LENGTH, randomRoomCode } from '@/lib';
-import { openRooms, parseRoomCode, parseRoomGame } from '../roomsLogic';
+import { STALE_MS } from '../../api/presence';
+import { openRooms,parseRoomCode, parseRoomGame } from '../roomsLogic';
 
-const match = (matchID: string, names: (string | undefined)[], createdAt: number, over = false): LobbyAPI.Match => ({
+const NOW = 1_000_000;
+
+const match = (matchID: string, names: (string | undefined)[], createdAt: number, over = false, seenAt = NOW): LobbyAPI.Match => ({
   matchID,
   gameName: 'x',
   createdAt,
   updatedAt: createdAt,
-  players: names.map((name, id) => (name ? { id, name } : { id })),
+  players: names.map((name, id) => (name ? { id, name, data: { seenAt } } : { id })),
   ...(over ? { gameover: {} } : {}),
 });
 
@@ -19,9 +22,11 @@ describe('openRooms', () => {
       match('full', ['A', 'B'], 2),
       match('done', ['A', undefined], 3, true),
       match('new', [undefined, undefined, 'C'], 4),
-    ]);
+      match('left', ['A', undefined], 5, false, NOW - STALE_MS),
+      match('nobody', [undefined, undefined], 6),
+    ], NOW);
     expect(rooms.map((r) => r.matchID)).toEqual(['new', 'old']);
-    expect(rooms[0]).toEqual({ matchID: 'new', names: ['C'], total: 3 });
+    expect(rooms[0]).toEqual({ matchID: 'new', gameId: 'x', names: ['C'], total: 3 });
   });
 });
 

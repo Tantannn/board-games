@@ -213,7 +213,7 @@ export const vi = {
   'tour.4.title': "Bài trên tay",
   'tour.4.body': "Đây là các thẻ sector và vai trò bí mật của bạn. Nhấn vào một thẻ để chọn trước khi xây hoặc dùng kỹ năng.",
   'tour.5.title': "Hành động của bạn",
-  'tour.5.body': "Chọn vai trò, Gather, Construct và Ability hiện ở đây khi đến lượt bạn. Hãy làm theo bảng đang sáng.",
+  'tour.5.body': "Chọn vai trò, Thu thập, Xây dựng và Kỹ năng hiện ở đây khi đến lượt bạn. Hãy làm theo bảng đang sáng.",
   'tour.6.title': "Trạm và điểm số",
   'tour.6.body': "Trạm, Credits và điểm tạm tính của mọi người chơi. Nhấn vào tên để mở rộng trạm.",
   'tour.7.title': "Nhật ký ván chơi",

@@ -87,6 +87,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
         labels={{ rules: t('rules'), close: t('close'), mute: t('soundOn'), unmute: t('soundOff') }}
         rules={<RulesBody />}
         wide="left"
+        asideRight
         left={(
           <>
             <PlayersPanel G={G} me={me} names={names} avatars={avatars} status={status} actor={actor} moves={moves} />
