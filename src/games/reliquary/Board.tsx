@@ -69,7 +69,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
         left={(
           <>
             <AuctionPanel G={G} me={me} names={names} moves={moves} />
-            {G.cash[me] !== undefined && <HandPanel G={G} me={me} moves={moves} />}
+            {G.cash[me] !== undefined && <HandPanel key={`${G.stage.kind}-${G.myHand.length}`} G={G} me={me} moves={moves} />}
           </>
         )}
         right={(

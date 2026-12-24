@@ -47,6 +47,7 @@ src/games/                 one folder per game, flat catalog of peers
   reliquary/             auction and card-value game (3–5). cards.ts (deck), flow/, moves/, rules/, table/, view.ts
   seven-megastructures/  simultaneous card-draft game (3–7). data/ (cards.ts generated from the CSV, boards.ts: 7 megastructures, sides A/B), setup/ (room options), assets/ (78 card crops + 7 megastructure banners),
                            rules/ (quoteLogic = neighbor trade plans, scoreLogic), flow/ (turns, passing, conflict), moves/, table/{cards,play,players,sector,status} (UI), view.ts (hides hands)
+  bloom-and-thorn/       bluff-and-bid disc game (3–6; Skull-style rules, own names/art). constants.ts, flow/ (round end, penalties), moves/, rules/ruleLogic.ts, table/{discs,play,players,status} (UI), view.ts (hides face-down discs and hands)
 src/ui/                    design system: tokens (ui.css); controls/ (Button, IconButton, NumberStepper, Select, Pressable, SeatTag, LocaleToggle), dialogs/ (ConfirmDialog, ExitButton, InviteButton)
                            table/ (TableShell, LogList): shared game-table layout
 src/lib/                   generic, domain-free: i18n/ (createT, locale, displayNames), audio/ (chime, sfx), log, assertNever, seatStatus

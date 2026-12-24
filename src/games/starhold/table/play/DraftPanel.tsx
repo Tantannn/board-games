@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { byCallOrder, type RoleId } from '../../constants';
 import { roleBackSprite } from '../../assets';
 import { t } from '../../messages';
@@ -11,6 +12,25 @@ interface DraftPanelProps {
   readonly names: Readonly<Record<string, string>>;
   readonly moves: StarholdMoves;
 }
+
+// Click a role to mark it (click again to unmark); nothing happens until Confirm.
+const RolePicker = ({ pool, onConfirm }: { readonly pool: readonly RoleId[]; readonly onConfirm: (r: RoleId) => void }) => {
+  const [picked, setPicked] = useState<RoleId | null>(null);
+
+  return (
+    <>
+      <ul className="sh-roles">
+        {[...pool].sort(byCallOrder).map((r) => (
+          <li key={r}><RoleCard id={r} selected={picked === r} onClick={() => setPicked(picked === r ? null : r)} /></li>
+        ))}
+      </ul>
+      <div className="sh-confirm">
+        <Button size="lg" variant="primary" disabled={picked === null} onClick={() => picked !== null && onConfirm(picked)}>{t('confirm')}</Button>
+        <span className="sh-muted">{picked === null ? t('confirmPick') : t(`role.${picked}`)}</span>
+      </div>
+    </>
+  );
+};
 
 const roleList = (roles: readonly RoleId[]): string => roles.map((r) => t(`role.${r}`)).join(', ') || t('none');
 
@@ -28,11 +48,7 @@ export const DraftPanel = ({ G, me, names, moves }: DraftPanelProps) => {
         {picker === me ? (
           <>
             <p>{t(burning ? 'draft.burn' : 'draft.pick')}</p>
-            <ul className="sh-roles">
-              {[...pool].sort(byCallOrder).map((r) => (
-                <li key={r}><RoleCard id={r} onClick={() => choose(r)} /></li>
-              ))}
-            </ul>
+            <RolePicker key={`${step}-${burning}`} pool={pool} onConfirm={choose} />
           </>
         ) : (
           <>

@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Button } from '@/ui';
+import { Button, ConfirmBar, useMark } from '@/ui';
 import { aliveCount } from '../../rules/ruleLogic';
-import { t } from '../../messages';
+import { nameOf, t } from '../../messages';
 import type { CrownMoves, CrownView, Stage } from '../../types';
 import { RoleCard } from '../cards/RoleCard';
 
@@ -12,6 +12,8 @@ interface ChoiceProps {
 }
 
 export const LosePanel = ({ G, me, moves }: ChoiceProps) => {
+  const { mark, toggle, clear } = useMark<number>();
+
   const noble = G.nobles[me];
   if (!noble) return null;
   return (
@@ -21,8 +23,12 @@ export const LosePanel = ({ G, me, moves }: ChoiceProps) => {
       <div className="cd-hand">
         {noble.cards.map((c, i) => (c.revealed
           ? <RoleCard key={i} role={c.role} revealed />
-          : <RoleCard key={i} role={c.role} onClick={() => moves.lose(i)} />))}
+          : <RoleCard key={i} role={c.role} selected={mark === i} onClick={() => toggle(i)} />))}
       </div>
+      {mark !== null && (
+        <ConfirmBar text={nameOf('role', noble.cards[mark]?.role ?? 'duke')} confirmLabel={t('markConfirm')} cancelLabel={t('markCancel')}
+          onConfirm={() => { moves.lose(mark); clear(); }} onCancel={clear} />
+      )}
     </section>
   );
 };

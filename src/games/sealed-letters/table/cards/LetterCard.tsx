@@ -1,0 +1,49 @@
+import { CardZoom, Pressable } from '@/ui';
+import { cardArt, cardBack } from '../../assets';
+import { CARD_GLYPH, VALUE, type CardId } from '../../constants';
+import { nameOf, t } from '../../messages';
+
+interface LetterCardProps {
+  /** Null = a face-down card. */
+  readonly card: CardId | null;
+  readonly mini?: boolean;
+  readonly selected?: boolean;
+  /** 1-based badge, e.g. the order a Steward card goes under the deck. */
+  readonly badge?: number | undefined;
+  readonly disabled?: boolean;
+  readonly onClick?: (() => void) | undefined;
+}
+
+const Face = ({ card, mini }: { readonly card: CardId; readonly mini: boolean }) => {
+  const art = cardArt(card);
+  return (
+    <>
+      <span className="sl-value">{VALUE[card]}</span>
+      <span className={`sl-emblem ${art ? 'sl-emblem-art' : ''}`}>{art ? <img src={art} alt="" /> : <span aria-hidden="true">{CARD_GLYPH[card]}</span>}</span>
+      <strong className="sl-card-name">{nameOf('card', card)}</strong>
+      {!mini && <span className="sl-card-rule">{t(`card.${card}.rule`)}</span>}
+    </>
+  );
+};
+
+export const LetterCard = ({ card, mini = false, selected = false, badge, disabled = false, onClick }: LetterCardProps) => {
+  const back = cardBack();
+  const cls = `sl-card ${mini ? 'sl-card-mini' : ''} ${card === null ? 'sl-card-back' : `sl-c-${card}`}`;
+  const backFace = back
+    ? <img className="sl-back-art" src={back} alt={t('hidden')} />
+    : <span className="sl-back-mark" role="img" aria-label={t('hidden')}>💌</span>;
+  const body = card === null ? backFace : <Face card={card} mini={mini} />;
+  const tag = badge === undefined ? null : <span className="sl-order">{badge}</span>;
+  const art = card === null ? null : cardArt(card);
+  const face = onClick
+    ? <Pressable className={cls} aria-pressed={selected} disabled={disabled} onClick={onClick}>{body}{tag}</Pressable>
+    : <div className={cls}>{body}</div>;
+  if (card === null || art === null) return face;
+  return (
+    <span className={`sl-card-wrap ${mini ? 'sl-card-wrap-mini' : ''}`}>
+      {face}
+      {mini && <span className="sl-tip" role="tooltip"><strong>{VALUE[card]} · {nameOf('card', card)}</strong>{t(`card.${card}.rule`)}</span>}
+      <CardZoom src={art} name={nameOf('card', card)} caption={t(`card.${card}.rule`)} labels={{ enlarge: t('enlargeCard'), close: t('close') }} />
+    </span>
+  );
+};

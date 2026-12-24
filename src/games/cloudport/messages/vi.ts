@@ -1,6 +1,8 @@
 import type { en } from './en';
 
 export const vi = {
+  markConfirm: 'Xác nhận',
+  markCancel: 'Bỏ chọn',
   title: 'CLOUDPORT',
   blurb: 'Đấu giá chức Sky-Admiral (Manila), mua cổ phần hàng hóa, nạp hàng lên khinh khí cầu và đặt thủy thủ tại bến. Hàng cập bến sẽ làm tăng giá cổ phần.',
   run: 'Sky-Run {n}',

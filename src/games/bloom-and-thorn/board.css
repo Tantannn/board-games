@@ -1,0 +1,83 @@
+/* Bloom & Thorn: dusk garden, moss green, petal pink and gold leaf. Shell header/layout come from src/ui/table. */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Karla:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+.bt-root {
+  --c-bg: #0f1a14; --c-panel: #182a20; --c-text: #eaf3e4; --c-muted: #a9c3a2;
+  --c-accent: #f4a6c0; --c-stall: #223a2c;
+  --bt-moss: #4f8a4a; --bt-moss-dark: #2c5230; --bt-petal: #f4a6c0; --bt-petal-dark: #b9577d;
+  --bt-thorn: #6fbf5a; --bt-soil: #2a1d14; --bt-gold: #d8c07a; --bt-gold-dark: #8b7a3c;
+  --bt-cream: #f4ecd2; --bt-cream-2: #e2d6ac; --bt-ink: #1e2f21;
+  --bt-veil-top: #08100bb8; --bt-veil-bottom: #08100bd1;
+  --bt-display: 'Fraunces', Georgia, serif; --bt-body: 'Karla', 'Segoe UI', sans-serif;
+  font-family: var(--bt-body);
+  font-size: 1.05rem;
+  color: var(--c-text);
+  min-height: 100vh;
+  background-color: #0f1a14;
+  background-image: radial-gradient(ellipse at 50% 30%, #23402fcc 0%, #0f1a14f2 70%, #08100b 100%);
+  background-size: cover;
+  background-attachment: fixed;
+}
+.bt-root-art { background-image: linear-gradient(var(--bt-veil-top), var(--bt-veil-bottom)), var(--bt-table-art); }
+.bt-root h1, .bt-root h2, .bt-root h3, .bt-root .ui-btn, .bt-root .tb-banner { font-family: var(--bt-display); }
+.bt-root .tb-status { background: linear-gradient(180deg, #14261c, #0d1812); border-bottom: 2px solid var(--bt-gold-dark); box-shadow: 0 4px 16px #0009; }
+.bt-root .tb-title { color: var(--bt-petal); font-weight: 900; letter-spacing: 0.04em; text-shadow: 0 2px 10px #b9577d80; }
+.bt-root .tb-banner { background: #4f8a4a24; border: 1px solid var(--bt-moss); color: var(--c-text); font-weight: 700; font-size: 0.8rem; }
+.bt-root .tb-banner-me { background: var(--bt-petal); color: #2b1020; }
+.bt-root .tb-panel { background: linear-gradient(180deg, #172a20f2, #0e1913fa); border: 1.5px solid var(--bt-gold-dark); border-radius: 14px; box-shadow: 0 6px 18px #0009; }
+.bt-root .tb-panel h3 { color: var(--bt-gold); font-size: 0.95rem; }
+.bt-root .tb-log li { background: #e4f5de0f; border-left: 3px solid var(--bt-moss); border-radius: 6px; padding: 6px 9px; }
+.bt-root .tb-log li.tb-log-head { border-left-color: var(--bt-petal); color: var(--bt-petal); font-style: italic; }
+.bt-root .ui-btn { border: 1.5px solid var(--bt-gold-dark); border-radius: 999px; background: linear-gradient(180deg, #2f5a3a, #1c3a25); color: var(--c-text); font-weight: 700; box-shadow: 0 3px 8px #0007, inset 0 1px 0 #ffffff1f; }
+.bt-root .ui-btn:hover:not(:disabled) { border-color: var(--bt-gold); background: linear-gradient(180deg, #3b6d47, #24492f); }
+.bt-root .ui-btn-primary { background: linear-gradient(180deg, #f4a6c0, #b9577d); color: #2b1020; border-color: #ffd2e1; }
+.bt-root .ui-btn-primary:hover:not(:disabled) { background: linear-gradient(180deg, #ffbad0, #c4638a); }
+.bt-root .ui-dialog { border: 2px solid var(--bt-gold-dark); }
+
+/* Gardener mats: a framed flowerbed per player */
+.bt-mats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+.bt-mat { padding: 14px; border-radius: 16px; border: 2px solid var(--bt-gold-dark); background: linear-gradient(180deg, #1f3a2aeb, #0f1b14f5); box-shadow: inset 0 0 0 3px #0f1b14, inset 0 0 0 4px #4f8a4a66, 0 8px 22px #000a; transition: border-color 0.25s, box-shadow 0.25s, opacity 0.25s; }
+.bt-mat-on { border-color: var(--bt-petal); box-shadow: inset 0 0 0 3px #0f1b14, inset 0 0 0 4px #f4a6c066, 0 0 22px #f4a6c066, 0 8px 22px #000a; }
+.bt-mat-passed { opacity: 0.72; }
+.bt-mat-out { opacity: 0.4; filter: grayscale(0.7); }
+.bt-mat-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.bt-mat-name { display: inline-flex; align-items: center; gap: 8px; font-family: var(--bt-display); font-size: 1.05rem; }
+.bt-pips { font-size: 1.5rem; }
+.bt-stack { display: flex; flex-wrap: wrap; gap: 8px; min-height: 150px; align-content: center; align-items: center; justify-content: center; padding: 16px; border-radius: 12px; border: 1px solid #0006; background: var(--bt-soil) center / cover no-repeat; box-shadow: inset 0 0 24px #000a; }
+.bt-portrait { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid var(--bt-gold); background: #0d1a12; box-shadow: 0 3px 8px #0009; }
+.bt-empty { color: var(--bt-cream-2); font-style: italic; font-size: 0.9rem; text-shadow: 0 1px 4px #000; }
+.bt-mat-foot { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
+.bt-tag { padding: 1px 10px; border-radius: 999px; border: 1px solid var(--bt-moss); color: var(--c-muted); }
+.bt-tag-hot { border-color: var(--bt-petal); color: var(--bt-petal); font-weight: 700; }
+
+/* Discs: big enough to read the painted art */
+.bt-disc { display: inline-flex; align-items: center; justify-content: center; width: 68px; height: 68px; border-radius: 50%; font-size: 2rem; border: 2px solid transparent; box-shadow: 0 4px 10px #000b; padding: 0; color: inherit; transition: transform 0.15s; }
+.bt-disc-back { background: radial-gradient(circle at 35% 30%, #3f6b45, #1d3a25); border-color: var(--bt-gold-dark); color: #b7d9b0; }
+.bt-disc-mine { border-style: dashed; border-color: var(--bt-petal); }
+.bt-disc-bloom { background: radial-gradient(circle at 35% 30%, #ffd7e4, #e98bb0); border-color: var(--bt-petal-dark); }
+.bt-disc-thorn { background: radial-gradient(circle at 35% 30%, #c7efb7, #4f9a3e); border-color: #2f6b25; }
+.bt-disc-art { overflow: hidden; background: #0d1a12; font-size: 0; }
+.bt-disc-img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 50%; }
+.bt-disc-hit { cursor: pointer; outline: 3px solid var(--bt-petal); outline-offset: 3px; animation: bt-pulse 1.2s ease-in-out infinite; }
+.bt-disc-hit:hover, .bt-disc-hit:focus-visible { transform: scale(1.1); }
+@keyframes bt-pulse { 50% { outline-offset: 6px; } }
+@media (prefers-reduced-motion: reduce) { .bt-disc-hit { animation: none; } }
+
+/* Notice board: cream when it is your move, dark otherwise */
+.bt-banner { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 96px; padding: 16px 22px; text-align: center; border-radius: 14px; border: 2px solid var(--bt-gold-dark); background: linear-gradient(180deg, #172a20, #0f1b14); box-shadow: 0 6px 20px #0008; }
+.bt-banner-me { background: linear-gradient(180deg, var(--bt-cream), var(--bt-cream-2)); color: var(--bt-ink); border-color: var(--bt-gold); box-shadow: 0 0 22px #f4a6c04d, 0 6px 20px #0008, inset 0 0 24px #8b7a3c40; }
+.bt-banner h2 { margin: 0; font-size: 1.15rem; color: var(--bt-petal); }
+.bt-banner-me h2 { color: #8a2f55; font-weight: 900; }
+.bt-banner p { margin: 0; max-width: 560px; }
+.bt-bid { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; }
+.bt-banner-me .ui-stepper-label, .bt-banner-me .ui-stepper-suffix { color: var(--bt-ink); }
+
+/* Your hand */
+.bt-hand { padding: 16px; border-radius: 16px; border: 2px solid var(--bt-gold-dark); background: linear-gradient(180deg, #1c3326f2, #0f1a14fa); box-shadow: 0 8px 22px #000a; }
+.bt-hand-on { border-color: var(--bt-petal); box-shadow: 0 0 22px #f4a6c04d, 0 8px 22px #000a; }
+.bt-hand h3 { margin: 0 0 12px; color: var(--bt-gold); font-size: 1rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.bt-hand .bt-disc { width: 92px; height: 92px; }
+.bt-hand-row { display: flex; gap: 28px; flex-wrap: wrap; align-items: center; }
+.bt-hand-group { display: inline-flex; align-items: center; gap: 10px; }
+.bt-hand-group b { font-family: var(--bt-display); font-size: 1.4rem; color: var(--bt-cream); }
+.bt-disc-marked { outline: 3px solid #f4d86e; outline-offset: 3px; transform: translateY(-6px); }

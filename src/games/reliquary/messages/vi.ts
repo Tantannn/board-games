@@ -1,6 +1,8 @@
 import type { en } from './en';
 
 export const vi = {
+  markConfirm: 'Xác nhận',
+  markCancel: 'Bỏ chọn',
   title: 'RELIQUARY',
   blurb: 'Đấu giá Artifacts (kiểu Modern Art) từ năm xưởng đối thủ với năm kiểu đấu giá khác nhau. Mỗi Conclave trả điểm danh vọng (prestige) cho các xưởng bạn sưu tầm nhiều nhất.',
   conclave: 'Conclave {n}/4',

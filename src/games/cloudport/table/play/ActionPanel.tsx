@@ -4,7 +4,27 @@ import { mustPlace, openSlot } from '../../rules/placeLogic';
 import type { CloudportMoves, CloudportView, Stage } from '../../types';
 import { AuctionForm, BuyForm, LoadForm } from './AdmiralForms';
 import { NavigateForm } from './NavigateForm';
-import { Button } from '@/ui';
+import { Button, ConfirmBar, useMark } from '@/ui';
+
+interface Option { readonly key: string; readonly label: string; readonly run: () => void }
+
+/** Several one-click choices become mark-then-Confirm: click marks, click again unmarks. */
+const Choices = ({ options }: { readonly options: readonly Option[] }) => {
+  const { mark, toggle, clear } = useMark<string>();
+
+  const chosen = options.find((o) => o.key === mark);
+  return (
+    <div className="tb-row">
+      {options.map((o) => (
+        <Button key={o.key} variant={mark === o.key ? 'primary' : 'secondary'} aria-pressed={mark === o.key} onClick={() => toggle(o.key)}>{o.label}</Button>
+      ))}
+      {chosen && (
+        <ConfirmBar text={chosen.label} confirmLabel={t('markConfirm')} cancelLabel={t('markCancel')}
+          onConfirm={() => { chosen.run(); clear(); }} onCancel={clear} />
+      )}
+    </div>
+  );
+};
 
 interface ActionPanelProps {
   readonly G: CloudportView;
@@ -51,12 +71,12 @@ const MyAction = ({ G, me, moves, cash, stage }: ActionPanelProps & { readonly s
       return (
         <>
           <h3>{t('boardTitle')}</h3>
-          <div className="tb-row">
-            {G.ships.map((ship, i) => ship.space === GATE && openSlot(ship) !== null && (
-              <Button key={ship.cargo} variant="primary" onClick={() => moves.boardShip(i)}>{t(`cargo.${ship.cargo}`)}</Button>
-            ))}
-            <Button onClick={() => moves.boardShip(null)}>{t('stay')}</Button>
-          </div>
+          <Choices key="board" options={[
+            ...G.ships.flatMap((ship, i) => (ship.space === GATE && openSlot(ship) !== null
+              ? [{ key: `ship${i}`, label: t(`cargo.${ship.cargo}`), run: () => moves.boardShip(i) }]
+              : [])),
+            { key: 'stay', label: t('stay'), run: () => moves.boardShip(null) },
+          ]} />
         </>
       );
     case 'navigate':
@@ -65,12 +85,12 @@ const MyAction = ({ G, me, moves, cash, stage }: ActionPanelProps & { readonly s
       return (
         <>
           <h3>{t('plunderTitle')}</h3>
-          {G.ships.map((ship, i) => ship.status === 'sailing' && ship.space === GATE && (
-            <div key={ship.cargo} className="tb-row">
-              <Button onClick={() => moves.plunder(i, 'dock')}>{t('toDock', { cargo: t(`cargo.${ship.cargo}`) })}</Button>
-              <Button onClick={() => moves.plunder(i, 'hangar')}>{t('toHangar', { cargo: t(`cargo.${ship.cargo}`) })}</Button>
-            </div>
-          ))}
+          <Choices key="plunder" options={G.ships.flatMap((ship, i) => (ship.status === 'sailing' && ship.space === GATE
+            ? [
+              { key: `${i}dock`, label: t('toDock', { cargo: t(`cargo.${ship.cargo}`) }), run: () => moves.plunder(i, 'dock') },
+              { key: `${i}hangar`, label: t('toHangar', { cargo: t(`cargo.${ship.cargo}`) }), run: () => moves.plunder(i, 'hangar') },
+            ]
+            : []))} />
         </>
       );
   }

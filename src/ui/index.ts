@@ -10,6 +10,8 @@ export { ConfirmDialog } from './dialogs/ConfirmDialog';
 export { CardZoom } from './dialogs/CardZoom';
 export type { ButtonProps } from './controls/Button';
 export { IconButton } from './controls/IconButton';
+export { ConfirmBar } from './controls/ConfirmBar';
+export { useMark } from './controls/useMark';
 export { NumberStepper } from './controls/NumberStepper';
 export { Pressable } from './controls/Pressable';
 export { Select } from './controls/Select';

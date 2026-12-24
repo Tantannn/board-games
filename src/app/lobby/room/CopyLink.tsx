@@ -9,11 +9,10 @@ const RESET_MS = 2000;
 interface CopyButtonProps {
   readonly text: string;
   readonly label: 'copyLink' | 'copyCode';
-  readonly size?: 'sm' | 'md';
 }
 
 // One copy action with its own "Copied!" feedback and failure message.
-const CopyButton = ({ text, label, size = 'md' }: CopyButtonProps) => {
+const CopyButton = ({ text, label }: CopyButtonProps) => {
   const [state, setState] = useState<CopyState>('idle');
 
   useEffect(() => {
@@ -34,23 +33,30 @@ const CopyButton = ({ text, label, size = 'md' }: CopyButtonProps) => {
 
   return (
     <>
-      <Button size={size} onClick={() => void copy()}>
+      <Button className={state === 'copied' ? 'rm-copy rm-copied' : 'rm-copy'} onClick={() => void copy()}>
         <span aria-live="polite">{t(state === 'copied' ? 'copied' : label)}</span>
       </Button>
-      {state === 'failed' && <p role="alert" className="lobby-error">{t('copyFailed')}</p>}
+      {state === 'failed' && <p role="alert" className="lobby-error rm-copy-error">{t('copyFailed')}</p>}
     </>
   );
 };
 
+/** The room code and the link to send to friends. */
 export const CopyLink = ({ url, code }: { readonly url: string; readonly code: string }) => (
-  <div className="lobby-field">
-    <p className="lobby-room-code">
-      {t('roomCode')} <strong>{code}</strong> <CopyButton text={code} label="copyCode" size="sm" />
-    </p>
-    <label htmlFor="invite-link">{t('shareLink')}</label>
-    <div className="lobby-row">
-      <input id="invite-link" className="lobby-input" readOnly value={url} onFocus={(e) => e.target.select()} />
-      <CopyButton text={url} label="copyLink" />
+  <div className="rm-invite">
+    <div className="rm-code-box">
+      <div>
+        <span className="rm-eyebrow">{t('roomCodeLabel')}</span>
+        <strong className="rm-code">{code}</strong>
+      </div>
+      <CopyButton text={code} label="copyCode" />
+    </div>
+    <div className="rm-field">
+      <label htmlFor="invite-link" className="rm-label">{t('shareLink')}</label>
+      <div className="rm-link">
+        <input id="invite-link" className="rm-link-input" readOnly value={url} onFocus={(e) => e.target.select()} />
+        <CopyButton text={url} label="copyLink" />
+      </div>
     </div>
   </div>
 );

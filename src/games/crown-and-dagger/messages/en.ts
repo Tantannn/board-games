@@ -1,4 +1,6 @@
 export const en = {
+  markConfirm: 'Confirm',
+  markCancel: 'Unmark',
   title: 'CROWN & DAGGER',
   subtitle: 'Deception, bluffing and royal intrigue',
   blurb: 'Medieval bluffing game for 2-6. Claim roles you may not hold, challenge liars, and be the last House with influence left. 10-15 minutes.',

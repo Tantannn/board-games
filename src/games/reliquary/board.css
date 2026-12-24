@@ -99,3 +99,5 @@
 .rq-live-parts { grid-area: parts; display: flex; flex-wrap: wrap; gap: 4px; }
 .rq-part { font-size: 0.85rem; padding: 0 8px; border-radius: 999px; border: 1px solid var(--rq-silver-dim); background: #00000040; }
 .rq-preview { margin: 0; padding: 5px 10px; border-radius: 8px; font-size: 1rem; background: #f0b34a1a; border-left: 4px solid var(--rq-candle); }
+
+.rq-marked { outline: 3px solid #f4d86e; outline-offset: 3px; transform: translateY(-6px); }

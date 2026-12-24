@@ -9,6 +9,10 @@ import { Reliquary } from './reliquary';
 import { SevenMegastructures } from './seven-megastructures';
 import { Embergate } from './embergate';
 import { CrownAndDagger } from './crown-and-dagger';
+import { SealedLetters } from './sealed-letters';
+import { BloomAndThorn } from './bloom-and-thorn';
+import { Board as BloomBoard, t as bloomT } from './bloom-and-thorn/client';
+import { Board as SealedBoard, DEFAULT_SETUP as SEALED_SETUP, EditionForm as SealedForm, t as sealedT } from './sealed-letters/client';
 import { Board as CrownBoard, t as crownT } from './crown-and-dagger/client';
 import { Board as EmbergateBoard, t as embergateT } from './embergate/client';
 import {
@@ -121,6 +125,26 @@ export const CATALOG: readonly CatalogEntry[] = [
     game: CrownAndDagger as Game,
     board: CrownBoard as ComponentType<BoardProps>,
     minPlayers: 2,
+    maxPlayers: 6,
+  },
+  {
+    id: 'sealed-letters',
+    title: sealedT('title'),
+    description: sealedT('blurb'),
+    game: SealedLetters as Game,
+    board: SealedBoard as ComponentType<BoardProps>,
+    minPlayers: 2,
+    maxPlayers: 6,
+    setupForm: SealedForm,
+    defaultSetupData: SEALED_SETUP,
+  },
+  {
+    id: 'bloom-and-thorn',
+    title: bloomT('title'),
+    description: bloomT('blurb'),
+    game: BloomAndThorn as Game,
+    board: BloomBoard as ComponentType<BoardProps>,
+    minPlayers: 3,
     maxPlayers: 6,
   },
 ];

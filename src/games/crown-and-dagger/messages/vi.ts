@@ -1,6 +1,8 @@
 import type { en } from './en';
 
 export const vi: Record<keyof typeof en, string> = {
+  markConfirm: 'Xác nhận',
+  markCancel: 'Bỏ chọn',
   title: 'VƯƠNG MIỆN & DAO GĂM',
   subtitle: 'Lừa dối, nói dối và mưu đồ cung đình',
   blurb: 'Trò chơi nói dối thời trung cổ cho 2-6 người. Tuyên bố vai trò bạn không có, thách thức kẻ nói dối, và trở thành Gia tộc cuối cùng còn ảnh hưởng. 10-15 phút.',

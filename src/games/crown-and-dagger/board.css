@@ -118,3 +118,11 @@ button.cd-card[aria-pressed='true'] { outline: 3px solid var(--cd-crimson); outl
 
 .cd-r-duke { --cd-role: #6e1419; } .cd-r-assassin { --cd-role: #231710; } .cd-r-knight { --cd-role: #274c77; }
 .cd-r-envoy { --cd-role: #2d6a4f; } .cd-r-queen { --cd-role: #85601d; }
+
+/* With painted art the seal becomes a framed portrait filling the card width. */
+.cd-card:not(.cd-card-mini):has(.cd-seal-art) { width: 176px; }
+.cd-seal-art { width: 100%; height: auto; aspect-ratio: 1; margin: 0 0 6px; border-radius: 8px; }
+.cd-card-mini .cd-seal-art { width: 100%; height: auto; border-radius: 5px; margin: 0 0 2px; }
+.cd-card-mini:has(.cd-seal-art) { width: 88px; min-height: 124px; }
+.cd-card-back:has(.cd-back-art) { padding: 0; aspect-ratio: 2 / 3; min-height: 0; overflow: hidden; }
+.cd-card-back:not(.cd-card-mini):has(.cd-back-art) { width: 148px; }

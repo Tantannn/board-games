@@ -1,3 +1,4 @@
+import { ConfirmBar, useMark } from '@/ui';
 import { CARDS } from '../../rules/cards';
 import { t } from '../../messages';
 import type { ReliquaryMoves, ReliquaryView } from '../../types';
@@ -19,16 +20,27 @@ const pickFor = ({ G, me, moves }: HandPanelProps, card: number, index: number):
 };
 
 export const HandPanel = (props: HandPanelProps) => {
+  const { mark, toggle, clear } = useMark<number>();
+
   // Grouped by Workshop for reading; moves still use the card's index in the real hand.
   const cards = props.G.myHand.map((card, index) => ({ card, index })).sort((a, b) => a.card - b.card);
+  const chosen = cards.find((c) => c.index === mark);
+  const confirm = chosen === undefined ? null : pickFor(props, chosen.card, chosen.index);
 
   return (
     <section className="tb-panel">
       <h3>{t('hand')}</h3>
       {cards.length === 0 && <p className="tb-muted">{t('emptyHand')}</p>}
       <div className="tb-row">
-        {cards.map(({ card, index }) => <ArtifactCard key={card} card={card} onPick={pickFor(props, card, index)} />)}
+        {cards.map(({ card, index }) => (
+          <ArtifactCard key={card} card={card} marked={mark === index}
+            onPick={pickFor(props, card, index) === null ? null : () => toggle(index)} />
+        ))}
       </div>
+      {chosen !== undefined && confirm !== null && (
+        <ConfirmBar text={CARDS[chosen.card]?.name ?? ''} confirmLabel={t('markConfirm')} cancelLabel={t('markCancel')}
+          onConfirm={() => { confirm(); clear(); }} onCancel={clear} />
+      )}
     </section>
   );
 };

@@ -7,9 +7,11 @@ interface ArtifactCardProps {
   readonly card: number;
   /** Null shows the card without making it clickable. */
   readonly onPick: (() => void) | null;
+  /** Marked, waiting for Confirm. */
+  readonly marked?: boolean;
 }
 
-export const ArtifactCard = ({ card, onPick }: ArtifactCardProps) => {
+export const ArtifactCard = ({ card, onPick, marked = false }: ArtifactCardProps) => {
   const def = CARDS[card];
 
   if (!def) return null;
@@ -29,7 +31,7 @@ export const ArtifactCard = ({ card, onPick }: ArtifactCardProps) => {
 
   return (
     <span className="rq-card-wrap">
-      <Pressable className={`${className} rq-pickable`} onClick={onPick}>{body}</Pressable>
+      <Pressable className={`${className} rq-pickable ${marked ? 'rq-marked' : ''}`} aria-pressed={marked} onClick={onPick}>{body}</Pressable>
       <CardZoom src={artifactSprite(card)} name={def.name} caption={t(`auction.${def.auction}`)} labels={{ enlarge: t('enlargeImage'), close: t('close') }} />
     </span>
   );

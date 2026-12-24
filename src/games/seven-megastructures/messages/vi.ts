@@ -1,6 +1,8 @@
 import type { en } from './en';
 
 export const vi = {
+  markConfirm: 'Xác nhận',
+  markCancel: 'Bỏ chọn',
   title: '7 MEGASTRUCTURES',
   blurb: 'Dẫn dắt một phe đối thủ qua ba Kỷ nguyên. Chọn module, giao thương với hàng xóm và xây một Megastructure đồ sộ. Nhiều Prestige nhất thắng.',
   epochTurn: 'Kỷ nguyên {epoch} · Lượt {turn}',

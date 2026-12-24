@@ -1,4 +1,6 @@
 export const en = {
+  markConfirm: 'Confirm',
+  markCancel: 'Unmark',
   title: 'CLOUDPORT',
   blurb: 'Bid for the Sky-Admiral (Manila), buy shares in cargo, load airships and place crew at the docks. Cargo that arrives raises its share price.',
   run: 'Sky-Run {n}',

@@ -1,4 +1,6 @@
 export const en = {
+  markConfirm: 'Confirm',
+  markCancel: 'Unmark',
   title: 'RELIQUARY',
   blurb: 'Auction Artifacts (Modern Art) from five rival workshops with five different auction types. Each Conclave pays prestige to the workshops you collected most.',
   conclave: 'Conclave {n}/4',

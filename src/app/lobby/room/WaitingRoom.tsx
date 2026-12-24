@@ -1,15 +1,17 @@
 import { useEffect, type ReactNode } from 'react';
 import type { LobbyClient } from 'boardgame.io/client';
+import type { CatalogEntry } from '@/games';
 import { displayNames } from '@/lib';
+import { Avatar, firstFreeAvatar, lostAvatarTie, seatAvatars, takenAvatars } from '@/ui';
 import { t } from '../../messages';
 import { CopyLink } from './CopyLink';
+import { RoomShell } from './RoomShell';
+import { SeatPips } from './SeatPips';
 import { isFull, useSeats } from './useSeats';
-import { Avatar, Button, firstFreeAvatar, lostAvatarTie, seatAvatars, takenAvatars } from '@/ui';
 
 interface WaitingRoomProps {
   readonly lobby: LobbyClient;
-  readonly gameId: string;
-  readonly title: string;
+  readonly entry: CatalogEntry;
   readonly matchID: string;
   readonly me: string;
   readonly credentials: string;
@@ -18,7 +20,8 @@ interface WaitingRoomProps {
   readonly children: ReactNode;
 }
 
-export const WaitingRoom = ({ lobby, gameId, title, matchID, me, credentials, onExit, children }: WaitingRoomProps) => {
+export const WaitingRoom = ({ lobby, entry, matchID, me, credentials, onExit, children }: WaitingRoomProps) => {
+  const gameId = entry.id;
   const state = useSeats(lobby, gameId, matchID);
 
   const players = state.status === 'ready' ? state.seats : null;
@@ -36,30 +39,45 @@ export const WaitingRoom = ({ lobby, gameId, title, matchID, me, credentials, on
   const ids = seats.map((s) => String(s.id));
   const names = displayNames(ids, seats);
   const avatars = seatAvatars(ids, seats);
+  const seated = seats.filter((s) => s.name).length;
 
   return (
-    <main className="lobby-root">
-      <h1 className="lobby-title">{title}</h1>
-      <section className="lobby-panel">
-        <div><Button size="sm" onClick={onExit}>{t('back')}</Button></div>
-        {state.status === 'loading' && <p className="lobby-muted">{t('loadingRoom')}</p>}
-        {state.status === 'error' && <p role="alert" className="lobby-error">{t('roomMissing')}</p>}
-        {state.status === 'ready' && (
-          <>
-            <p role="status">{t('waitingFor', { n: seats.filter((s) => s.name).length, total: seats.length })}</p>
-            <ul className="lobby-seats">
-              {seats.map((s) => (
-                <li key={s.id} className={s.name ? 'lobby-seat' : 'lobby-seat lobby-muted'}>
-                  {s.name && avatars[String(s.id)] && <Avatar id={avatars[String(s.id)] ?? 'propeller'} />}{' '}
-                  {s.name ? names[String(s.id)] : t('emptySeat')}
-                  {String(s.id) === me ? ` ${t('you')}` : ''}
-                </li>
-              ))}
-            </ul>
-            <CopyLink url={window.location.href} code={matchID} />
-          </>
-        )}
-      </section>
-    </main>
+    <RoomShell entry={entry} onExit={onExit}>
+      <main className="rm-grid">
+        <section className="rm-panel" aria-label={t('roomCodeLabel')}>
+          <CopyLink url={window.location.href} code={matchID} />
+        </section>
+        <section className="rm-panel" aria-label={t('seatsTitle')}>
+          {state.status === 'loading' && <p className="lobby-muted">{t('loadingRoom')}</p>}
+          {state.status === 'error' && <p role="alert" className="lobby-error">{t('roomMissing')}</p>}
+          {state.status === 'ready' && (
+            <>
+              <div className="rm-preview-head">
+                <h2 className="rm-heading">{t('waitingTitle')}</h2>
+                <span className="rm-badge"><span className="rm-dot" />{t('seatedIn', { code: matchID })}</span>
+              </div>
+              <p role="status" className="rm-sub">{t('waitingFor', { n: seated, total: seats.length })}</p>
+              <ul className="rm-seats">
+                {seats.map((s) => {
+                  const id = String(s.id);
+                  return (
+                    <li key={s.id} className={s.name ? 'rm-seat' : 'rm-seat rm-seat-empty'}>
+                      <span className="rm-seat-pawn">{s.name && avatars[id] ? <Avatar id={avatars[id] ?? 'propeller'} /> : null}</span>
+                      <span className="rm-seat-name">
+                        {s.name ? names[id] : t('emptySeat')}{id === me ? ` ${t('you')}` : ''}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+              <div className="rm-seatbar">
+                <span>{t('roomSeats', { taken: seated, total: seats.length })}</span>
+                <SeatPips filled={seated} total={seats.length} />
+              </div>
+            </>
+          )}
+        </section>
+      </main>
+    </RoomShell>
   );
 };

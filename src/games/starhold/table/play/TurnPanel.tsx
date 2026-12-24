@@ -1,4 +1,5 @@
-import { GATHER_CREDITS, GATHER_SCAN, INCOME_TYPE, MINE_BONUS, ROLE, SCANNER_SCAN, slotOf, type RoleId } from '../../constants';
+import { useState } from 'react';
+import { GATHER_CREDITS, GATHER_SCAN, INCOME_TYPE, MINE_BONUS, ROLE, SCANNER_SCAN, slotOf, type RoleId, type SectorId } from '../../constants';
 import { t } from '../../messages';
 import { hasSector, incomeCount } from '../../sectors/sectorLogic';
 import type { StarholdMoves, StarholdView, TurnState } from '../../types';
@@ -19,6 +20,22 @@ interface TurnPanelProps {
   readonly onSpent: () => void;
 }
 
+// Click a card to mark it (click again to unmark); Confirm keeps it.
+const KeepOne = ({ pending, onKeep }: { readonly pending: readonly SectorId[]; readonly onKeep: (i: number) => void }) => {
+  const [picked, setPicked] = useState<number | null>(null);
+
+  return (
+    <>
+      <div className="sh-cards">
+        {pending.map((c, i) => <SectorCard key={`${c}-${i}`} id={c} selected={picked === i} onClick={() => setPicked(picked === i ? null : i)} />)}
+      </div>
+      <div className="sh-confirm">
+        <Button size="lg" variant="primary" disabled={picked === null} onClick={() => picked !== null && onKeep(picked)}>{t('confirm')}</Button>
+      </div>
+    </>
+  );
+};
+
 // The acting player's controls, in the order of a turn: gather, construct, ability.
 export const TurnPanel = ({ G, me, call, turn, names, selected, stationPick, moves, onSpent }: TurnPanelProps) => {
   const player = G.players[me];
@@ -31,9 +48,7 @@ export const TurnPanel = ({ G, me, call, turn, names, selected, stationPick, mov
     return (
       <section className="sh-panel sh-active">
         <p>{t('keepOne')}</p>
-        <div className="sh-cards">
-          {turn.pending.map((c, i) => <SectorCard key={`${c}-${i}`} id={c} onClick={() => moves.keepCard(i)} />)}
-        </div>
+        <KeepOne pending={turn.pending} onKeep={(i) => moves.keepCard(i)} />
       </section>
     );
   }
