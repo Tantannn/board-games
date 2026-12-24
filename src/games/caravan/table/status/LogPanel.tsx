@@ -35,7 +35,7 @@ export const LogPanel = ({ log, names }: LogPanelProps) => {
   const seasons = groupLog(log).reverse();
 
   return (
-    <section className="cv-panel">
+    <section className="cv-panel" data-tour="log">
       <div className="cv-market-head">
         <h3>{t('log')}</h3>
         <label className="cv-muted">

@@ -27,7 +27,7 @@ const revealedRole = (G: StarholdView, id: string): string =>
 
 export const PlayersPanel = ({ G, me, names, avatars, status, scores, renderSectorAction }: PlayersPanelProps) => (
   <Collapsible title={t('players')} className="sh-panel">
-    <ul className="sh-players">
+    <ul className="sh-players" data-tour="players">
       {Object.entries(G.players).map(([id, p]) => {
         const turnStage = G.stage.kind === 'turn' && G.stage.actor === id ? G.stage : null;
         const actor = turnStage !== null;

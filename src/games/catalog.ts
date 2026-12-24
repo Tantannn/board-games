@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react';
 import type { Game } from 'boardgame.io';
 import type { BoardProps } from 'boardgame.io/react';
+import type { TourStep, TutorialSlide } from '@/ui';
 import { NightMarket } from './night-market';
 import { Starhold } from './starhold';
 import { Caravan } from './caravan';
@@ -11,22 +12,19 @@ import { Embergate } from './embergate';
 import { CrownAndDagger } from './crown-and-dagger';
 import { SealedLetters } from './sealed-letters';
 import { BloomAndThorn } from './bloom-and-thorn';
-import { Board as BloomBoard, t as bloomT } from './bloom-and-thorn/client';
-import { Board as SealedBoard, DEFAULT_SETUP as SEALED_SETUP, EditionForm as SealedForm, t as sealedT } from './sealed-letters/client';
-import { Board as CrownBoard, t as crownT } from './crown-and-dagger/client';
-import { Board as EmbergateBoard, t as embergateT } from './embergate/client';
+import { Board as BloomBoard, t as bloomT, TOUR as BloomTour, TUTORIAL as BloomTutorial, previewArt as BloomPreview, } from './bloom-and-thorn/client';
+import { Board as SealedBoard, DEFAULT_SETUP as SEALED_SETUP, EditionForm as SealedForm, t as sealedT, TOUR as SealedTour, TUTORIAL as SealedTutorial, previewArt as SealedPreview, } from './sealed-letters/client';
+import { Board as CrownBoard, t as crownT, TOUR as CrownTour, TUTORIAL as CrownTutorial, previewArt as CrownPreview, } from './crown-and-dagger/client';
+import { Board as EmbergateBoard, t as embergateT, TOUR as EmbergateTour, TUTORIAL as EmbergateTutorial, previewArt as EmbergatePreview, } from './embergate/client';
 import {
-  Board as MegaBoard, DEFAULT_SETUP as MEGA_SETUP, RoomOptionsForm as MegaOptionsForm, t as megaT,
-} from './seven-megastructures/client';
-import { Board as ReliquaryBoard, t as reliquaryT } from './reliquary/client';
-import { Board as CloudportBoard, t as cloudportT } from './cloudport/client';
-import { Board as CaravanBoard, t as caravanT } from './caravan/client';
+  Board as MegaBoard, DEFAULT_SETUP as MEGA_SETUP, RoomOptionsForm as MegaOptionsForm, t as megaT, TOUR as MegaTour, TUTORIAL as MegaTutorial, previewArt as MegaPreview, } from './seven-megastructures/client';
+import { Board as ReliquaryBoard, t as reliquaryT, TOUR as ReliquaryTour, TUTORIAL as ReliquaryTutorial, previewArt as ReliquaryPreview, } from './reliquary/client';
+import { Board as CloudportBoard, t as cloudportT, TOUR as CloudportTour, TUTORIAL as CloudportTutorial, previewArt as CloudportPreview, } from './cloudport/client';
+import { Board as CaravanBoard, t as caravanT, TOUR as CaravanTour, TUTORIAL as CaravanTutorial, previewArt as CaravanPreview, } from './caravan/client';
 import {
-  Board as StarholdBoard, DEFAULT_ROOM_OPTIONS as STARHOLD_OPTIONS, RoomOptionsForm as StarholdOptionsForm, t as starholdT,
-} from './starhold/client';
+  Board as StarholdBoard, DEFAULT_ROOM_OPTIONS as STARHOLD_OPTIONS, RoomOptionsForm as StarholdOptionsForm, t as starholdT, TOUR as StarholdTour, TUTORIAL as StarholdTutorial, previewArt as StarholdPreview, } from './starhold/client';
 import {
-  Board as NightMarketBoard, DEFAULT_TIMER, t as nightMarketT, TimerSetupForm,
-} from './night-market/client';
+  Board as NightMarketBoard, DEFAULT_TIMER, t as nightMarketT, TimerSetupForm, TOUR as NightMarketTour, TUTORIAL as NightMarketTutorial, previewArt as NightMarketPreview, } from './night-market/client';
 
 export interface SetupFormProps {
   readonly value: unknown;
@@ -45,12 +43,21 @@ export interface CatalogEntry {
   /** Optional room options; the game parses setupData itself. */
   setupForm?: ComponentType<SetupFormProps>;
   defaultSetupData?: unknown;
+  /** "How to play" slides; the game shows no tutorial button when absent. */
+  tutorial?: readonly TutorialSlide[];
+  /** In-game tour: steps point at elements tagged `data-tour`. */
+  tour?: readonly TourStep[];
+  /** Picture of the table for the lobby panel. */
+  preview?: string | null;
 }
 
 // Client list: add each new game's logic + board here.
 export const CATALOG: readonly CatalogEntry[] = [
   {
     id: 'night-market',
+    tutorial: NightMarketTutorial,
+    tour: NightMarketTour,
+    preview: NightMarketPreview(),
     title: nightMarketT('title'),
     description: nightMarketT('blurb'),
     game: NightMarket as Game,
@@ -62,6 +69,9 @@ export const CATALOG: readonly CatalogEntry[] = [
   },
   {
     id: 'starhold',
+    tutorial: StarholdTutorial,
+    tour: StarholdTour,
+    preview: StarholdPreview(),
     title: starholdT('title'),
     description: starholdT('blurb'),
     game: Starhold as Game,
@@ -73,6 +83,9 @@ export const CATALOG: readonly CatalogEntry[] = [
   },
   {
     id: 'caravan',
+    tutorial: CaravanTutorial,
+    tour: CaravanTour,
+    preview: CaravanPreview(),
     title: caravanT('title'),
     description: caravanT('blurb'),
     game: Caravan as Game,
@@ -82,6 +95,9 @@ export const CATALOG: readonly CatalogEntry[] = [
   },
   {
     id: 'cloudport',
+    tutorial: CloudportTutorial,
+    tour: CloudportTour,
+    preview: CloudportPreview(),
     title: cloudportT('title'),
     description: cloudportT('blurb'),
     game: Cloudport as Game,
@@ -91,6 +107,9 @@ export const CATALOG: readonly CatalogEntry[] = [
   },
   {
     id: 'reliquary',
+    tutorial: ReliquaryTutorial,
+    tour: ReliquaryTour,
+    preview: ReliquaryPreview(),
     title: reliquaryT('title'),
     description: reliquaryT('blurb'),
     game: Reliquary as Game,
@@ -100,6 +119,9 @@ export const CATALOG: readonly CatalogEntry[] = [
   },
   {
     id: 'seven-megastructures',
+    tutorial: MegaTutorial,
+    tour: MegaTour,
+    preview: MegaPreview(),
     title: megaT('title'),
     description: megaT('blurb'),
     game: SevenMegastructures as Game,
@@ -111,6 +133,9 @@ export const CATALOG: readonly CatalogEntry[] = [
   },
   {
     id: 'embergate',
+    tutorial: EmbergateTutorial,
+    tour: EmbergateTour,
+    preview: EmbergatePreview(),
     title: embergateT('title'),
     description: embergateT('blurb'),
     game: Embergate as Game,
@@ -120,6 +145,9 @@ export const CATALOG: readonly CatalogEntry[] = [
   },
   {
     id: 'crown-and-dagger',
+    tutorial: CrownTutorial,
+    tour: CrownTour,
+    preview: CrownPreview(),
     title: crownT('title'),
     description: crownT('blurb'),
     game: CrownAndDagger as Game,
@@ -129,6 +157,9 @@ export const CATALOG: readonly CatalogEntry[] = [
   },
   {
     id: 'sealed-letters',
+    tutorial: SealedTutorial,
+    tour: SealedTour,
+    preview: SealedPreview(),
     title: sealedT('title'),
     description: sealedT('blurb'),
     game: SealedLetters as Game,
@@ -140,6 +171,9 @@ export const CATALOG: readonly CatalogEntry[] = [
   },
   {
     id: 'bloom-and-thorn',
+    tutorial: BloomTutorial,
+    tour: BloomTour,
+    preview: BloomPreview(),
     title: bloomT('title'),
     description: bloomT('blurb'),
     game: BloomAndThorn as Game,

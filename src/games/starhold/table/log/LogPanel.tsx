@@ -20,7 +20,7 @@ export const LogPanel = ({ log, names }: LogPanelProps) => {
 
   return (
     <Collapsible title={t('log')} className="sh-panel">
-      <ol className="sh-log">
+      <ol className="sh-log" data-tour="log">
         {recent.map(({ e, key }) => {
           const role = toastMeta(e)?.role ?? null;
           const header = e.kind === 'called' || e.kind === 'draft';

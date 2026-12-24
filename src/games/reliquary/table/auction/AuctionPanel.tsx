@@ -92,7 +92,7 @@ export const AuctionPanel = (props: ControlProps) => {
 
   if (stage.kind === 'play') {
     return (
-      <section className={`tb-panel ${stage.actor === me ? 'tb-active' : ''}`}>
+      <section data-tour="auction" className={`tb-panel ${stage.actor === me ? 'tb-active' : ''}`}>
         <p>{stage.actor === me ? t('playPrompt') : t('waiting', { name: names[stage.actor] ?? stage.actor })}</p>
       </section>
     );
@@ -101,7 +101,7 @@ export const AuctionPanel = (props: ControlProps) => {
   const cards = stage.kind === 'pairing' ? [stage.card] : stage.cards;
 
   return (
-    <section className="tb-panel tb-active">
+    <section data-tour="auction" className="tb-panel tb-active">
       <h3>{t('lot', { name: names[stage.seller] ?? stage.seller })}</h3>
       <div className="tb-row">{cards.map((c) => <ArtifactCard key={c} card={c} onPick={null} />)}</div>
       <p className="tb-muted">{t(stage.kind === 'pairing' ? 'help.paired' : HELP[stage.kind])}</p>

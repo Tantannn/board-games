@@ -53,7 +53,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
       <TableShell
         title={t('title')}
         status={winnerName === null
-          ? <span>{t('epochTurn', { epoch: G.epoch, turn: G.turn })} · {t('turnsLeft', { n: turnsLeft(G.epoch, G.turn) })}</span>
+          ? <span data-tour="status">{t('epochTurn', { epoch: G.epoch, turn: G.turn })} · {t('turnsLeft', { n: turnsLeft(G.epoch, G.turn) })}</span>
           : <strong role="status">{t('gameOver', { name: winnerName })}</strong>}
         turn={banner === null ? null : { mine: needsPick || reviving, text: banner }}
         labels={{ rules: t('rules'), close: t('close'), mute: t('soundOn'), unmute: t('soundOff') }}

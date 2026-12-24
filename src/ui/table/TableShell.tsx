@@ -3,6 +3,8 @@ import { Button } from '../controls/Button';
 import { ExitButton } from '../dialogs/ExitButton';
 import { InviteButton } from '../dialogs/InviteButton';
 import { EmoteToasts } from '../emotes/EmoteButton';
+import { TourButton } from '../tutorial/TourButton';
+import { TutorialButton } from '../tutorial/TutorialButton';
 import { ToolsMenu } from './ToolsMenu';
 import { useTurnTitle } from '../useTurnTitle';
 import { SoundToggle } from '../controls/SoundToggle';
@@ -40,6 +42,8 @@ export const TableShell = ({ title, status, turn, labels, rules, left, right, wi
         <ToolsMenu>
           <LocaleToggle />
           <SoundToggle muteLabel={labels.mute} unmuteLabel={labels.unmute} />
+          <TutorialButton />
+          <TourButton />
           <Button size="sm" onClick={() => dialog.current?.showModal()}>{labels.rules}</Button>
           <InviteButton />
           <ExitButton />

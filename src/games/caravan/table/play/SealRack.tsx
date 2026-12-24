@@ -12,7 +12,7 @@ interface SealRackProps {
 }
 
 export const SealRack = ({ G, me, selected, onPick }: SealRackProps) => (
-  <section className="cv-panel">
+  <section className="cv-panel" data-tour="seals">
     <h3>{t('mySeals')}</h3>
     <div className="cv-seals">
       {(G.up[me] ?? []).map((n) => (

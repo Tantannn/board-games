@@ -21,3 +21,6 @@ export const tileSprite = (id: TileId): string => {
 export const sealSprite = (n: number): string => sprite(`seals/seal-${String(n).padStart(2, '0')}`);
 export const bagBackSprite = (): string => sprite('bag-back');
 export const boardSprite = (): string => sprite('board');
+
+/** Tutorial art is optional: drop `assets/tutorial/<name>.webp` in and the slide shows it. */
+export const tutorialArt = (name: 'table' | 'turn' | 'detail' | 'preview'): string | null => FILES[`./tutorial/${name}.webp`] ?? null;

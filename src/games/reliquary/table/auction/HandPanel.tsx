@@ -28,7 +28,7 @@ export const HandPanel = (props: HandPanelProps) => {
   const confirm = chosen === undefined ? null : pickFor(props, chosen.card, chosen.index);
 
   return (
-    <section className="tb-panel">
+    <section data-tour="hand" className="tb-panel">
       <h3>{t('hand')}</h3>
       {cards.length === 0 && <p className="tb-muted">{t('emptyHand')}</p>}
       <div className="tb-row">

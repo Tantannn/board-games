@@ -104,7 +104,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
           {result && <ScorePanel result={result} names={names} />}
           <PlayersPanel G={G} me={me} names={names} avatars={avatars} status={status} scores={scores} renderSectorAction={sectorAction} />
         {seated && (
-          <section className="sh-panel">
+          <section className="sh-panel" data-tour="hand">
             <h3>{t('yourHand')} <span className="sh-muted">{G.myRoles.length > 0 ? G.myRoles.map((r) => t(`role.${r}`)).join(', ') : ''}</span></h3>
             <div className="sh-cards sh-hand">
               {G.hand.length === 0 && <span className="sh-muted">{t('handEmpty')}</span>}
@@ -115,7 +115,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
           </section>
         )}
         </div>
-        <aside className="sh-side">
+        <aside className="sh-side" data-tour="actions">
           {playing && <DraftPanel G={G} me={me} names={names} moves={moves} />}
           {owesTribute && (
             <section className="sh-panel sh-active sh-tribute">

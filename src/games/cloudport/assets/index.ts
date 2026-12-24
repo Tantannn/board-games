@@ -15,3 +15,6 @@ export const cargoSprite = (id: CargoId): string => sprite(`cargo/${CARGO_FILE[i
 export const airshipSprite = (id: CargoId): string => sprite(`airships/${CARGO_FILE[id]}`);
 export const florinSprite = (): string => sprite('florin');
 export const boardSprite = (): string => sprite('board');
+
+/** Tutorial art is optional: drop `assets/tutorial/<name>.webp` in and the slide shows it. */
+export const tutorialArt = (name: 'table' | 'turn' | 'detail' | 'preview'): string | null => FILES[`./tutorial/${name}.webp`] ?? null;

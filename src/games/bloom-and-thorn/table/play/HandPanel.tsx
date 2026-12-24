@@ -13,7 +13,7 @@ export const HandPanel = ({ hand, onPick }: HandPanelProps) => {
   const { mark, toggle, clear } = useMark<Disc>();
 
   return (
-  <section className={`bt-hand ${onPick ? 'bt-hand-on' : ''}`}>
+  <section className={`bt-hand ${onPick ? 'bt-hand-on' : ''}`} data-tour="hand">
     <h3>{t('hand')}</h3>
     <div className="bt-hand-row">
       {DISCS.map((kind) => {

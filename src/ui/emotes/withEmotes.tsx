@@ -36,7 +36,9 @@ export const withEmotes = (Board: ComponentType<BoardProps>, labels: () => Label
     const info: EmoteInfo = {
       me: props.playerID ?? null,
       events,
+      connected: props.isConnected,
       send: (emote: Emote) => {
+        if (!props.isConnected) return;
         const now = Date.now();
         if (now - lastSent.current < MIN_GAP_MS) return;
         lastSent.current = now;

@@ -24,7 +24,7 @@ export const EmoteButton = () => {
 
   return (
     <span ref={root} className="ui-emote">
-      <IconButton label={info.openLabel} aria-expanded={open} onClick={() => setOpen(!open)}>😀</IconButton>
+      <IconButton label={info.openLabel} aria-expanded={open} disabled={!info.connected} onClick={() => setOpen(!open)}>😀</IconButton>
       {open && (
         <span className="ui-emote-palette" role="group" aria-label={info.openLabel} onKeyDown={(e) => { if (e.key === 'Escape') setOpen(false); }}>
           {EMOTES.map((e) => (

@@ -3,10 +3,11 @@ import { LobbyClient } from 'boardgame.io/client';
 import { SocketIO } from 'boardgame.io/multiplayer';
 import { Client } from 'boardgame.io/react';
 import type { CatalogEntry } from '@/games';
+import { tutorialOf } from '../../tutorialInfo';
 import { loadSeat, type Seat } from '../api/seat';
 import { t } from '../../messages';
 import { SERVER_URL } from '../api/serverUrl';
-import { ExitContext, InviteContext, withEmotes } from '@/ui';
+import { ExitContext, InviteContext, TutorialContext, withEmotes } from '@/ui';
 import { JoinForm } from './JoinForm';
 import { WaitingRoom } from './WaitingRoom';
 
@@ -33,6 +34,7 @@ export const Room = ({ entry, matchID, onExit }: RoomProps) => {
         triggerLabel: t('quit'), title: t('quitTitle'), message: t('quitMessage'),
         confirmLabel: t('quitConfirm'), cancelLabel: t('quitCancel'), onConfirm: onExit,
       }}>
+        <TutorialContext.Provider value={tutorialOf(entry)}>
         <InviteContext.Provider value={{
           code: matchID, url: window.location.href, roomLabel: t('roomCode'),
           copyLabel: t('copyInvite'), copiedLabel: t('copied'), failedLabel: t('copyFailed'), menuLabel: t('menu'),
@@ -42,6 +44,7 @@ export const Room = ({ entry, matchID, onExit }: RoomProps) => {
             <GameClient matchID={matchID} playerID={seat.playerID} credentials={seat.credentials} />
           </WaitingRoom>
         </InviteContext.Provider>
+        </TutorialContext.Provider>
       </ExitContext.Provider>
     );
   }

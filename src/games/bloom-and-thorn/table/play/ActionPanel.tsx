@@ -50,7 +50,7 @@ const FirstPicker = ({ ids, who, onChoose }: { readonly ids: readonly string[]; 
 };
 
 const Banner = ({ title, hint, me, children }: { title: string; hint?: string; me: boolean; children?: React.ReactNode }) => (
-  <section className={`bt-banner ${me ? 'bt-banner-me' : ''}`} aria-live="polite">
+  <section className={`bt-banner ${me ? 'bt-banner-me' : ''}`} aria-live="polite" data-tour="actions">
     <h2>{title}</h2>
     {hint && <p>{hint}</p>}
     {children}

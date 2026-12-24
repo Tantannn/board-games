@@ -152,7 +152,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
       <AlertToasts alerts={alerts} names={names} onDismiss={dismiss} />
 
       <main className="nm-main">
-        <div className="nm-map-col">
+        <div className="nm-map-col" data-tour="board">
         <ZoomableBoard>
           <StallGrid stalls={G.stalls} highlighted={highlighted} fresh={fresh} candidates={candidates} names={names}
             onStallClick={handleStallClick} onStallInspect={setInspect} />
@@ -160,7 +160,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
         <PlotInfo stalls={G.stalls} plot={inspect} names={names} />
         </div>
 
-        <aside className="nm-side">
+        <aside className="nm-side" data-tour="side">
           {playing && G.stage === 'claim' && (
             <ClaimPanel G={G} names={names} picks={plotPicks} onToggle={togglePlot} onConfirm={confirmPlots} />
           )}
@@ -173,7 +173,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
           )}
 
           {playing && G.stage !== 'claim' && G.stage !== 'draw' && (
-            <section className={`nm-panel nm-hand ${G.stage === 'trade' && !G.ready.includes(me) ? 'nm-waiting' : ''} ${myBuildTurn ? 'nm-waiting' : ''}`}>
+            <section className={`nm-panel nm-hand ${G.stage === 'trade' && !G.ready.includes(me) ? 'nm-waiting' : ''} ${myBuildTurn ? 'nm-waiting' : ''}`} data-tour="hand">
               <h3>{t('yourHand')}</h3>
               <p className="nm-muted">
                 {t('handStats', {

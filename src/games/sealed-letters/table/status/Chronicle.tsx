@@ -19,7 +19,7 @@ export const Chronicle = ({ log, names }: ChronicleProps) => {
   const recent = log.slice(-RECENT).reverse();
 
   return (
-    <div className="sl-chronicle">
+    <div data-tour="log" className="sl-chronicle">
       <div className="sl-chronicle-head">
         <span className="sl-label">{t('chronicle')}</span>
         <Button size="sm" onClick={() => dialog.current?.showModal()}>{t('chronicleAll')}</Button>

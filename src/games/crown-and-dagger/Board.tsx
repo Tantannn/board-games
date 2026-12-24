@@ -39,11 +39,11 @@ const turnActor = (s: Stage): string | null => {
 };
 
 export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardProps<CrownView>) => {
-  const me = playerID ?? '';
   useLogSfx(G.log, sfxFor);
-  useSfxOnRise(needsPlayer(G.stage, me), 'turn');
+  useSfxOnRise(needsPlayer(G.stage, playerID ?? ''), 'turn');
   useSfxOnRise(ctx.gameover !== undefined, 'fanfare');
 
+  const me = playerID ?? '';
   const names = displayNames(G.order, matchData);
   const avatars = seatAvatars(G.order, matchData);
   const status = seatStatus(G.order, matchData);
@@ -71,8 +71,8 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
         left={(
           <>
             <PlayersPanel G={G} me={me} names={names} avatars={avatars} status={status} actor={actor} />
-            <section className="cd-arena">
-              <div className="cd-props">
+            <section className="cd-arena" data-tour="actions">
+              <div className="cd-props" data-tour="status">
                 <span className="cd-prop"><small>{t('treasuryLabel')}</small><b>🪙 {G.treasury}</b></span>
                 <span className="cd-prop"><small>{t('deckLabel')}</small><b>🂠 {G.deckSize}</b></span>
               </div>

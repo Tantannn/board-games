@@ -27,7 +27,7 @@ interface FleetPanelProps {
 export const FleetPanel = ({ G, names, avatars, cash, broke, onPlace }: FleetPanelProps) => (
   <Collapsible title={t('fleet')}>
     {G.ships.length === 0 && <p className="tb-muted">{t('noShips')}</p>}
-    <div className="cp-fleet">
+    <div data-tour="fleet" className="cp-fleet">
       {G.ships.map((ship, i) => {
         const preview = cash === null ? null : previewShip(G.ships, i, cash, broke);
         const price = preview === null ? null : -preview.cash;

@@ -16,7 +16,7 @@ export const LiveScores = ({ scores, names, me }: LiveScoresProps) => {
   const ranked = Object.entries(scores).sort(([, a], [, b]) => b.total - a.total || b.credits - a.credits);
   return (
     <Collapsible title={t('score.live')} className="sm-live">
-      <ol className="sm-live-list">
+      <ol className="sm-live-list" data-tour="scores">
         {ranked.map(([id, sheet], i) => (
           <li key={id} className={`sm-live-card tb-p${id}`}>
             <span className="sm-live-rank">{i === 0 ? '👑' : i + 1}</span>

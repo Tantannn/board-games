@@ -23,7 +23,7 @@ export const HandPanel = ({ G, me, names, moves }: HandPanelProps) => {
 
   if (G.myChoice) {
     return (
-      <section className="tb-panel">
+      <section className="tb-panel" data-tour="hand">
         <h3>{t('yourHand')}</h3>
         <p role="status">{t('chosen', { action: t(ACTION_KEY[G.myChoice.action]), card: cardOf(G.myChoice.card).name })}</p>
         <p className="tb-muted">{t('waitingFor', { names: waiting.map((id) => names[id] ?? id).join(', ') })}</p>
@@ -33,7 +33,7 @@ export const HandPanel = ({ G, me, names, moves }: HandPanelProps) => {
   }
 
   return (
-    <section className="tb-panel">
+    <section className="tb-panel" data-tour="hand">
       <h3>{t('yourHand')}</h3>
       {G.myHand.length === 0 && <p className="tb-muted">{t('noHand')}</p>}
       <div className="sm-hand">

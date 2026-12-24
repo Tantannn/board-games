@@ -17,3 +17,6 @@ const kebab = (id: string): string => id.replace(/[A-Z]/g, (c) => `-${c.toLowerC
 
 export const boardSprite = (): string => sprite('board');
 export const stallSprite = (v: VendorType): string => sprite(`stalls/${STALL_FILE[v] ?? kebab(v)}`);
+
+/** Tutorial art is optional: drop `assets/tutorial/<name>.webp` in and it shows. */
+export const tutorialArt = (name: 'table' | 'turn' | 'detail' | 'preview'): string | null => FILES[`./tutorial/${name}.webp`] ?? null;

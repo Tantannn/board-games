@@ -41,7 +41,7 @@ export const PlayersPanel = ({ G, me, names, avatars, status, actor, moves }: Pl
       <ConfirmBar text={t('flipTop', { name: names[mark] ?? mark })} confirmLabel={t('markConfirm')} cancelLabel={t('markCancel')}
         onConfirm={() => { moves.flip(mark); clear(); }} onCancel={clear} />
     )}
-    <ul className="bt-mats" aria-label={t('players')}>
+    <ul className="bt-mats" aria-label={t('players')} data-tour="players">
       {G.order.map((id) => {
         const g = G.gardeners[id];
         if (!g) return null;

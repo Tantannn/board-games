@@ -31,7 +31,7 @@ export const MarketPanel = ({ G, me, picked, onPick }: MarketPanelProps) => {
   const tile = shown !== null && G.market[shown.index] === shown.id ? shown.id : undefined;
 
   return (
-    <section className="cv-panel cv-map-panel">
+    <section className="cv-panel cv-map-panel" data-tour="market">
       <BoardFrame ratio={4 / 3} labels={{ enlarge: t('enlargeBoard'), close: t('close') }}>
         <img className="cv-map-img" src={boardSprite()} alt="" draggable={false} />
         {TRACK_INDEXES.map((i) => (

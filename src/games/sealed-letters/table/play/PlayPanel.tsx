@@ -17,7 +17,7 @@ export const PlayPanel = ({ G, me, choice }: PlayPanelProps) => {
   const tokens = G.tokens[me] ?? 0;
 
   return (
-    <section className={`sl-dock ${mine ? 'sl-dock-on' : ''}`}>
+    <section data-tour="hand" className={`sl-dock ${mine ? 'sl-dock-on' : ''}`}>
       <aside className="sl-dock-side"><PlayedPile cards={G.seats[me]?.discards ?? []} /></aside>
       <div className="sl-cards sl-hero" aria-label={t('handTitle')}>
         {G.myHand.map((c, i) => (

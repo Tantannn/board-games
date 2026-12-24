@@ -29,7 +29,7 @@ export const PlayersPanel = ({ G, me, names, avatars, status }: PlayersPanelProp
 
   return (
     <Collapsible title={<><span aria-hidden="true">👥</span> {t('players')}</>}>
-      <ul className="cv-players">
+      <ul className="cv-players" data-tour="players">
         {Object.keys(G.score).map((id) => (
           <li key={id} className={`cv-player cv-player-grad cv-p${Number(id) % 8} ${active === id ? 'cv-player-active' : ''}`}>
             <div className="cv-player-head">

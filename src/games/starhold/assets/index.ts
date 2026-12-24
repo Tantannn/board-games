@@ -24,3 +24,5 @@ export const chipSprite = (): string => need('command-chip');
 export const creditsSprite = (): string => need('credits-coin');
 export const roleBackSprite = (): string => need('role-back');
 export const sectorBackSprite = (): string => need('sector-back');
+
+export const tutorialArt = (name: 'table' | 'turn' | 'detail' | 'preview'): string | null => FILES[`./tutorial/${name}.webp`] ?? null;

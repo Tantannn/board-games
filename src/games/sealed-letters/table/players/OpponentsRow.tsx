@@ -22,7 +22,7 @@ export const Seals = ({ n, goal }: { readonly n: number; readonly goal: number }
 );
 
 export const OpponentsRow = ({ G, me, names, avatars, status, actor, pick }: OpponentsRowProps) => (
-  <ul className="sl-opps" aria-label={t('players')}>
+  <ul data-tour="players" className="sl-opps" aria-label={t('players')}>
     {G.order.filter((id) => id !== me).map((id) => {
       const seat = G.seats[id];
       if (!seat) return null;

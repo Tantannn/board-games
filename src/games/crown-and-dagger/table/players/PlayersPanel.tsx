@@ -15,7 +15,7 @@ interface PlayersPanelProps {
 }
 
 export const PlayersPanel = ({ G, me, names, avatars, status, actor }: PlayersPanelProps) => (
-  <ul className="cd-opps" aria-label={t('players')}>
+  <ul className="cd-opps" data-tour="players" aria-label={t('players')}>
     {G.order.filter((id) => id !== me).map((id) => {
       const noble = G.nobles[id];
       if (!noble) return null;

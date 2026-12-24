@@ -53,10 +53,10 @@ export const Arena = (props: ArenaProps) => {
 
   return (
     <section className="sl-arena">
-      <div className="sl-round">
+      <div data-tour="status" className="sl-round">
         <span>{t('round', { n: G.round })}</span><span className="sl-dot">✦</span><span>{t('goal', { n: G.goal })}</span>
       </div>
-      <div className="sl-arena-row">
+      <div data-tour="board" className="sl-arena-row">
         <div className="sl-zone">
           <span className="sl-label">{t('deckLeft')}</span>
           <div className="sl-deck" title={t('deckCount', { n: G.deckSize })}>
@@ -73,7 +73,7 @@ export const Arena = (props: ArenaProps) => {
         )}
       </div>
       <Banner {...props} />
-      <div className="sl-slot">{children}</div>
+      <div data-tour="actions" className="sl-slot">{children}</div>
     </section>
   );
 };

@@ -37,7 +37,7 @@ export const MapView = ({ G, names, picked, onPick }: MapViewProps) => {
   }, [step]);
 
   return (
-  <section className="tb-panel eg-map-panel" aria-label={t('map')}>
+  <section className="tb-panel eg-map-panel" aria-label={t('map')} data-tour="board">
     <div ref={scroller} className="eg-map-scroll" style={zoomVar(zoom)}>
     <svg className="eg-map" viewBox="0 0 1280 720" role="group" aria-label={t('map')}>
       <defs>

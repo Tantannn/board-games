@@ -83,3 +83,23 @@
 
 .ui-confirm-bar { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--c-accent); border-radius: 999px; background: var(--c-panel); }
 .ui-confirm-text { font-weight: 700; }
+
+/* How to play: slide dialog */
+.ui-tut { box-sizing: border-box; width: min(640px, calc(100vw - 24px)); max-width: none; overflow-x: hidden; }
+.ui-tut-step { margin: 0 0 8px; color: var(--c-muted); font-size: 0.85rem; }
+.ui-tut-img { display: block; width: 100%; max-height: 52vh; object-fit: contain; border-radius: 10px; border: 1px solid var(--c-muted); background: var(--c-bg); margin-bottom: 10px; }
+.ui-tut-title { margin: 6px 0; font-size: 1.15rem; color: var(--c-accent); }
+.ui-tut-body { margin: 0; line-height: 1.5; white-space: pre-line; }
+.ui-tut-actions { justify-content: space-between; }
+
+/* In-game tour (driver.js): match the popover to the design tokens. */
+.driver-popover.ui-tour-pop { background: var(--c-panel); color: var(--c-text); border: 1px solid var(--c-accent); border-radius: 12px; }
+.ui-tour-pop .driver-popover-title { color: var(--c-accent); }
+.ui-tour-pop .driver-popover-description { color: var(--c-text); line-height: 1.5; white-space: pre-line; }
+.ui-tour-pop .driver-popover-progress-text { color: var(--c-muted); }
+.ui-tour-pop button { background: var(--c-stall); color: var(--c-text); border: 1px solid var(--c-muted); text-shadow: none; border-radius: 8px; }
+.ui-tour-pop .driver-popover-next-btn { background: var(--c-accent); color: var(--c-bg); border-color: var(--c-accent); }
+.ui-tour-pop .driver-popover-arrow-side-bottom { border-bottom-color: var(--c-accent); }
+.ui-tour-pop .driver-popover-arrow-side-top { border-top-color: var(--c-accent); }
+.ui-tour-pop .driver-popover-arrow-side-left { border-left-color: var(--c-accent); }
+.ui-tour-pop .driver-popover-arrow-side-right { border-right-color: var(--c-accent); }

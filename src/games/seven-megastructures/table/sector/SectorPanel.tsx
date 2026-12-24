@@ -32,7 +32,7 @@ export const SectorPanel = ({ G, owner, name, tag, defaultOpen = true }: SectorP
   return (
     <Collapsible className={`tb-p${owner}`} defaultOpen={defaultOpen}
       title={<><span className="tb-who">{t('sector', { name })}</span> {tag && <span className="tb-muted">{tag}</span>}</>}>
-      <div className="sm-mega-row">
+      <div className="sm-mega-row" data-tour="sector">
         {banner !== null && <img className="sm-mega-art" src={banner} alt="" loading="lazy" draggable={false} />}
         <div className="sm-mega-info">
           <p className="sm-mega">

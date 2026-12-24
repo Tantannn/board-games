@@ -18,7 +18,7 @@ const zoom = { enlarge: t('enlargeImage'), close: t('close') };
 
 export const PlayersPanel = ({ G, me, names, avatars, status }: PlayersPanelProps) => (
   <Collapsible title={t('players')}>
-    <ol className="eg-players">
+    <ol className="eg-players" data-tour="players">
       {Object.entries(G.p).map(([id, p]) => (
         <li key={id} className={`eg-player tb-p${id} ${G.actor === id && G.phase !== 'over' ? 'tb-active' : ''}`}>
           <ZoomImage className="eg-portrait" src={leaderArt(p.leader)} alt={nameOf('leader', p.leader)} labels={zoom}

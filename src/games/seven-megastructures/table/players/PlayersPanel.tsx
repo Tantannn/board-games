@@ -23,7 +23,7 @@ export const PlayersPanel = ({ G, me, names, avatars, status }: PlayersPanelProp
   const near = neighborsOf(G.seats, me);
   return (
     <Collapsible title={t('players')}>
-      <ul className="sm-players">
+      <ul className="sm-players" data-tour="players">
         {G.seats.map((id) => {
           const waiting = G.phase === 'play' && (G.handSize[id] ?? 0) > 0 && !G.ready[id];
           const tag = sideTag(id, near);

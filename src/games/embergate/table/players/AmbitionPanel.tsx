@@ -13,7 +13,7 @@ interface AmbitionPanelProps {
 export const AmbitionPanel = ({ G, names }: AmbitionPanelProps) => (
   <Collapsible title={t('ambitions')}>
     {G.markers.length === 0 && <p className="tb-muted">{t('ambNone')}</p>}
-    <ul className="eg-amb">
+    <ul className="eg-amb" data-tour="ambitions">
       {AMBS.map((a) => {
         const marks = G.markers.filter((m) => m.amb === a);
         return (

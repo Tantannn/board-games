@@ -106,7 +106,7 @@ export const ActionPanel = (props: ActionPanelProps) => {
   const mine = stage.actor === me;
 
   return (
-    <section className={`tb-panel ${mine ? 'tb-active' : ''}`}>
+    <section data-tour="actions" className={`tb-panel ${mine ? 'tb-active' : ''}`}>
       {stage.kind === 'auction' && <AuctionForm G={G} me={me} moves={moves} stage={stage} names={names} />}
       {stage.kind !== 'auction' && mine && <MyAction {...props} stage={stage} />}
       {!mine && <p className="tb-muted">{t('waiting', { name: names[stage.actor] ?? stage.actor })}</p>}

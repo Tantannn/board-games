@@ -20,7 +20,7 @@ export const SharesPanel = ({ G, me, moves }: SharesPanelProps) => {
   return (
     <Collapsible title={t('myShares')}>
       {G.myShares.length === 0 && <p className="tb-muted">{t('noShares')}</p>}
-      <ul className="cp-shares">
+      <ul data-tour="shares" className="cp-shares">
         {G.myShares.map((share, i) => (
           <li key={i} className={`cp-share cp-${share.cargo}`}>
             <img className="cp-cargo-img" src={cargoSprite(share.cargo)} alt="" loading="lazy" />

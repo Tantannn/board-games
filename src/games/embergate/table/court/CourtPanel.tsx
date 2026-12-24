@@ -23,7 +23,7 @@ const countBy = (list: readonly string[]): [string, number][] => {
 
 export const CourtPanel = ({ G, names }: CourtPanelProps) => (
   <Collapsible title={t('court')}>
-    <ol className="eg-court">
+    <ol className="eg-court" data-tour="court">
       {G.court.row.map((slot, i) => (
         <li key={i} className="eg-court-card">
           {slot ? (

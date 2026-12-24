@@ -6,7 +6,7 @@ import { ROLE_ICON } from '../cards/roleIcons';
 import { gameProgress } from '../../flow/progressLogic';
 import { STAT_ICON } from '../icons';
 import { PhaseClock } from '../../timer/PhaseClock';
-import { Button, ConfirmDialog, ExitButton, InviteButton, ToolsMenu, useTurnTitle, LocaleToggle, SoundToggle } from '@/ui';
+import { Button, ConfirmDialog, ExitButton, InviteButton, ToolsMenu, TourButton, TutorialButton, useTurnTitle, LocaleToggle, SoundToggle } from '@/ui';
 
 interface StatusBarProps {
   readonly G: StarholdView;
@@ -26,7 +26,7 @@ export const StatusBar = ({ G, me, names, winnerName, onQuit, onRules, onTimeUp 
 
   const progress = gameProgress(G.players, G.goal, G.completed);
   return (
-    <header className="sh-status">
+    <header className="sh-status" data-tour="status">
       <h1 className="sh-title">{t('title')}</h1>
       {winnerName !== null ? (
         <strong role="status">{t('gameOver', { name: winnerName })}</strong>
@@ -58,6 +58,8 @@ export const StatusBar = ({ G, me, names, winnerName, onQuit, onRules, onTimeUp 
       <ToolsMenu>
         <LocaleToggle />
         <SoundToggle muteLabel={t('soundOn')} unmuteLabel={t('soundOff')} />
+        <TutorialButton />
+        <TourButton />
         <Button size="sm" onClick={onRules}>{t('rules')}</Button>
         <InviteButton />
         {/* Quit while playing; after leaving, a plain Home button; once the game is over (or for spectators) the shell's exit. */}

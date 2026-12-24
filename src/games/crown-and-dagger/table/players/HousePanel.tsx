@@ -27,7 +27,7 @@ export const HousePanel = ({ G, me, name, active, children }: HousePanelProps) =
         <span className="cd-gold">🪙 {t('coins', { n: noble.coins })}</span>
       </header>
       <div className="cd-house-body">
-        <div className="cd-hand">
+        <div className="cd-hand" data-tour="hand">
           {noble.cards.map((c, i) => <RoleCard key={i} role={c.role} revealed={c.revealed} />)}
         </div>
         {children}

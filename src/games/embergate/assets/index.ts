@@ -15,3 +15,5 @@ export const loreIcon = (id: string): string => sprite(`lore/${id}`);
 export const courtArt = (id: string): string => sprite(`court/${id}`);
 export const pieceIcon = (id: string): string => sprite(`pieces/${id}`);
 export const cardBack = (): string => sprite('frames/back');
+
+export const tutorialArt = (name: 'table' | 'turn' | 'detail' | 'preview'): string | null => FILES[`./tutorial/${name}.webp`] ?? null;

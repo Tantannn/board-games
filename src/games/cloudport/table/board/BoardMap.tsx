@@ -20,7 +20,7 @@ const at = (p: Point): CSSProperties => ({ left: `${p.x}%`, top: `${p.y}%` });
 const boxAt = (b: Box): CSSProperties => ({ ...at(b), width: `${b.w}%`, height: `${b.h}%` });
 
 export const BoardMap = ({ G, names, avatars, cash, onPlace }: BoardMapProps) => (
-  <section className="tb-panel cp-map-panel" aria-label={t('boardMap')}>
+  <section data-tour="board" className="tb-panel cp-map-panel" aria-label={t('boardMap')}>
     <BoardFrame ratio={4 / 3} labels={{ enlarge: t('enlargeBoard'), close: t('close') }}>
       <img className="cp-map-img" src={boardSprite()} alt="" draggable={false} />
       {CARGO_IDS.map((cargo) => (

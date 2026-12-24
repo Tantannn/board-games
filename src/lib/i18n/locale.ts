@@ -12,12 +12,12 @@ const readSaved = (): string | null => {
   }
 };
 
-/** Saved choice, else the browser language, else English. Safe to call on the server (always 'en'). */
+/** Saved choice, else Vietnamese (the default for this table). Safe to call on the server (always 'en'). */
 export const getLocale = (): Locale => {
   if (typeof window === 'undefined') return 'en';
   const saved = readSaved();
   if (isLocale(saved)) return saved;
-  return typeof navigator !== 'undefined' && navigator.language.toLowerCase().startsWith('vi') ? 'vi' : 'en';
+  return 'vi';
 };
 
 /** Catalogs are picked when a module loads, so switching language reloads the page. */

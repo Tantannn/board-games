@@ -17,5 +17,5 @@ export const LogPanel = ({ log, names }: LogPanelProps) => {
     return { key, text, head: event.kind === 'turn', who: who === null ? null : { id: who, name: names[who] ?? who } };
   }).slice(-SHOWN).reverse();
 
-  return <LogList title={`📖 ${t('log')}`} items={items} />;
+  return <div data-tour="log"><LogList title={`📖 ${t('log')}`} items={items} /></div>;
 };

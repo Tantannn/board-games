@@ -31,7 +31,7 @@ export const LogPanel = ({ log, names }: LogPanelProps) => {
   const nights = groupLog(log).reverse();
 
   return (
-    <section className="nm-panel nm-log">
+    <section className="nm-panel nm-log" data-tour="log">
       <div className="nm-log-top">
         <h3>{t('log')}</h3>
         <label className="nm-muted">

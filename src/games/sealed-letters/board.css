@@ -1,5 +1,5 @@
 /* Sealed Letters: candlelit royal parlor. Velvet table, glass HUD, parchment cards, wax seals. Shell layout lives in src/ui/table. */
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,500;0,600;0,700;1,500;1,700&display=swap');
 
 .sl-root {
   --velvet-center: #3b2036; --velvet-mid: #231220; --velvet-edge: #130912;
@@ -9,7 +9,7 @@
   --parch-top: #faf1e0; --parch-bottom: #e9d6b5; --ink: #2b1824; --ink-soft: #5a3c4c; --portrait: #3f2a3a;
   --wax-light: #c43b4b; --wax-mid: #8c1d2c; --wax-dark: #5c101b;
   --emerald-bg: rgba(24, 72, 54, 0.65); --emerald-line: rgba(114, 204, 162, 0.45); --emerald-text: #a5ebd0;
-  --sl-display: 'Cinzel', Georgia, serif; --sl-serif: 'Cormorant Garamond', Georgia, serif;
+  --sl-display: 'Cinzel', 'Noto Serif', Georgia, serif; --sl-serif: 'Cormorant Garamond', Georgia, serif;
   --sl-ui: 'Plus Jakarta Sans', system-ui, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --c-bg: var(--velvet-edge); --c-panel: var(--velvet-mid); --c-text: #f4e9d8; --c-muted: #cdb0bd;
@@ -294,3 +294,6 @@ button.sl-card:disabled { cursor: not-allowed; filter: grayscale(0.55) brightnes
 .sl-suspect-wrap { position: relative; display: flex; }
 .sl-suspect-wrap .sl-suspect { flex: 1; padding-right: 34px; }
 .sl-suspect-wrap .ui-card-zoom { top: 50%; right: 6px; transform: translateY(-50%); width: 24px; height: 24px; }
+
+/* Cormorant Garamond mis-spaces stacked Vietnamese marks; Noto Serif draws them cleanly. */
+.sl-root:lang(vi) { --sl-serif: 'Noto Serif', Georgia, serif; }

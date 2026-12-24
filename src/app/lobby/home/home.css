@@ -86,3 +86,8 @@
 /* Per-game room options (their own markup) take the lobby's type and borders. */
 .lb-create fieldset { margin: 0; padding: 10px 12px; font-size: 0.88rem; border: 1px solid var(--lb-line); border-radius: 12px; background: var(--c-stall); }
 .lb-create legend { padding: 0 6px; color: var(--c-muted); font-size: 0.8rem; }
+
+/* Game preview + learn row */
+.lb-preview { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; border: 1px solid var(--c-muted); margin-bottom: 10px; }
+.lb-learn { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+.lb-switch { display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--c-muted); cursor: pointer; }

@@ -19,3 +19,4 @@ export const prestigeSprite = (value: number): string | null =>
 export const artifactSprite = (card: number): string => sprite(`artifacts/${String(card).padStart(2, '0')}`);
 export const sovereignSprite = (): string => sprite('sovereign-coin');
 export const boardSprite = (): string => sprite('board');
+export const tutorialArt = (name: 'table' | 'turn' | 'detail' | 'preview'): string | null => FILES[`./tutorial/${name}.webp`] ?? null;

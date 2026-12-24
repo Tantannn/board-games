@@ -20,7 +20,7 @@ export const PlayersPanel = ({ G, me, names, avatars, status }: PlayersPanelProp
 
   return (
     <Collapsible title={t('players')} className="cp-live">
-      <ol className="cp-players">
+      <ol data-tour="players" className="cp-players">
         {standingsOf(G, me).map((s, i) => (
           <li key={s.id} className={`cp-player tb-p${s.id} ${actor === s.id ? 'tb-active' : ''}`}>
             <span className="cp-rank" aria-hidden="true">{i === 0 ? STAT_ICON.leader : i + 1}</span>

@@ -50,7 +50,7 @@ export const HandPanel = ({ G, me, names, moves }: HandPanelProps) => {
   if (G.myHand.length === 0) return null;
 
   return (
-    <section className="tb-panel eg-hand-panel" aria-label={t('hand')}>
+    <section className="tb-panel eg-hand-panel" aria-label={t('hand')} data-tour="hand">
       <h3>{t('hand')}</h3>
       <ul className="eg-hand">
         {G.myHand.map((c, i) => (

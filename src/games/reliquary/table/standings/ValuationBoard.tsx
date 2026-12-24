@@ -8,7 +8,7 @@ import { BoardFrame } from '@/ui';
 const ROWS = Array.from({ length: CONCLAVES }, (_, i) => i);
 
 export const ValuationBoard = ({ G }: { readonly G: ReliquaryView }) => (
-  <section className="tb-panel rq-map-panel" aria-label={t('board')}>
+  <section data-tour="board" className="tb-panel rq-map-panel" aria-label={t('board')}>
     <BoardFrame ratio={4 / 3} labels={{ enlarge: t('enlargeBoard'), close: t('close') }}>
       <img className="rq-map-img" src={boardSprite()} alt="" draggable={false} />
       {G.stage.kind !== 'over' && (

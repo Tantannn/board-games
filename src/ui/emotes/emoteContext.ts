@@ -14,6 +14,8 @@ export interface EmoteInfo {
   readonly me: string | null;
   /** Emotes sent after this client mounted (older chat history is dropped). */
   readonly events: readonly EmoteEvent[];
+  /** False while the socket is (re)connecting: a reaction sent now would be lost. */
+  readonly connected: boolean;
   readonly send: (emote: Emote) => void;
   readonly openLabel: string;
   /** Text for a received emote, e.g. "Player 2". */

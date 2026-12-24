@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import type { LobbyClient } from 'boardgame.io/client';
 import type { CatalogEntry } from '@/games';
-import { Button, NumberStepper } from '@/ui';
+import { Button, NumberStepper, TutorialButton } from '@/ui';
 import { failed, IDLE, PENDING, type RequestState } from '../api/requestState';
 import { t } from '../../messages';
+import { tutorialOf } from '../../tutorialInfo';
 import { GameIcon } from './GameIcon';
 import { themeOf } from './gameTheme';
 import { OpenRooms } from './OpenRooms';
+import { usePreviews } from './usePreviews';
 
 
 const clampPlayers = (n: number, entry: CatalogEntry): number =>
@@ -23,6 +25,8 @@ interface RoomPanelProps {
 
 /** Selected game: what it is, how to start a room, and which rooms are waiting. Remount per game (`key`). */
 export const RoomPanel = ({ lobby, entry, wantedPlayers, onWantedPlayers, onOpen }: RoomPanelProps) => {
+  const [showPreview, setShowPreview] = usePreviews();
+
   const [setupData, setSetupData] = useState<unknown>(undefined);
   const [isPrivate, setIsPrivate] = useState(false);
   const [request, setRequest] = useState<RequestState>(IDLE);
@@ -61,7 +65,15 @@ export const RoomPanel = ({ lobby, entry, wantedPlayers, onWantedPlayers, onOpen
             </div>
           </div>
         </div>
+        {showPreview && entry.preview && <img className="lb-preview" src={entry.preview} alt={t('previewAlt', { name: entry.title })} />}
         <p className="lb-detail-desc">{entry.description}</p>
+        <div className="lb-learn">
+          <TutorialButton info={tutorialOf(entry)} size="md" />
+          <label className="lb-switch">
+            <input type="checkbox" role="switch" checked={showPreview} onChange={(e) => setShowPreview(e.target.checked)} />
+            <span>{t('showPreviews')}</span>
+          </label>
+        </div>
         <hr className="lb-divider" />
         <div className="lb-create">
           <NumberStepper label={t('players')} value={numPlayers} min={entry.minPlayers} max={entry.maxPlayers}

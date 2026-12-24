@@ -15,7 +15,7 @@ interface PlayersPanelProps {
 }
 
 export const PlayersPanel = ({ G, me, names, avatars, status }: PlayersPanelProps) => (
-  <section className="tb-panel">
+  <section data-tour="players" className="tb-panel">
     <h3>{t('players')}</h3>
     <ul className="rq-players">
       {Object.keys(G.cash).map((id) => {

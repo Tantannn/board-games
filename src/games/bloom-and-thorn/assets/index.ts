@@ -7,3 +7,4 @@ export const matArt = (won: boolean): string | null => FILES[`./mats/${won ? 'wo
 export const tableArt = (): string | null => FILES['./table.webp'] ?? null;
 /** One portrait per seat; wraps if a table ever has more seats than portraits. */
 export const gardenerArt = (seat: number): string | null => FILES[`./gardeners/${seat % 6}.webp`] ?? null;
+export const tutorialArt = (name: 'table' | 'turn' | 'detail' | 'preview'): string | null => FILES[`./tutorial/${name}.webp`] ?? null;
