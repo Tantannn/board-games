@@ -1,0 +1,106 @@
+/* Starhold HUD skin: panels, controls, states. Layout lives in board.css. */
+.sh-root .sh-muted, .sh-root .tb-muted { font-family: var(--sh-body); }
+
+/* Panels: bevelled steel with a cyan top edge */
+.sh-root .sh-panel, .sh-root .tb-panel {
+  position: relative; padding: 10px 14px; border: 1px solid var(--sh-edge); border-radius: 4px;
+  background: linear-gradient(180deg, #14212f 0%, var(--c-panel) 100%);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--c-accent) 35%, transparent), 0 6px 18px #000a;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+.sh-root .sh-panel > h3, .sh-root .tb-panel > h3 {
+  margin: 2px 0 10px; padding-bottom: 6px; font-size: 0.9rem; font-weight: 700; text-transform: uppercase;
+  color: var(--c-accent); border-bottom: 1px solid color-mix(in srgb, var(--c-accent) 30%, transparent);
+}
+.sh-root .sh-active { outline: none; border-color: var(--c-accent); box-shadow: inset 0 0 0 1px var(--c-accent), var(--sh-glow), 0 6px 18px #000a; }
+.sh-root .sh-tribute { border-color: var(--sh-amber); box-shadow: inset 0 0 0 1px var(--sh-amber), 0 0 14px color-mix(in srgb, var(--sh-amber) 40%, transparent); }
+
+/* Buttons */
+.sh-root .ui-btn {
+  font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; border-radius: 3px;
+  border: 1px solid var(--sh-edge); background: linear-gradient(180deg, #213448, #15222f); color: var(--c-text);
+  box-shadow: inset 0 1px 0 #ffffff1a;
+}
+.sh-root .ui-btn:hover:not(:disabled) { border-color: var(--c-accent); color: var(--c-accent); box-shadow: var(--sh-glow); }
+.sh-root .ui-btn-primary { background: linear-gradient(180deg, #2fc8f5, #1675d6); color: #04121d; border-color: #9fe9ff; }
+.sh-root .ui-btn-primary:hover:not(:disabled) { color: #04121d; filter: brightness(1.12); }
+.sh-root .ui-icon-round { border-color: var(--sh-edge); background: var(--c-stall); }
+.sh-root .ui-select, .sh-root .ui-stepper input { border-color: var(--sh-edge); border-radius: 3px; background: var(--c-bg); }
+
+/* Dialogs (rules, zoom, confirm) */
+.sh-root .ui-dialog {
+  border: 1px solid var(--c-accent); border-radius: 4px; background: linear-gradient(180deg, #14212f, var(--c-bg));
+  box-shadow: var(--sh-glow), 0 20px 60px #000c; color: var(--c-text);
+}
+.sh-root .ui-dialog::backdrop { background: color-mix(in srgb, #02060b 82%, transparent); backdrop-filter: blur(2px); }
+.sh-root .ui-dialog h2 { color: var(--c-accent); font-size: 1.1rem; text-transform: uppercase; }
+.sh-root .sh-inspect { border-width: 2px; }
+
+/* Players */
+.sh-root .sh-player { border: 1px solid var(--sh-steel); border-left-width: 5px; border-radius: 3px; background: linear-gradient(90deg, color-mix(in srgb, var(--owner) 16%, var(--c-panel)), var(--c-panel) 70%); padding: 7px 10px; }
+.sh-root .sh-player-active { outline: none; border-color: var(--c-accent); box-shadow: var(--sh-glow); background: linear-gradient(90deg, color-mix(in srgb, var(--c-accent) 18%, var(--c-panel)), var(--c-panel)); }
+.sh-root .sh-badge, .sh-root .sh-turn-tag { border-radius: 2px; background: var(--c-accent); color: var(--c-bg); letter-spacing: 0.04em; }
+.sh-root .sh-score-tag { border-radius: 2px; border-color: var(--sh-amber); color: var(--sh-amber); }
+.sh-root .sh-swatch { border-radius: 2px; box-shadow: 0 0 6px var(--owner); }
+.sh-root .sh-credits { color: var(--sh-amber); }
+.sh-root .sh-station-empty { border-color: var(--sh-steel); color: var(--c-muted); }
+.sh-root .sh-station { border-top-color: var(--sh-steel); }
+.sh-root .sh-endturn { border-top-color: var(--sh-steel); }
+
+/* Banner / clock */
+.sh-root .sh-banner { border-radius: 3px; border: 1px solid var(--c-accent); background: color-mix(in srgb, var(--c-accent) 12%, var(--c-bg)); color: var(--c-accent); font-size: 0.85rem; text-transform: uppercase; }
+.sh-root .sh-banner-me { background: var(--c-accent); color: var(--c-bg); box-shadow: var(--sh-glow); }
+.sh-root .sh-clock { border-radius: 3px; border: 1px solid var(--sh-edge); font-family: var(--sh-display); font-size: 0.85rem; }
+.sh-root .sh-clock-warn { color: var(--sh-amber); border-color: var(--sh-amber); }
+.sh-root .sh-clock-over { background: #b3261e; color: #fff; border-color: #ff8a80; }
+.sh-root .sh-chip-out { border-radius: 2px; background: #b3261e; }
+.sh-root .sh-progress, .sh-root .sh-preview { color: var(--c-accent); }
+.sh-root .sh-progress-final { color: var(--sh-amber); }
+.sh-root .sh-winner { color: var(--sh-amber); }
+
+/* Roles: console buttons */
+.sh-root .sh-role { border: 1px solid var(--sh-edge); border-radius: 3px; background: linear-gradient(180deg, #1c2d40, #121e2b); transition: border-color 0.15s, box-shadow 0.15s; }
+.sh-root .sh-role:hover { border-color: var(--c-accent); box-shadow: var(--sh-glow); }
+.sh-root .sh-role-on { border-color: var(--c-accent); box-shadow: inset 0 0 0 1px var(--c-accent), var(--sh-glow); background: color-mix(in srgb, var(--c-accent) 16%, var(--c-stall)); }
+.sh-root .sh-role-num { border-radius: 3px; background: var(--c-accent); font-family: var(--sh-display); }
+.sh-root .sh-role-name { font-family: var(--sh-display); font-size: 0.72rem; letter-spacing: 0.04em; }
+.sh-root .sh-role-text, .sh-root .sh-role-caption { font-size: 0.78rem; }
+
+/* Card art frames */
+.sh-root .sh-art { border-radius: 10px; box-shadow: 0 4px 14px #000b, 0 0 0 1px var(--sh-steel); transition: box-shadow 0.15s, filter 0.15s; }
+.sh-root button.sh-art:hover { filter: brightness(1.1); box-shadow: 0 6px 18px #000c, 0 0 0 1px var(--c-accent), var(--sh-glow); }
+.sh-root .sh-art-on { box-shadow: 0 0 0 2px var(--c-accent), 0 0 18px var(--c-accent); }
+.sh-root .sh-pool-backs img { border-radius: 6px; box-shadow: 0 3px 8px #000c, 0 0 0 1px var(--sh-steel); }
+.sh-root .sh-zoom { border: 1px solid var(--sh-edge); background: color-mix(in srgb, var(--c-bg) 85%, transparent); color: var(--c-accent); }
+
+/* Turn head and ability box */
+.sh-root .sh-turnhead h3 { font-size: 1.25rem; color: var(--c-text); text-transform: uppercase; }
+.sh-root .sh-turnhead-kicker { color: var(--sh-amber); }
+.sh-root .sh-turnhead-text { border-left: 3px solid var(--c-accent); border-radius: 2px; background: var(--c-stall); }
+.sh-root .sh-ability { border: 1px dashed var(--c-accent); border-radius: 3px; background: color-mix(in srgb, var(--c-accent) 6%, transparent); }
+.sh-root .sh-step { color: var(--c-accent); font-size: 0.75rem; }
+
+/* Log */
+.sh-root .sh-log-row { border-radius: 2px; border-left-width: 3px; font-size: 0.88rem; }
+.sh-root .sh-log-head { font-family: var(--sh-display); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.sh-root .sh-log-role { border-radius: 2px; }
+
+/* Toasts */
+.sh-root .sh-toast { border: 1px solid var(--sh-edge); border-left-width: 5px; border-radius: 3px; background: linear-gradient(180deg, #14212f, var(--c-bg)); box-shadow: var(--sh-glow), 0 8px 24px #000c; }
+.sh-root .sh-toast-role { border-radius: 2px; }
+
+/* Rules / scores / timer setup */
+.sh-root .sh-rules-section { border-top-color: var(--sh-steel); }
+.sh-root .sh-rules-section > summary { font-family: var(--sh-display); font-size: 0.85rem; text-transform: uppercase; }
+.sh-root .sh-scores th { color: var(--c-accent); font-family: var(--sh-display); font-size: 0.75rem; text-transform: uppercase; }
+.sh-root .sh-scores tr + tr td { border-top: 1px solid var(--sh-steel); }
+.sh-root .sh-timer-setup { border-color: var(--sh-edge); border-radius: 3px; }
+.sh-root .sh-link { color: var(--c-accent); }
+.sh-root .sh-fold > summary::before { color: var(--c-accent); }
+
+/* Scrollbars */
+.sh-root { scrollbar-color: var(--sh-edge) transparent; }
+.sh-root .sh-table, .sh-root .sh-side, .sh-root .sh-log { scrollbar-color: var(--sh-edge) transparent; }
+.sh-root .sh-panel > summary h3, .sh-root .sh-panel > summary { font-family: var(--sh-display); font-size: 0.9rem; text-transform: uppercase; color: var(--c-accent); }
+.sh-root .sh-log-head { font-size: 0.74rem; letter-spacing: 0.03em; }
+.sh-root .ui-btn:disabled { color: var(--c-muted); }

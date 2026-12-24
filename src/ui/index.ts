@@ -27,3 +27,7 @@ export { LocaleToggle } from './controls/LocaleToggle';
 export { BoardFrame } from './table/BoardFrame';
 export { TableShell } from './table/TableShell';
 export { Collapsible } from './table/Collapsible';
+export { useTurnTitle } from './useTurnTitle';
+export { ToolsMenu } from './table/ToolsMenu';
+export { EmoteButton, EmoteToasts } from './emotes/EmoteButton';
+export { withEmotes } from './emotes/withEmotes';

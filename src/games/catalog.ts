@@ -7,6 +7,10 @@ import { Caravan } from './caravan';
 import { Cloudport } from './cloudport';
 import { Reliquary } from './reliquary';
 import { SevenMegastructures } from './seven-megastructures';
+import { Embergate } from './embergate';
+import { CrownAndDagger } from './crown-and-dagger';
+import { Board as CrownBoard, t as crownT } from './crown-and-dagger/client';
+import { Board as EmbergateBoard, t as embergateT } from './embergate/client';
 import {
   Board as MegaBoard, DEFAULT_SETUP as MEGA_SETUP, RoomOptionsForm as MegaOptionsForm, t as megaT,
 } from './seven-megastructures/client';
@@ -100,5 +104,23 @@ export const CATALOG: readonly CatalogEntry[] = [
     maxPlayers: 7,
     setupForm: MegaOptionsForm,
     defaultSetupData: MEGA_SETUP,
+  },
+  {
+    id: 'embergate',
+    title: embergateT('title'),
+    description: embergateT('blurb'),
+    game: Embergate as Game,
+    board: EmbergateBoard as ComponentType<BoardProps>,
+    minPlayers: 2,
+    maxPlayers: 4,
+  },
+  {
+    id: 'crown-and-dagger',
+    title: crownT('title'),
+    description: crownT('blurb'),
+    game: CrownAndDagger as Game,
+    board: CrownBoard as ComponentType<BoardProps>,
+    minPlayers: 2,
+    maxPlayers: 6,
   },
 ];

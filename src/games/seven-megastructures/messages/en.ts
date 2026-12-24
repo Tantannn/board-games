@@ -1,6 +1,6 @@
 export const en = {
   title: '7 MEGASTRUCTURES',
-  blurb: 'Lead a rival faction across three Epochs. Draft modules, trade with your neighbors and build a colossal Megastructure. Most Prestige wins.',
+  blurb: 'Lead a rival faction across three Epochs (7 Wonders). Draft modules, trade with your neighbors and build a colossal Megastructure. Most Prestige wins.',
   epochTurn: 'Epoch {epoch} · Turn {turn}',
   turnsLeft: '{n} turns left until final scoring',
   'score.live': 'Current Prestige',

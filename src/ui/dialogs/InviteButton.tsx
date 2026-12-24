@@ -4,7 +4,7 @@ import { InviteContext } from './inviteContext';
 
 const RESET_MS = 2000;
 
-/** Shows the room code and copies the invite link; renders nothing outside a room. */
+/** Shows the room code and copies the room code; renders nothing outside a room. */
 export const InviteButton = () => {
   const invite = useContext(InviteContext);
 
@@ -21,10 +21,10 @@ export const InviteButton = () => {
   const copy = async () => {
     try {
       // navigator.clipboard is undefined on plain http (LAN play).
-      await navigator.clipboard.writeText(invite.url);
+      await navigator.clipboard.writeText(invite.code);
       setCopied(true);
     } catch {
-      window.prompt(invite.failedLabel, invite.url);
+      window.prompt(invite.failedLabel, invite.code);
     }
   };
 

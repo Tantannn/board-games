@@ -51,34 +51,36 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
   const moves = rawMoves as unknown as ReliquaryMoves;
 
   return (
-    <TableShell
-      title={t('title')}
-      status={winnerName === null ? (
-        <>
-          <span>{t('conclave', { n: G.conclave })}</span>
-          <span>{t('left', { n: conclavesLeft(G.conclave) })}</span>
-          <span className="tb-muted">{t('auctionsMax', { n: auctionsLeftMax(G.handCounts, G.deckSize) })}</span>
-          <span className="tb-muted">{t('deck', { n: G.deckSize })}</span>
-        </>
-      ) : <strong role="status">{t('gameOver', { name: winnerName })}</strong>}
-      turn={winnerName !== null ? null : { mine: actor === me || everyone, text: everyone ? t('everyone') : turnText }}
-      labels={{ rules: t('rules'), close: t('close'), mute: t('soundOn'), unmute: t('soundOff') }}
-      rules={<RulesBody />}
-      wide="right"
-      left={(
-        <>
-          <AuctionPanel G={G} me={me} names={names} moves={moves} />
-          {G.cash[me] !== undefined && <HandPanel G={G} me={me} moves={moves} />}
-        </>
-      )}
-      right={(
-        <>
-          <Standings G={G} me={me} names={names} />
-          <ValuationBoard G={G} />
-          <PlayersPanel G={G} me={me} names={names} avatars={avatars} status={status} />
-          <LogPanel log={G.log} names={names} />
-        </>
-      )}
-    />
+    <div className="rq-root">
+      <TableShell
+        title={t('title')}
+        status={winnerName === null ? (
+          <>
+            <span>{t('conclave', { n: G.conclave })}</span>
+            <span>{t('left', { n: conclavesLeft(G.conclave) })}</span>
+            <span className="tb-muted">{t('auctionsMax', { n: auctionsLeftMax(G.handCounts, G.deckSize) })}</span>
+            <span className="tb-muted">{t('deck', { n: G.deckSize })}</span>
+          </>
+        ) : <strong role="status">{t('gameOver', { name: winnerName })}</strong>}
+        turn={winnerName !== null ? null : { mine: actor === me || everyone, text: everyone ? t('everyone') : turnText }}
+        labels={{ rules: t('rules'), close: t('close'), mute: t('soundOn'), unmute: t('soundOff') }}
+        rules={<RulesBody />}
+        wide="right"
+        left={(
+          <>
+            <AuctionPanel G={G} me={me} names={names} moves={moves} />
+            {G.cash[me] !== undefined && <HandPanel G={G} me={me} moves={moves} />}
+          </>
+        )}
+        right={(
+          <>
+            <Standings G={G} me={me} names={names} />
+            <ValuationBoard G={G} />
+            <PlayersPanel G={G} me={me} names={names} avatars={avatars} status={status} />
+            <LogPanel log={G.log} names={names} />
+          </>
+        )}
+      />
+    </div>
   );
 };

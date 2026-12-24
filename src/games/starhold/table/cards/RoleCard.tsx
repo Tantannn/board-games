@@ -36,6 +36,12 @@ export const RoleCard = ({ id, selected = false, onClick }: RoleCardProps) => {
   return (
     <div className="sh-card-wrap">
       {tile}
+      {art !== null && (
+        <p className="sh-role-caption">
+          <strong>{name}</strong>
+          <span>{t(`role.${id}.text`)}</span>
+        </p>
+      )}
       <IconButton className="ui-card-zoom" label={t('zoom', { name })} onClick={zoom}><span aria-hidden="true">🔍</span></IconButton>
     </div>
   );

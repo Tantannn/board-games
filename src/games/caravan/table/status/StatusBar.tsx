@@ -4,7 +4,7 @@ import { progressOf } from '../../rules/progressLogic';
 import { STAT_ICON } from '../icons';
 import { t } from '../../messages';
 import type { CaravanView } from '../../types';
-import { Button, ExitButton, InviteButton, LocaleToggle, SoundToggle } from '@/ui';
+import { Button, ExitButton, InviteButton, ToolsMenu, useTurnTitle, LocaleToggle, SoundToggle } from '@/ui';
 
 interface StatusBarProps {
   readonly G: CaravanView;
@@ -16,6 +16,9 @@ interface StatusBarProps {
 
 export const StatusBar = ({ G, me, names, winnerName, onRules }: StatusBarProps) => {
   const actor = G.stage.kind === 'turn' ? G.stage.actor : null;
+
+  useTurnTitle(actor === me && winnerName === null, t('yourTurn'));
+
   const progress = progressOf(G.season, G.bells, G.trackSize);
   return (
     <header className="cv-status">
@@ -39,11 +42,13 @@ export const StatusBar = ({ G, me, names, winnerName, onRules }: StatusBarProps)
       )}
       <span className="cv-muted cv-bag"><img className="cv-bag-img" src={bagBackSprite()} alt="" /> {t('bag', { n: G.bagSize })}</span>
       <span className="cv-spacer" />
-      <LocaleToggle />
-      <SoundToggle muteLabel={t('soundOn')} unmuteLabel={t('soundOff')} />
-      <Button size="sm" onClick={onRules}>{t('rules')}</Button>
-      <InviteButton />
-      <ExitButton />
+      <ToolsMenu>
+        <LocaleToggle />
+        <SoundToggle muteLabel={t('soundOn')} unmuteLabel={t('soundOff')} />
+        <Button size="sm" onClick={onRules}>{t('rules')}</Button>
+        <InviteButton />
+        <ExitButton />
+      </ToolsMenu>
     </header>
   );
 };

@@ -1,4 +1,55 @@
-/* Cloudport pieces; the table layout lives in src/ui/table. */
+/* Cloudport: airship port at twilight. Brass fittings, cream tickets, riveted navy panels. */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Nunito+Sans:wght@400;600;700&display=swap');
+
+.cp-root {
+  --c-bg: #0f1a33; --c-panel: #1a2a4d; --c-text: #f6ecd8; --c-muted: #b9c3dc;
+  --c-accent: #f2b45a; --c-stall: #263a66; --c-p7: #e58f5a;
+  --cp-sky-top: #0b1330; --cp-sky-mid: #2a3a73; --cp-sky-low: #8a5f86; --cp-horizon: #f0a679;
+  --cp-brass: #d7a24a; --cp-brass-dark: #8a5d22; --cp-brass-bright: #f6d489; --cp-copper: #c4693a;
+  --cp-paper: #f6ecd8; --cp-paper-2: #e6d4b0; --cp-ink: #2a1c10; --cp-ink-soft: #5b4630;
+  --cp-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --cp-body: 'Nunito Sans', 'Segoe UI', system-ui, sans-serif;
+  --cp-rivet: radial-gradient(circle at 35% 30%, var(--cp-brass-bright), var(--cp-brass-dark) 70%);
+  font-family: var(--cp-body);
+  color: var(--c-text);
+  background:
+    radial-gradient(ellipse 70% 30% at 20% 12%, #ffffff14, transparent 70%),
+    radial-gradient(ellipse 60% 25% at 80% 30%, #ffffff0f, transparent 70%),
+    linear-gradient(180deg, var(--cp-sky-top) 0%, var(--cp-sky-mid) 45%, var(--cp-sky-low) 80%, var(--cp-horizon) 100%);
+  background-color: var(--cp-sky-top);
+}
+.cp-root h1, .cp-root h2, .cp-root h3, .cp-root .ui-btn, .cp-root .tb-banner { font-family: var(--cp-display); letter-spacing: 0.03em; }
+
+/* Shell header + panels */
+.cp-root .tb-status { background: linear-gradient(180deg, #1d2d57, #101c3b); border-bottom: 3px solid var(--cp-brass); box-shadow: 0 4px 16px #0008; }
+.cp-root .tb-title { color: var(--cp-brass-bright); font-weight: 800; letter-spacing: 0.14em; text-shadow: 0 2px 6px #000a; }
+.cp-root .tb-banner { background: #0d173544; border: 1px solid var(--cp-brass-dark); color: var(--cp-brass-bright); font-size: 0.82rem; font-weight: 600; }
+.cp-root .tb-banner-me { background: linear-gradient(180deg, var(--cp-brass-bright), var(--cp-brass)); color: var(--cp-ink); border-color: var(--cp-brass-bright); }
+.cp-root .tb-badge { background: var(--cp-copper); color: var(--cp-paper); }
+.cp-root .tb-muted { color: var(--c-muted); }
+.cp-root .tb-panel { position: relative; padding: 10px 14px 12px; border: 2px solid var(--cp-brass-dark); border-radius: 14px; background: linear-gradient(180deg, #223763f2, #14214aF5); box-shadow: 0 8px 22px #0007, inset 0 1px 0 #f6d4891f, inset 0 0 0 1px #0b133066; }
+.cp-root .tb-panel::before, .cp-root .tb-panel::after { content: ''; position: absolute; top: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--cp-rivet); box-shadow: 0 1px 1px #0009; pointer-events: none; }
+.cp-root .tb-panel::before { left: 6px; }
+.cp-root .tb-panel::after { right: 6px; }
+.cp-root .tb-panel h3 { font-family: var(--cp-display); font-size: 1.02rem; color: var(--cp-brass-bright); padding-bottom: 5px; margin-bottom: 8px; border-bottom: 1px solid #d7a24a55; text-align: center; }
+.cp-root .tb-active { outline: none; border-color: var(--cp-brass-bright); box-shadow: 0 0 22px #f6d48959, 0 8px 22px #0007, inset 0 1px 0 #f6d4892e; }
+.cp-root .tb-log li { background: #ffffff0d; border-left: 3px solid var(--cp-brass-dark); border-radius: 6px; padding: 4px 8px; }
+.cp-root .tb-log li.tb-log-head { border-left-color: var(--cp-brass-bright); color: var(--cp-brass-bright); font-family: var(--cp-display); }
+.cp-root .tb-collapse-head h3 { border-bottom: 0; margin: 0; padding: 0; text-align: left; }
+.cp-root .tb-rules, .cp-root .ui-dialog { background: linear-gradient(180deg, var(--cp-paper), var(--cp-paper-2)); color: var(--cp-ink); border: 3px solid var(--cp-brass); box-shadow: 0 20px 50px #000b; }
+.cp-root .ui-dialog::backdrop { background: #0b1330c0; }
+.cp-root .ui-dialog h2, .cp-root .tb-rules h3 { color: var(--cp-copper); }
+.cp-root .tb-rules .tb-muted, .cp-root .ui-dialog .tb-muted { color: var(--cp-ink-soft); }
+
+/* Buttons: brass plates */
+.cp-root .ui-btn { font-weight: 700; border: 1.5px solid var(--cp-brass); border-radius: 8px; background: linear-gradient(180deg, #324a82, #1f3262); color: var(--c-text); box-shadow: 0 3px 8px #0006, inset 0 1px 0 #f6d4893d; }
+.cp-root .ui-btn:hover:not(:disabled) { border-color: var(--cp-brass-bright); background: linear-gradient(180deg, #3d5898, #263b73); }
+.cp-root .ui-btn-primary { background: linear-gradient(180deg, var(--cp-brass-bright), var(--cp-brass)); color: var(--cp-ink); border-color: var(--cp-brass-bright); }
+.cp-root .ui-btn-primary:hover:not(:disabled) { background: linear-gradient(180deg, #ffe2a0, var(--cp-brass-bright)); }
+.cp-root .ui-dialog .ui-btn:not(.ui-btn-primary) { background: var(--cp-paper); color: var(--cp-ink); }
+.cp-root .ui-btn-secondary { background: linear-gradient(180deg, #324a82, #1f3262); }
+.cp-root :focus-visible { outline: 3px solid var(--cp-brass-bright); outline-offset: 2px; }
+
 .cp-brass { --cp-tone: var(--c-p3); }
 .cp-amber { --cp-tone: var(--c-p7); }
 .cp-silk { --cp-tone: var(--c-p1); }
@@ -54,3 +105,26 @@ span.cp-seat.tb-who { color: var(--tb-player); border-color: var(--tb-player); }
 .cp-chip .cp-cargo-img { width: 1rem; height: 1rem; }
 .cp-preview { font-size: 0.8rem; font-weight: 600; color: var(--c-accent); }
 .cp-buy { display: inline-flex; flex-direction: column; gap: 2px; align-items: flex-start; }
+
+/* Cloudport tickets, lanes and standings */
+.cp-root .cp-seat, .cp-root .cp-pick { background: #0d1735aa; border: 1px solid #b9c3dc55; }
+.cp-root .cp-seat.cp-open { background: linear-gradient(180deg, var(--cp-paper), var(--cp-paper-2)); color: var(--cp-ink); border: 1.5px dashed var(--cp-copper); font-weight: 700; box-shadow: 0 2px 6px #0006; transition: transform 0.14s, box-shadow 0.14s; }
+.cp-root .cp-seat.cp-open:hover { transform: translateY(-2px); box-shadow: 0 6px 12px #0008, 0 0 12px #f6d48966; }
+.cp-root .cp-seat.cp-open .cp-preview { color: var(--cp-copper); }
+.cp-root .cp-pick[aria-pressed='true'] { color: var(--cp-ink); }
+.cp-root .cp-preview { color: var(--cp-brass-bright); }
+.cp-root .cp-ship, .cp-root .cp-share, .cp-root .cp-exchange { background: #0d173566; border-radius: 10px; }
+.cp-root .cp-ship { padding: 6px 10px; border: 1px solid #b9c3dc26; border-left: 4px solid var(--cp-tone); }
+.cp-root .cp-ship-img { filter: drop-shadow(0 4px 6px #0008); }
+.cp-root .cp-exchange { padding: 5px 10px; border-left: 4px solid var(--cp-tone); }
+.cp-root .cp-share { padding: 5px 10px; border-left-width: 4px; }
+.cp-root .cp-lane-head strong { font-family: var(--cp-display); }
+.cp-root .cp-player { border: 1px solid #b9c3dc26; border-left: 5px solid var(--tb-player); background: linear-gradient(90deg, color-mix(in srgb, var(--tb-player) 22%, #14214a), #14214a); }
+.cp-root .cp-worth { font-family: var(--cp-display); color: var(--cp-brass-bright); }
+.cp-root .cp-rank { font-family: var(--cp-display); color: var(--cp-brass); }
+.cp-root .cp-chip { background: #0d173577; border-color: #b9c3dc66; }
+
+/* Chart table */
+.cp-root .cp-map-panel { padding: 10px; background: linear-gradient(180deg, var(--cp-brass), var(--cp-brass-dark)); border: 2px solid var(--cp-brass-bright); }
+.cp-root .cp-map-panel::before, .cp-root .cp-map-panel::after { top: 4px; }
+.cp-root .cp-map-img { border-radius: 8px; box-shadow: inset 0 0 0 2px #2a1c10aa; }

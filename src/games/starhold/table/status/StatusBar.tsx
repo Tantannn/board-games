@@ -6,7 +6,7 @@ import { ROLE_ICON } from '../cards/roleIcons';
 import { gameProgress } from '../../flow/progressLogic';
 import { STAT_ICON } from '../icons';
 import { PhaseClock } from '../../timer/PhaseClock';
-import { Button, ConfirmDialog, InviteButton, LocaleToggle, SoundToggle } from '@/ui';
+import { Button, ConfirmDialog, ExitButton, InviteButton, ToolsMenu, useTurnTitle, LocaleToggle, SoundToggle } from '@/ui';
 
 interface StatusBarProps {
   readonly G: StarholdView;
@@ -21,6 +21,9 @@ interface StatusBarProps {
 
 export const StatusBar = ({ G, me, names, winnerName, onQuit, onRules, onTimeUp }: StatusBarProps) => {
   const stage = G.stage;
+
+  useTurnTitle(stage.kind === 'turn' && stage.actor === me && winnerName === null, t('yourTurnBanner'));
+
   const progress = gameProgress(G.players, G.goal, G.completed);
   return (
     <header className="sh-status">
@@ -52,14 +55,21 @@ export const StatusBar = ({ G, me, names, winnerName, onQuit, onRules, onTimeUp 
       <span className="sh-muted"><img className="sh-back-img" src={sectorBackSprite()} alt="" /> {t('deckInfo', { deck: G.deckSize, discard: G.discardSize })}</span>
       {winnerName === null && <PhaseClock endsAt={G.phaseEndsAt} mode={G.timer.mode} onTimeUp={onTimeUp} />}
       <span className="sh-spacer" />
-      <LocaleToggle />
-      <SoundToggle muteLabel={t('soundOn')} unmuteLabel={t('soundOff')} />
-      <Button size="sm" onClick={onRules}>{t('rules')}</Button>
-      <InviteButton />
-      {onQuit && (
-        <ConfirmDialog triggerLabel={t('quit')} title={t('quitTitle')} message={t('quitMessage')}
-          confirmLabel={t('quitConfirm')} cancelLabel={t('quitCancel')} onConfirm={onQuit} />
-      )}
+      <ToolsMenu>
+        <LocaleToggle />
+        <SoundToggle muteLabel={t('soundOn')} unmuteLabel={t('soundOff')} />
+        <Button size="sm" onClick={onRules}>{t('rules')}</Button>
+        <InviteButton />
+        {/* Quit while playing; after leaving, a plain Home button; once the game is over (or for spectators) the shell's exit. */}
+        {onQuit && (
+          <ConfirmDialog triggerLabel={t('quit')} title={t('quitTitle')} message={t('quitMessage')}
+            confirmLabel={t('quitConfirm')} cancelLabel={t('quitCancel')} onConfirm={onQuit} />
+        )}
+        {!onQuit && G.left.includes(me) && (
+          <Button variant="primary" onClick={() => window.location.assign('/')}>{t('backHome')}</Button>
+        )}
+        {!onQuit && !G.left.includes(me) && <ExitButton />}
+      </ToolsMenu>
     </header>
   );
 };

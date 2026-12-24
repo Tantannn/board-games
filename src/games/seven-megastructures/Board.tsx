@@ -49,32 +49,34 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
   const banner = bannerText(result !== null, reviving, needsPick);
 
   return (
-    <TableShell
-      title={t('title')}
-      status={winnerName === null
-        ? <span>{t('epochTurn', { epoch: G.epoch, turn: G.turn })} · {t('turnsLeft', { n: turnsLeft(G.epoch, G.turn) })}</span>
-        : <strong role="status">{t('gameOver', { name: winnerName })}</strong>}
-      turn={banner === null ? null : { mine: needsPick || reviving, text: banner }}
-      labels={{ rules: t('rules'), close: t('close'), mute: t('soundOn'), unmute: t('soundOff') }}
-      rules={<RulesBody />}
-      left={(
-        <>
-          {result && <ScoreTable result={result} names={names} />}
-          {!result && <LiveScores scores={scoreAll(G)} names={names} me={me} />}
-          {seated && reviving && <RevivePanel G={G} me={me} moves={moves} />}
-          {seated && !reviving && !result && <HandPanel G={G} me={me} names={names} moves={moves} />}
-          {seated && <SectorPanel G={G} owner={me} name={names[me] ?? me} />}
-        </>
-      )}
-      right={(
-        <>
-          <PlayersPanel G={G} me={me} names={names} avatars={avatars} status={status} />
-          {near && [near.left, near.right].filter((id, i, all) => all.indexOf(id) === i).map((id) => (
-            <SectorPanel key={id} G={G} owner={id} name={names[id] ?? id} tag={id === near.left ? t('left') : t('right')} defaultOpen={false} />
-          ))}
-          <LogPanel log={G.log} names={names} />
-        </>
-      )}
-    />
+    <div className="sm-root">
+      <TableShell
+        title={t('title')}
+        status={winnerName === null
+          ? <span>{t('epochTurn', { epoch: G.epoch, turn: G.turn })} · {t('turnsLeft', { n: turnsLeft(G.epoch, G.turn) })}</span>
+          : <strong role="status">{t('gameOver', { name: winnerName })}</strong>}
+        turn={banner === null ? null : { mine: needsPick || reviving, text: banner }}
+        labels={{ rules: t('rules'), close: t('close'), mute: t('soundOn'), unmute: t('soundOff') }}
+        rules={<RulesBody />}
+        left={(
+          <>
+            {result && <ScoreTable result={result} names={names} />}
+            {!result && <LiveScores scores={scoreAll(G)} names={names} me={me} />}
+            {seated && reviving && <RevivePanel G={G} me={me} moves={moves} />}
+            {seated && !reviving && !result && <HandPanel G={G} me={me} names={names} moves={moves} />}
+            {seated && <SectorPanel G={G} owner={me} name={names[me] ?? me} />}
+          </>
+        )}
+        right={(
+          <>
+            <PlayersPanel G={G} me={me} names={names} avatars={avatars} status={status} />
+            {near && [near.left, near.right].filter((id, i, all) => all.indexOf(id) === i).map((id) => (
+              <SectorPanel key={id} G={G} owner={id} name={names[id] ?? id} tag={id === near.left ? t('left') : t('right')} defaultOpen={false} />
+            ))}
+            <LogPanel log={G.log} names={names} />
+          </>
+        )}
+      />
+    </div>
   );
 };

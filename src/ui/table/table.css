@@ -61,3 +61,15 @@
 .tb-collapse:not([open]) > .tb-collapse-head::before { transform: rotate(-90deg); }
 .tb-collapse-head h3 { margin: 0; flex: 1; }
 .tb-collapse[open] > .tb-collapse-head { margin-bottom: 6px; }
+
+.tb-tools { display: flex; align-items: center; gap: 8px; }
+.tb-menu-btn { display: none; }
+.tb-banner-me { font-size: 0.95rem; box-shadow: 0 0 0 0 var(--c-accent); animation: tb-pulse 2s ease-out 3; }
+@keyframes tb-pulse { 70% { box-shadow: 0 0 0 10px transparent; } }
+@media (prefers-reduced-motion: reduce) { .tb-banner-me { animation: none; } }
+@media (max-width: 800px) {
+  .tb-menu-btn { display: inline-flex; }
+  .tb-tools { display: none; width: 100%; flex-wrap: wrap; }
+  .tb-tools[data-open='true'] { display: flex; }
+  .ui-emote-toasts { top: 52px; }
+}

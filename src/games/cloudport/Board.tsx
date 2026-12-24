@@ -44,6 +44,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
   const actor = G.stage.kind === 'over' || winnerName !== null ? null : G.stage.actor;
 
   return (
+    <div className="cp-root">
     <TableShell
       title={t('title')}
       status={winnerName === null
@@ -60,13 +61,13 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
       wide="left"
       left={(
         <>
-          <ActionPanel G={G} me={me} names={names} moves={moves} cash={cash} />
           <BoardMap G={G} names={names} avatars={avatars} cash={cash} onPlace={(spot) => moves.placeSpot(spot)} />
           <FleetPanel G={G} names={names} avatars={avatars} cash={cash} broke={broke} onPlace={(ship) => moves.placeShip(ship)} />
         </>
       )}
       right={(
         <>
+          <ActionPanel G={G} me={me} names={names} moves={moves} cash={cash} />
           {seated && <SharesPanel G={G} me={me} moves={moves} />}
           <ExchangePanel G={G} />
           <PlayersPanel G={G} me={me} names={names} avatars={avatars} status={status} />
@@ -74,5 +75,6 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
         </>
       )}
     />
+    </div>
   );
 };

@@ -2,6 +2,7 @@ import { sectorSprite } from '../../assets';
 import { SECTOR_BY_ID, type SectorId } from '../../constants';
 import { t } from '../../messages';
 import { useInspect } from './inspect';
+import { sectorText } from './sectorText';
 import { IconButton, Pressable } from '@/ui';
 
 interface SectorCardProps {
@@ -16,9 +17,7 @@ export const SectorCard = ({ id, selected = false, onClick }: SectorCardProps) =
 
   const def = SECTOR_BY_ID[id];
   const name = t(`sector.${id}`);
-  // Basic sectors have no effect of their own: say what their type is worth.
-  const own = t(`sector.${id}.text`);
-  const text = own !== '' || def.type === 'experimental' ? own : t(`typeHint.${def.type}`);
+  const text = sectorText(id);
   const label = [name, t(`type.${def.type}`), t('cost', { n: def.cost }), text].filter((s) => s !== '').join('. ');
   const cls = `sh-art sh-type-${def.type} ${selected ? 'sh-art-on' : ''}`;
   const art = <img src={sectorSprite(id)} alt="" loading="lazy" draggable={false} />;

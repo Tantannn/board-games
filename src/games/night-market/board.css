@@ -1,4 +1,17 @@
-/* Uses app tokens from src/app/app.css */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+/* Night Market: lantern-lit bazaar. Palette is defined once here; everything below uses var(). */
+.nm-root {
+  --c-bg: #0e0a20; --c-panel: #1d1640; --c-text: #fdf1dc; --c-muted: #c0b4de;
+  --c-accent: #ffb04a; --c-stall: #2c2358;
+  --nm-ink: #0a0718; --nm-line: #5a3d2a; --nm-lantern: #ff9a3c; --nm-amber: #ffd27a;
+  --nm-teal: #2fd3c0; --nm-saffron: #f6b61c; --nm-paper: #fff0d4; --nm-glow: #ff9a3c4d;
+  --nm-display: 'Fredoka', 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+  --nm-body: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  font-family: var(--nm-body); color: var(--c-text);
+  background: radial-gradient(ellipse at 50% -10%, #3a1f4ccc 0%, transparent 55%), radial-gradient(ellipse at 90% 100%, #123a4a66 0%, transparent 50%), var(--c-bg);
+}
+.nm-root h1, .nm-root h2, .nm-root h3, .nm-root h4, .nm-root .ui-btn, .nm-root .tb-banner, .nm-root .nm-title { font-family: var(--nm-display); letter-spacing: 0.02em; }
 .nm-root { position: relative; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
 
 /* Status bar */
@@ -11,7 +24,6 @@
 .nm-phases { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
 .nm-phases li { padding: 2px 10px; border-radius: 999px; background: var(--c-stall); color: var(--c-muted); font-size: 0.8rem; }
 .nm-phases .nm-phase-on { background: var(--c-accent); color: var(--c-bg); font-weight: 700; }
-.nm-status-actions { margin-left: auto; display: flex; gap: 8px; }
 
 /* Main layout: board fills the space, sidebar scrolls */
 .nm-main {
@@ -90,8 +102,6 @@
   .nm-map-col { position: sticky; top: 0; z-index: 3; background: var(--c-bg); padding-bottom: 4px; }
   .nm-map-col > .nm-zoom-area { flex: none; height: 42dvh; }
   .nm-plotinfo { font-size: 0.78rem; min-height: 4.2em; }
-  .nm-status-actions { margin-left: 0; flex-wrap: wrap; align-items: center; }
-  .nm-status-actions .ui-btn { padding-inline: 10px; }
   .nm-root .nm-toasts { top: auto; bottom: 8px; }
 }
 
@@ -243,3 +253,70 @@ button.nm-tag { cursor: pointer; }
 .nm-live-parts { grid-area: parts; display: flex; flex-wrap: wrap; gap: 4px; }
 .nm-part { font-size: 0.72rem; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--owner); }
 .nm-preview { margin: 4px 0; font-size: 0.82rem; color: var(--c-accent); }
+
+/* ===== Lantern theme: surfaces, buttons, chips ===== */
+.nm-root .nm-status, .nm-root .tb-status { background: linear-gradient(180deg, #2a1a47, var(--c-bg)); border-bottom: 2px solid var(--nm-line); box-shadow: 0 4px 18px #000a, 0 1px 0 var(--nm-glow); }
+.nm-root .nm-title { font-size: 1.5rem; font-weight: 700; color: var(--nm-amber); text-shadow: 0 0 14px var(--nm-glow), 0 2px 4px #000c; }
+.nm-root .nm-night { color: var(--nm-paper); font-weight: 700; }
+.nm-root .nm-phases li { background: #ffffff0f; border: 1px solid #ffffff1a; color: var(--c-muted); font-family: var(--nm-display); font-weight: 500; }
+.nm-root .nm-phases .nm-phase-on { background: linear-gradient(180deg, var(--nm-amber), var(--nm-lantern)); color: var(--nm-ink); border-color: var(--nm-amber); box-shadow: 0 0 14px var(--nm-glow); }
+.nm-root .nm-clock { background: #ffffff12; border: 1px solid var(--nm-teal); color: var(--nm-teal); }
+
+.nm-root .nm-panel, .nm-root .tb-panel { background: linear-gradient(180deg, #261c52f2, #170f38fa); border: 1.5px solid var(--nm-line); border-radius: 14px; box-shadow: 0 6px 18px #000a, inset 0 1px 0 #ffd27a1f; }
+.nm-root .nm-panel h3, .nm-root .tb-panel h3, .nm-root .tb-collapse-head { font-family: var(--nm-display); color: var(--nm-amber); font-size: 1.05rem; font-weight: 600; }
+.nm-root .nm-hand { border-color: var(--nm-lantern); }
+.nm-root .nm-waiting { border-color: var(--nm-amber); }
+.nm-root .nm-muted, .nm-root .tb-muted { color: var(--c-muted); }
+.nm-root .nm-plotinfo { background: linear-gradient(180deg, #261c52, #1a1240); border: 1px solid var(--nm-line); border-radius: 12px; color: var(--c-text); }
+
+.nm-root .ui-btn { font-family: var(--nm-display); font-weight: 600; border-radius: 999px; letter-spacing: 0.02em; transition: transform 0.12s, box-shadow 0.2s, border-color 0.2s; }
+.nm-root .ui-btn-secondary { background: linear-gradient(180deg, #382c6c, #241a4c); border: 1.5px solid var(--nm-line); color: var(--nm-paper); box-shadow: 0 3px 8px #0008, inset 0 1px 0 #ffd27a26; }
+.nm-root .ui-btn-secondary:hover:not(:disabled) { border-color: var(--nm-amber); box-shadow: 0 0 14px var(--nm-glow), 0 3px 8px #0008; }
+.nm-root .ui-btn-primary { background: linear-gradient(180deg, var(--nm-amber), var(--nm-lantern)); color: var(--nm-ink); border: 1.5px solid var(--nm-amber); box-shadow: 0 0 16px var(--nm-glow), 0 3px 8px #0008, inset 0 1px 0 #fff6; }
+.nm-root .ui-btn-primary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 0 24px var(--nm-lantern), 0 4px 10px #0009; }
+.nm-root .ui-btn:disabled { opacity: 0.5; }
+.nm-root .ui-select, .nm-root .ui-stepper input { background: var(--nm-ink); border-color: var(--nm-line); border-radius: 999px; color: var(--c-text); }
+.nm-root .ui-icon-round { background: #382c6c; border-color: var(--nm-line); }
+.nm-root .tb-badge, .nm-root .tb-banner-me { background: var(--nm-saffron); color: var(--nm-ink); }
+.nm-root :focus-visible { outline: 2px solid var(--nm-teal); outline-offset: 2px; }
+
+/* Board: framed like a lit stall front */
+.nm-root .nm-board-wrap { border-radius: 16px; border: 2px solid var(--nm-line); background: radial-gradient(ellipse at 50% 40%, #2a1a47, var(--nm-ink)); box-shadow: 0 0 0 1px #000, 0 0 28px var(--nm-glow), inset 0 0 30px #000a; }
+.nm-root .nm-board-img { border-radius: 10px; }
+.nm-root .nm-zoom-controls { background: #170f38e6; border: 1px solid var(--nm-line); }
+.nm-root .nm-stall:hover { border-color: var(--nm-amber); filter: brightness(1.25); box-shadow: 0 0 12px var(--nm-glow); }
+.nm-root .nm-picked, .nm-root .nm-owned .nm-candidate { outline-color: var(--nm-teal); }
+.nm-root .nm-fresh::after { background: var(--nm-teal); box-shadow: 0 0 6px var(--nm-teal); }
+.nm-root .nm-stall-num { background: var(--nm-ink); color: var(--nm-amber); }
+
+/* Cards, tags, chips */
+.nm-root .nm-card { background: linear-gradient(180deg, #382c6c, #271d54); border: 1.5px solid #ffffff1f; border-radius: 12px; box-shadow: 0 2px 6px #0007; transition: border-color 0.2s, box-shadow 0.2s, transform 0.12s; }
+.nm-root .nm-card:not(:disabled):hover { border-color: var(--nm-amber); transform: translateY(-1px); }
+.nm-root .nm-card-on { border-color: var(--nm-amber); background: linear-gradient(180deg, #5b3a2c, #3a2744); box-shadow: 0 0 14px var(--nm-glow); }
+.nm-root .nm-card-count { color: var(--nm-amber); font-family: var(--nm-display); }
+.nm-root .nm-card-set { color: var(--c-muted); }
+.nm-root .nm-tag, .nm-root .nm-type-chip, .nm-root .nm-badge { background: #ffffff12; border: 1px solid #ffffff2e; color: var(--c-text); }
+.nm-root .nm-tag-on { background: var(--nm-amber); color: var(--nm-ink); border-color: var(--nm-amber); }
+.nm-root .nm-badge-off { color: var(--nm-amber); }
+.nm-root .nm-supply li, .nm-root .nm-step { background: #ffffff0f; border: 1px solid #ffffff17; border-radius: 10px; }
+.nm-root .nm-offer { border-top-color: #ffffff1f; }
+.nm-root .nm-offer-side { border-radius: 12px; }
+.nm-root .nm-timer-setup { border-color: var(--nm-line); }
+.nm-root .nm-coin-img { filter: drop-shadow(0 0 4px var(--nm-glow)); }
+.nm-root .nm-swatch { box-shadow: 0 0 8px var(--owner); }
+
+/* Standings */
+.nm-root .nm-live-card { border: 1px solid #ffffff1a; border-left: 5px solid var(--owner); background: linear-gradient(90deg, color-mix(in srgb, var(--owner) 24%, #1d1640), #1d1640); box-shadow: 0 2px 8px #0008; }
+.nm-root .nm-live-rank, .nm-root .nm-live-total { font-family: var(--nm-display); color: var(--nm-amber); }
+.nm-root .nm-part { background: #0a071880; border-color: color-mix(in srgb, var(--owner) 70%, #fff 10%); }
+.nm-root .nm-preview, .nm-root .nm-link, .nm-root .nm-income { color: var(--nm-teal); }
+.nm-root .nm-chain-pay { color: var(--nm-teal); }
+
+/* Log, toasts, rules dialog */
+.nm-root .nm-log-night h4, .nm-root .nm-rules-sec h3 { font-family: var(--nm-display); color: var(--nm-amber); border-bottom-color: var(--nm-line); }
+.nm-root .nm-log-big { background: linear-gradient(90deg, #ff9a3c33, #ff9a3c0d); border-left: 3px solid var(--nm-lantern); }
+.nm-root .nm-toast { background: linear-gradient(180deg, #2c2358, #1a1240); border: 1px solid var(--nm-line); border-left-width: 4px; box-shadow: 0 8px 24px #000c, 0 0 16px var(--nm-glow); }
+.nm-root .nm-toast-place, .nm-root .nm-toast-night { border-left-color: var(--nm-teal); }
+.nm-root .nm-dialog { background: linear-gradient(180deg, #2a2056, #170f38); border: 2px solid var(--nm-lantern); border-radius: 18px; box-shadow: 0 0 40px var(--nm-glow), 0 20px 50px #000c; }
+.nm-root .nm-dialog::backdrop { background: color-mix(in srgb, var(--nm-ink) 82%, transparent); }
+.nm-root .nm-dialog h2 { font-family: var(--nm-display); color: var(--nm-amber); }

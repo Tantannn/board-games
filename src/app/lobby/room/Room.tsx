@@ -7,12 +7,14 @@ import { failed, IDLE, PENDING, type RequestState } from '../api/requestState';
 import { loadSeat, saveSeat, type Seat } from '../api/seat';
 import { t } from '../../messages';
 import { SERVER_URL } from '../api/serverUrl';
-import { AvatarPicker, Button, ExitContext, firstFreeAvatar, InviteContext, takenAvatars, type AvatarId } from '@/ui';
+import { AvatarPicker, Button, ExitContext, firstFreeAvatar, InviteContext, takenAvatars, withEmotes, type AvatarId } from '@/ui';
 import { CopyLink } from './CopyLink';
 import { WaitingRoom } from './WaitingRoom';
 import '../lobby.css';
 
 const lobby = new LobbyClient({ server: SERVER_URL });
+
+const emoteLabels = () => ({ openLabel: t('emote'), senderLabel: (sender: string) => t('emoteFrom', { n: Number(sender) + 1 }) });
 
 interface RoomProps {
   readonly entry: CatalogEntry;
@@ -23,7 +25,7 @@ interface RoomProps {
 export const Room = ({ entry, matchID, onExit }: RoomProps) => {
   // Lazy init: one client component per mounted room (Room is keyed by match in App).
   const [GameClient] = useState(() =>
-    Client({ game: entry.game, board: entry.board, multiplayer: SocketIO({ server: SERVER_URL }), debug: false }),
+    Client({ game: entry.game, board: withEmotes(entry.board, emoteLabels), multiplayer: SocketIO({ server: SERVER_URL }), debug: false }),
   );
   const [seat, setSeat] = useState<Seat | null>(() => loadSeat(matchID));
   const [name, setName] = useState('');
@@ -71,7 +73,7 @@ export const Room = ({ entry, matchID, onExit }: RoomProps) => {
       }}>
         <InviteContext.Provider value={{
           code: matchID, url: window.location.href, roomLabel: t('roomCode'),
-          copyLabel: t('copyInvite'), copiedLabel: t('copied'), failedLabel: t('copyFailed'),
+          copyLabel: t('copyInvite'), copiedLabel: t('copied'), failedLabel: t('copyFailed'), menuLabel: t('menu'),
         }}>
           <WaitingRoom lobby={lobby} gameId={entry.id} title={entry.title} matchID={matchID} me={seat.playerID}
             credentials={seat.credentials} onExit={onExit}>

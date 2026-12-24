@@ -2,7 +2,7 @@ import { ROLE, SECTOR_BY_ID } from '../../constants';
 import { t } from '../../messages';
 import { buildCost, hasSector } from '../../sectors/sectorLogic';
 import type { BuildPayment, StarholdMoves, StarholdView } from '../../types';
-import { SectorCard } from '../cards/SectorCard';
+import { sectorText } from '../cards/sectorText';
 import { previewBuild } from '../../scoring/liveScoreLogic';
 import { Button } from '@/ui';
 
@@ -58,8 +58,9 @@ export const BuildPanel = ({ G, me, selected, moves, onSpent }: BuildPanelProps)
       </h3>
       {card !== undefined && (
         <div className="sh-build-preview">
-          <SectorCard id={card} selected />
+          <p className="sh-build-name"><strong>{t(`sector.${card}`)}</strong> <span className="sh-muted">{t(`type.${SECTOR_BY_ID[card].type}`)}</span></p>
           <p>{t('build.cost', { cost: toPay, credits: player.credits })}</p>
+          {sectorText(card) !== '' && <p className="sh-build-text">{sectorText(card)}</p>}
         </div>
       )}
       {preview && <p className="sh-preview">{t('build.preview', { points: signed(preview.points), credits: signed(preview.credits), left: preview.sectorsToGoal })}</p>}

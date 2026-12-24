@@ -13,7 +13,6 @@ import { RulesDialog } from './table/status/RulesDialog';
 import { ScorePanel } from './table/players/ScorePanel';
 import { SectorActions } from './table/play/SectorActions';
 import { SectorCard } from './table/cards/SectorCard';
-import { LiveScores } from './table/status/LiveScores';
 import { liveScores } from './scoring/liveScoreLogic';
 import { StatusBar } from './table/status/StatusBar';
 import { ToastStack } from './table/log/ToastStack';
@@ -22,6 +21,7 @@ import { TurnPanel } from './table/play/TurnPanel';
 import { HOLO_MAX_MARKS, ROLE } from './constants';
 import type { StarholdMoves, StarholdView } from './types';
 import './board.css';
+import './theme.css';
 import { Button, seatAvatars } from '@/ui';
 
 const asResult = (gameover: unknown): StarholdResult | null =>
@@ -56,6 +56,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
   const status = seatStatus(Object.keys(G.players), matchData, G.left);
   const result = asResult(ctx.gameover);
   const seated = G.players[me] !== undefined;
+  const scores = seated && result === null ? liveScores(G, me) : null;
   const iLeft = G.left.includes(me);
   const playing = seated && result === null && !iLeft;
   const stage = G.stage;
@@ -101,7 +102,18 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
       <main className="sh-main">
         <div className="sh-table">
           {result && <ScorePanel result={result} names={names} />}
-          <PlayersPanel G={G} me={me} names={names} avatars={avatars} status={status} renderSectorAction={sectorAction} />
+          <PlayersPanel G={G} me={me} names={names} avatars={avatars} status={status} scores={scores} renderSectorAction={sectorAction} />
+        {seated && (
+          <section className="sh-panel">
+            <h3>{t('yourHand')} <span className="sh-muted">{G.myRoles.length > 0 ? G.myRoles.map((r) => t(`role.${r}`)).join(', ') : ''}</span></h3>
+            <div className="sh-cards sh-hand">
+              {G.hand.length === 0 && <span className="sh-muted">{t('handEmpty')}</span>}
+              {G.hand.map((c, i) => (
+                <SectorCard key={`${c}-${i}`} id={c} selected={selected.includes(i)} onClick={() => toggle(i)} />
+              ))}
+            </div>
+          </section>
+        )}
         </div>
         <aside className="sh-side">
           {playing && <DraftPanel G={G} me={me} names={names} moves={moves} />}
@@ -131,19 +143,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
               <a className="sh-link" href="/">{t('backHome')}</a>
             </section>
           )}
-          {seated && (
-            <section className="sh-panel">
-              <h3>{t('yourHand')} <span className="sh-muted">{G.myRoles.length > 0 ? G.myRoles.map((r) => t(`role.${r}`)).join(', ') : ''}</span></h3>
-              <div className="sh-cards">
-                {G.hand.length === 0 && <span className="sh-muted">{t('handEmpty')}</span>}
-                {G.hand.map((c, i) => (
-                  <SectorCard key={`${c}-${i}`} id={c} selected={selected.includes(i)} onClick={() => toggle(i)} />
-                ))}
-              </div>
-            </section>
-          )}
           {playing && <BuildPanel G={G} me={me} selected={selected} moves={moves} onSpent={() => setSelected([])} />}
-          {seated && result === null && <LiveScores scores={liveScores(G, me)} names={names} me={me} />}
           <LogPanel log={G.log} names={names} />
         </aside>
       </main>

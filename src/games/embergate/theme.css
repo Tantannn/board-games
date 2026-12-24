@@ -1,0 +1,80 @@
+/* Embergate: ember-lit space empire. Deep indigo, ember-orange rim light, molten-gold accents. */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;700&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+.eg-root {
+  --c-bg: #0b0920; --c-panel: #15123a; --c-text: #f7ead6; --c-muted: #bdb2dc;
+  --c-accent: #ffb347; --c-stall: #221d52;
+  --eg-ember: #ff7a2f; --eg-ember-deep: #b8430f; --eg-gold: #ffd27a; --eg-ink: #07051a;
+  --eg-rim: color-mix(in srgb, var(--eg-ember) 55%, transparent);
+  --eg-glass-top: color-mix(in srgb, var(--c-panel) 94%, transparent);
+  --eg-glass-bot: color-mix(in srgb, var(--c-bg) 96%, transparent);
+  --eg-glow: 0 0 22px color-mix(in srgb, var(--eg-ember) 35%, transparent);
+  --eg-shadow: 0 8px 22px rgb(0 0 0 / 0.55);
+  --eg-display: 'Cinzel', 'Trajan Pro', Georgia, 'Times New Roman', serif;
+  --eg-title: 'Cinzel Decorative', 'Cinzel', Georgia, serif;
+  --eg-body: 'Nunito Sans', system-ui, 'Segoe UI', sans-serif;
+  font-family: var(--eg-body);
+  color: var(--c-text);
+  background:
+    radial-gradient(ellipse at 15% 0%, color-mix(in srgb, var(--eg-ember) 16%, transparent), transparent 55%),
+    radial-gradient(ellipse at 90% 100%, color-mix(in srgb, #5b3fd0 22%, transparent), transparent 60%),
+    var(--c-bg);
+}
+.eg-root h1, .eg-root h2, .eg-root h3, .eg-root .ui-btn, .eg-root .tb-banner, .eg-root .eg-rank, .eg-root .eg-power b { font-family: var(--eg-display); letter-spacing: 0.04em; }
+
+/* Header */
+.eg-root .tb-status { background: linear-gradient(180deg, var(--eg-glass-top), var(--eg-glass-bot)); border-bottom: 1px solid var(--eg-rim); box-shadow: 0 4px 18px rgb(0 0 0 / 0.5), 0 1px 0 color-mix(in srgb, var(--eg-ember) 25%, transparent); }
+.eg-root .tb-title { font-family: var(--eg-title); color: var(--eg-gold); letter-spacing: 0.18em; text-shadow: 0 0 14px color-mix(in srgb, var(--eg-ember) 70%, transparent), 0 2px 4px #000; }
+.eg-root .tb-banner { background: color-mix(in srgb, var(--eg-ember) 16%, var(--c-bg)); border: 1px solid var(--eg-rim); color: var(--eg-gold); font-size: 0.8rem; font-weight: 700; }
+.eg-root .tb-banner-me { background: linear-gradient(180deg, var(--eg-gold), var(--eg-ember)); color: var(--eg-ink); border-color: var(--eg-gold); }
+
+/* Glass panels with ember rim light */
+.eg-root .tb-panel { background: linear-gradient(180deg, var(--eg-glass-top), var(--eg-glass-bot)); border: 1px solid var(--eg-rim); border-radius: 14px; box-shadow: var(--eg-shadow), inset 0 1px 0 color-mix(in srgb, var(--eg-gold) 18%, transparent); }
+.eg-root .tb-panel h3 { color: var(--eg-gold); font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.1em; }
+.eg-root .tb-active { outline-color: var(--eg-gold); box-shadow: var(--eg-glow); }
+.eg-root .tb-muted { color: var(--c-muted); }
+.eg-root .tb-log li { background: color-mix(in srgb, var(--c-text) 5%, transparent); border-left: 3px solid var(--eg-rim); border-radius: 6px; padding: 4px 8px; }
+.eg-root .tb-log li.tb-log-head, .eg-root .tb-log-head { border-left-color: var(--eg-gold); color: var(--eg-gold); }
+.eg-root .tb-rules h3 { color: var(--eg-gold); }
+
+/* Buttons, selects, dialogs */
+.eg-root .ui-btn { border: 1px solid var(--eg-rim); background: linear-gradient(180deg, var(--c-stall), var(--c-panel)); color: var(--c-text); box-shadow: 0 2px 8px rgb(0 0 0 / 0.5), inset 0 1px 0 color-mix(in srgb, var(--eg-gold) 22%, transparent); transition: box-shadow 0.15s, border-color 0.15s; }
+.eg-root .ui-btn:hover:not(:disabled) { border-color: var(--eg-gold); box-shadow: var(--eg-glow), 0 2px 8px rgb(0 0 0 / 0.5); }
+.eg-root .ui-btn-primary { background: linear-gradient(180deg, var(--eg-gold), var(--eg-ember)); color: var(--eg-ink); border-color: var(--eg-gold); font-weight: 700; }
+.eg-root .ui-btn:focus-visible, .eg-root .ui-select:focus-visible, .eg-root input:focus-visible, .eg-root summary:focus-visible { outline: 3px solid var(--eg-gold); outline-offset: 2px; }
+.eg-root .ui-select, .eg-root input, .eg-root select { background: var(--eg-ink); border-color: var(--eg-rim); color: var(--c-text); }
+.eg-root .ui-dialog { background: linear-gradient(180deg, var(--c-panel), var(--c-bg)); border: 1px solid var(--eg-rim); box-shadow: var(--eg-glow), 0 20px 50px rgb(0 0 0 / 0.7); }
+.eg-root .ui-dialog h2 { font-family: var(--eg-display); color: var(--eg-gold); }
+.eg-root .ui-dialog::backdrop { background: color-mix(in srgb, var(--eg-ink) 82%, transparent); }
+
+/* Map: the hero, framed like a glowing viewport */
+.eg-root .eg-map-panel { padding: 10px; border: 1px solid var(--eg-gold); box-shadow: var(--eg-shadow), 0 0 34px color-mix(in srgb, var(--eg-ember) 38%, transparent), inset 0 0 0 4px var(--c-bg), inset 0 0 0 5px var(--eg-rim); }
+.eg-root .eg-map-scroll { border-radius: 10px; box-shadow: inset 0 0 40px rgb(0 0 0 / 0.55); }
+.eg-root .eg-map { border-radius: 10px; background: var(--eg-ink); }
+.eg-root .eg-edge { stroke: var(--eg-gold); opacity: 0.5; }
+.eg-root .eg-planet { stroke: var(--eg-gold); filter: drop-shadow(0 0 6px color-mix(in srgb, var(--eg-ember) 60%, transparent)) drop-shadow(0 2px 4px rgb(0 0 0 / 0.7)); }
+.eg-root .eg-gate { stroke: var(--eg-ember); fill: var(--eg-ink); filter: drop-shadow(0 0 6px color-mix(in srgb, var(--eg-ember) 70%, transparent)); }
+.eg-root .eg-label { fill: var(--c-text); }
+.eg-root .eg-order, .eg-root .eg-picked .eg-planet, .eg-root .eg-picked .eg-gate { fill: var(--eg-gold); stroke: var(--eg-gold); }
+.eg-root .eg-picked .eg-planet { fill: var(--eg-tone, var(--c-panel)); }
+.eg-root .eg-count { stroke: var(--eg-ink); }
+
+/* Hand cards: suit-tinted, painted-card feel */
+.eg-root .eg-card { background: linear-gradient(160deg, color-mix(in srgb, var(--eg-suit) 18%, var(--c-panel)), var(--c-bg)); border: 2px solid var(--eg-suit); box-shadow: 0 4px 12px rgb(0 0 0 / 0.5); transition: transform 0.12s, box-shadow 0.15s; }
+.eg-root .eg-card:hover { box-shadow: 0 0 16px color-mix(in srgb, var(--eg-suit) 60%, transparent), 0 4px 12px rgb(0 0 0 / 0.5); }
+.eg-root .eg-card[aria-pressed='true'] { background: linear-gradient(160deg, var(--eg-suit), color-mix(in srgb, var(--eg-suit) 60%, var(--eg-ink))); color: var(--eg-ink); box-shadow: 0 0 20px color-mix(in srgb, var(--eg-suit) 70%, transparent); transform: translateY(-3px); }
+.eg-root .eg-card[aria-pressed='true'] .eg-pips { color: var(--eg-ink); }
+.eg-root .eg-card:focus-visible { outline: 3px solid var(--eg-gold); outline-offset: 2px; }
+.eg-root .eg-suit-icon { filter: drop-shadow(0 0 4px color-mix(in srgb, var(--eg-suit, var(--eg-ember)) 60%, transparent)); }
+
+/* Players, court, chips */
+.eg-root .eg-player { background: linear-gradient(90deg, color-mix(in srgb, var(--tb-player) 14%, var(--c-panel)), var(--c-panel)); border: 1px solid var(--eg-rim); border-left: 4px solid var(--tb-player); }
+.eg-root .eg-player.tb-active { border-color: var(--eg-gold); }
+.eg-root .eg-portrait { border: 2px solid var(--tb-player); box-shadow: 0 0 12px color-mix(in srgb, var(--tb-player) 45%, transparent), 0 4px 10px rgb(0 0 0 / 0.5); }
+.eg-root .eg-power b { color: var(--eg-gold); text-shadow: 0 0 10px color-mix(in srgb, var(--eg-ember) 60%, transparent); }
+.eg-root .eg-chip { background: color-mix(in srgb, var(--c-text) 6%, transparent); border-color: var(--eg-rim); }
+.eg-root .eg-court-card, .eg-root .eg-amb li { background: linear-gradient(180deg, var(--c-stall), var(--c-panel)); border: 1px solid var(--eg-rim); border-radius: 10px; }
+.eg-root .eg-court-art, .eg-root .eg-court-card .ui-zoomimg { border-radius: 8px; box-shadow: 0 0 0 1px var(--eg-rim), 0 4px 10px rgb(0 0 0 / 0.5); }
+.eg-root .eg-amb-on strong { color: var(--eg-gold); }
+.eg-root .eg-ability { border-top-color: var(--eg-rim); }
+.eg-root .eg-warn { border-color: var(--c-p0); color: var(--c-p0); }

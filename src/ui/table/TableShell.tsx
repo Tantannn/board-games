@@ -2,6 +2,9 @@ import { useRef, type ReactNode } from 'react';
 import { Button } from '../controls/Button';
 import { ExitButton } from '../dialogs/ExitButton';
 import { InviteButton } from '../dialogs/InviteButton';
+import { EmoteToasts } from '../emotes/EmoteButton';
+import { ToolsMenu } from './ToolsMenu';
+import { useTurnTitle } from '../useTurnTitle';
 import { SoundToggle } from '../controls/SoundToggle';
 import { LocaleToggle } from '../controls/LocaleToggle';
 import './table.css';
@@ -23,6 +26,8 @@ interface TableShellProps {
 }
 
 export const TableShell = ({ title, status, turn, labels, rules, left, right, wide }: TableShellProps) => {
+  useTurnTitle(turn?.mine ?? false, turn?.text ?? '');
+
   const dialog = useRef<HTMLDialogElement>(null);
 
   return (
@@ -32,12 +37,15 @@ export const TableShell = ({ title, status, turn, labels, rules, left, right, wi
         {status}
         {turn && <span className={`tb-banner ${turn.mine ? 'tb-banner-me' : ''}`}>{turn.text}</span>}
         <span className="tb-spacer" />
-        <LocaleToggle />
-        <SoundToggle muteLabel={labels.mute} unmuteLabel={labels.unmute} />
-        <Button size="sm" onClick={() => dialog.current?.showModal()}>{labels.rules}</Button>
-        <InviteButton />
-        <ExitButton />
+        <ToolsMenu>
+          <LocaleToggle />
+          <SoundToggle muteLabel={labels.mute} unmuteLabel={labels.unmute} />
+          <Button size="sm" onClick={() => dialog.current?.showModal()}>{labels.rules}</Button>
+          <InviteButton />
+          <ExitButton />
+        </ToolsMenu>
       </header>
+      <EmoteToasts />
       <dialog ref={dialog} className="ui-dialog tb-rules">
         <h2>{title}</h2>
         {rules}

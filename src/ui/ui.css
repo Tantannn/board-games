@@ -69,3 +69,14 @@
 .ui-avatar-choice:disabled { opacity: 0.3; cursor: not-allowed; }
 .ui-zoomimg-caption { line-height: 1.4; max-width: 60ch; margin-top: 8px; }
 .ui-zoomimg-caption p { margin: 2px 0 0; color: var(--c-muted); }
+
+.ui-emote { position: relative; margin-left: auto; display: inline-flex; }
+.ui-emote-palette { position: absolute; top: calc(100% + 6px); right: 0; z-index: 30; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 6px; border-radius: 10px; background: var(--c-panel); border: 1px solid var(--c-muted); box-shadow: 0 6px 18px rgb(0 0 0 / 0.5); }
+.ui-emote-opt { font-size: 1.5rem; line-height: 1; padding: 6px; border-radius: 8px; background: transparent; border: 0; cursor: pointer; }
+.ui-emote-opt:hover, .ui-emote-opt:focus-visible { background: var(--c-stall); transform: scale(1.2); }
+.ui-emote-toasts { position: fixed; top: 64px; right: 12px; z-index: 40; display: grid; gap: 6px; justify-items: end; pointer-events: none; }
+.ui-emote-toast { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: var(--c-panel); border: 1px solid var(--c-accent); animation: ui-emote-in 0.25s ease-out; }
+.ui-emote-big { font-size: 1.8rem; line-height: 1; }
+.ui-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@keyframes ui-emote-in { from { transform: translateY(-8px) scale(0.8); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ui-emote-toast { animation: none; } }
