@@ -1,6 +1,7 @@
 import type { BoardProps } from 'boardgame.io/react';
 import { displayNames, seatStatus, useLogSfx, useSfxOnRise } from '@/lib';
 import { t } from './messages';
+import { hintFor } from './table/hintLogic';
 import { sfxFor } from './sounds';
 import { AuctionPanel } from './table/auction/AuctionPanel';
 import { HandPanel } from './table/auction/HandPanel';
@@ -63,6 +64,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
           </>
         ) : <strong role="status">{t('gameOver', { name: winnerName })}</strong>}
         turn={winnerName !== null ? null : { mine: actor === me || everyone, text: everyone ? t('everyone') : turnText }}
+        hint={hintFor(G, me)}
         labels={{ rules: t('rules'), close: t('close'), mute: t('soundOn'), unmute: t('soundOff') }}
         rules={<RulesBody />}
         wide="right"

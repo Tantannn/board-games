@@ -77,7 +77,7 @@ export const BattleForm = ({ G, me, names, picked, run }: FormProps) => {
       )}
       {warrior && <span className="tb-muted">{t('warHint')}</span>}
       <label className="eg-check"><input type="checkbox" checked={focus} onChange={(e) => setFocus(e.target.checked)} /> {t('fFocus')}</label>
-      <Button variant="primary" size="sm" disabled={!sys || foeId === '' || total === 0 || total > cap} onClick={() => run({ sys, defender: foeId, dice, ...(pick === '' ? {} : { ransack: Number(pick) }), ...(vox && choice.value !== '' ? { choice: voxParam(vox, choice) } : {}), ...(targets.length > 0 && raidLoot.length > 0 ? { loot: raidLoot } : {}), ...(moveFrom ? { moveFrom } : {}), ...(moveAfter ? { moveAfter } : {}), ...(focus ? { focus } : {}) })}>{t('doIt')}</Button>
+      <Button variant="primary" size="sm" data-hint="run" disabled={!sys || foeId === '' || total === 0 || total > cap} onClick={() => run({ sys, defender: foeId, dice, ...(pick === '' ? {} : { ransack: Number(pick) }), ...(vox && choice.value !== '' ? { choice: voxParam(vox, choice) } : {}), ...(targets.length > 0 && raidLoot.length > 0 ? { loot: raidLoot } : {}), ...(moveFrom ? { moveFrom } : {}), ...(moveAfter ? { moveAfter } : {}), ...(focus ? { focus } : {}) })}>{t('doIt')}</Button>
     </>
   );
 };

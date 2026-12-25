@@ -4,7 +4,7 @@
 
 .cv-root {
   --c-bg: #e8d5ac; --c-panel: #f8eed6; --c-text: #3a2616; --c-muted: #6a4f33;
-  --c-accent: #a5421f; --c-stall: #eed9b0;
+  --c-accent: #a5421f; --c-hint: #007d8a; --c-stall: #eed9b0;
   --c-p0: #a8321e; --c-p1: #1d5a96; --c-p2: #2c7a4b; --c-p3: #9a6a00;
   --c-p4: #7a3a8c; --c-p5: #0f7068; --c-p6: #b02a5c; --c-p7: #6b4a30;
   --cv-brass: #b88a2e; --cv-brass-dark: #7d5a14; --cv-saffron: #e8a317; --cv-lapis: #1f4f8f; --cv-jade: #2c7a4b;
@@ -37,6 +37,8 @@
   padding: 8px 16px 12px; background: linear-gradient(180deg, var(--c-panel), var(--c-stall)); border-bottom: 3px solid var(--cv-brass-dark); position: relative; box-shadow: 0 4px 14px var(--cv-shadow);
 }
 .cv-status::after { content: ''; position: absolute; left: 0; right: 0; bottom: -7px; height: 4px; background: var(--cv-weave); opacity: 0.85; }
+/* Clear of the woven strip that hangs below the header. */
+.cv-root .ui-hint { padding-top: 11px; }
 .cv-title { font-family: var(--cv-deco); font-size: 1.3rem; margin: 0; color: var(--c-accent); letter-spacing: 0.12em; text-transform: uppercase; }
 .cv-spacer { flex: 1; }
 .cv-muted { color: var(--c-muted); font-size: 0.85rem; }

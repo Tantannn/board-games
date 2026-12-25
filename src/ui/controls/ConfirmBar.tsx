@@ -13,7 +13,7 @@ interface ConfirmBarProps {
 export const ConfirmBar = ({ text, confirmLabel, cancelLabel, onConfirm, onCancel }: ConfirmBarProps) => (
   <div className="ui-confirm-bar" role="group" aria-live="polite">
     <span className="ui-confirm-text">{text}</span>
-    <Button variant="primary" onClick={onConfirm}>{confirmLabel}</Button>
+    <Button variant="primary" data-hint="confirm" onClick={onConfirm}>{confirmLabel}</Button>
     <Button onClick={onCancel}>{cancelLabel}</Button>
   </div>
 );

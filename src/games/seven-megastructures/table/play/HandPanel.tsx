@@ -36,7 +36,7 @@ export const HandPanel = ({ G, me, names, moves }: HandPanelProps) => {
     <section className="tb-panel" data-tour="hand">
       <h3>{t('yourHand')}</h3>
       {G.myHand.length === 0 && <p className="tb-muted">{t('noHand')}</p>}
-      <div className="sm-hand">
+      <div className="sm-hand" data-hint="hand">
         {G.myHand.map((card) => (
           <CardTile key={card} card={card} selected={card === picked} onSelect={() => setSelected(card === picked ? null : card)} />
         ))}

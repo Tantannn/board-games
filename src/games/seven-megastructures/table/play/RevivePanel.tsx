@@ -18,14 +18,14 @@ export const RevivePanel = ({ G, me, moves }: RevivePanelProps) => {
   return (
     <section className="tb-panel tb-active">
       <h3>{t('reviveTitle')}</h3>
-      <div className="sm-hand">
+      <div className="sm-hand" data-hint="hand">
         {options.map((card) => <CardTile key={card} card={card} selected={mark === card} onSelect={() => toggle(card)} />)}
       </div>
       {mark !== null && (
         <ConfirmBar text={cardOf(mark).name} confirmLabel={t('markConfirm')} cancelLabel={t('markCancel')}
           onConfirm={() => { moves.revive(mark); clear(); }} onCancel={clear} />
       )}
-      <Button size="sm" onClick={() => moves.revive(null)}>{t('reviveNone')}</Button>
+      <Button size="sm" data-hint="none" onClick={() => moves.revive(null)}>{t('reviveNone')}</Button>
     </section>
   );
 };

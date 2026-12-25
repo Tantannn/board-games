@@ -130,6 +130,11 @@ export const en = {
   'tut.5.body': 'A round ends when one player is left, or when the deck runs out. Then the highest card wins. Tied players all earn a token (Classic: the highest sum of played card values breaks the tie).\nA lone Informant player earns a bonus token.\nGoal: 2 players 6, 3 players 5, 4 players 4, 5-6 players 3 (Classic: 7, 5, 4).',
   'tut.6.title': 'Tips',
   'tut.6.body': 'Watch what others play. Played cards stay face-up, so you can guess what is still hidden.\nUse the Confessor and Sentry to learn what others hold.\nKeep a high card safe, but never get stuck holding the Beloved with nowhere to hide it.\nA Chaperone buys you a safe turn.',
+  'hint.turn': 'Click one of your two cards, choose what it asks for (a player, a card name), then press Play.',
+  'hint.forced': 'You must play the {card}. Click it, then press Play.',
+  'hint.steward': 'Click {n} card(s) to put under the deck, then press "{confirm}".',
+  'hint.nextRound': 'Press "{next}" to go on.',
+
   'tour.1.title': 'Goal',
   'tour.1.body': 'Win rounds to earn tokens. Be the first player to reach the token goal: 6 tokens with 2 players, 5 with 3, 4 with 4, 3 with 5-6 (Classic: 7, 5, 4).',
   'tour.2.title': 'How to win',

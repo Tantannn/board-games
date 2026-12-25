@@ -241,6 +241,13 @@ export const vi = {
   'tut.6.body': 'Hãy tuyên bố tham vọng mà bạn đang dẫn đầu để đối thủ khó đuổi kịp.\nDùng một token ở Tiền khúc để có hành động thêm trước chấm đầu tiên.\nChú ý Giành quyền: một lá úp thêm có thể lấy Quyền chủ động, mỗi vòng một lần.\nGiữ tàu nguyên vẹn; tàu hỏng không tính khi kiểm soát.',
   'tut.7.title': 'Tấn công và đột kích',
   'tut.7.body': 'Tung tối đa một xúc xắc cho mỗi tàu nguyên vẹn: xúc xắc giao tranh an toàn, xúc xắc xung phong mạnh hơn nhưng có thể gây sát thương ngược, xúc xắc đột kích có chìa.\nXúc xắc đột kích cần có công trình phòng thủ ở đó, hoặc bên phòng thủ không có công trình nào. Chìa dùng để cướp token và hội đoàn.\nMặt chặn cho mỗi tàu phòng thủ nguyên vẹn đánh bạn một lần.\nPhá thành phố khiến bạn bị bất ổn và cho bạn cướp phá một lá của Viện có sứ giả của bên phòng thủ.',
+  'hint.lead': 'Bấm một lá trên tay rồi bấm "{lead}", hoặc bấm "{pass}".',
+  'hint.leadOnly': 'Bấm một lá trên tay, rồi bấm "{lead}".',
+  'hint.follow': 'Bấm một lá trên tay, rồi bấm "{surpass}", "{copy}" hoặc "{pivot}".',
+  'hint.mulligan': 'Bạn có thể bấm "{swap}" trước khi lá đầu tiên được đánh.',
+  'hint.act': 'Chọn một hành động, chọn những gì nó cần (hệ sao thì bấm trên bản đồ), rồi bấm "{go}". Còn {n} hành động. "{end}" để dừng sớm.',
+  'hint.noPips': 'Đã hết hành động. Bấm "{end}".',
+
   'tour.1.title': 'Mục tiêu',
   'tour.1.body': "Giành Danh Vọng bằng cách thắng các tham vọng mỗi chương.\nĐạt 27 / 30 / 33 Danh Vọng (4 / 3 / 2 người) để thắng.",
   'tour.2.title': 'Cách thắng',

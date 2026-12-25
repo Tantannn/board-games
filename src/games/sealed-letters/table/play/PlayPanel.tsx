@@ -19,7 +19,7 @@ export const PlayPanel = ({ G, me, choice }: PlayPanelProps) => {
   return (
     <section data-tour="hand" className={`sl-dock ${mine ? 'sl-dock-on' : ''}`}>
       <aside className="sl-dock-side"><PlayedPile cards={G.seats[me]?.discards ?? []} edition={G.edition} /></aside>
-      <div className="sl-cards sl-hero" aria-label={t('handTitle')}>
+      <div className="sl-cards sl-hero" data-hint="hand" aria-label={t('handTitle')}>
         {G.myHand.map((c, i) => (
           <LetterCard key={`${c}-${i}`} card={c} edition={G.edition} selected={index === i} disabled={!mine || (forced && c !== 'countess')}
             onClick={mine ? () => choice.choose(i) : undefined} />

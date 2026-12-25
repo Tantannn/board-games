@@ -33,8 +33,8 @@ export const DealsList = ({ deals, me, myCoins, names, onRespond, onCancel }: De
             d.proposer === me && <Button size="sm" onClick={() => onCancel(d.id)}>{t('cancel')}</Button>
           ) : (
             <>
-              <Button size="sm" disabled={givenBy(d.legs, me).coins > myCoins} onClick={() => onRespond(d.id, true)}>{t('accept')}</Button>
-              <Button size="sm" onClick={() => onRespond(d.id, false)}>{t('decline')}</Button>
+              <Button size="sm" data-hint="respond" disabled={givenBy(d.legs, me).coins > myCoins} onClick={() => onRespond(d.id, true)}>{t('accept')}</Button>
+              <Button size="sm" data-hint="respond" onClick={() => onRespond(d.id, false)}>{t('decline')}</Button>
             </>
           )}
         </div>

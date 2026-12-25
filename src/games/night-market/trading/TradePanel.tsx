@@ -25,7 +25,7 @@ export const TradePanel = ({ G, me, names, draft, onChange, onSend }: TradePanel
       <h3>{t('newOffer')}</h3>
       <label className="nm-offer-to">
         {t('to')}{' '}
-        <Select value={draft.to ?? ''}
+        <Select data-hint="offerTo" value={draft.to ?? ''}
           onChange={(e) => onChange({ ...draft, to: e.target.value || null, get: emptyBundle() })}>
           <option value="">{t('choosePlayer')}</option>
           <option value={OPEN}>{t('everyone')}</option>
@@ -44,7 +44,7 @@ export const TradePanel = ({ G, me, names, draft, onChange, onSend }: TradePanel
           <OfferSide tone="get" title={open ? t('getTitleOpen') : t('getTitle', { name: names[draft.to] ?? draft.to })} bundle={draft.get}
             hand={theirs?.vendors ?? []} maxCoins={undefined} onChange={(get) => onChange({ ...draft, get })} />
           <div className="nm-actions">
-            <Button variant="primary" onClick={onSend}>{t('sendOffer')}</Button>
+            <Button variant="primary" data-hint="send" onClick={onSend}>{t('sendOffer')}</Button>
             <Button onClick={() => onChange(emptyDraft())}>{t('clearOffer')}</Button>
           </div>
         </>

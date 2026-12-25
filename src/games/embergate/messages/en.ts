@@ -247,6 +247,13 @@ export const en = {
   'tut.6.body': 'Declare an ambition you are already leading, so a rival cannot catch up.\nSpend a token in the Prelude for a bonus action before your first pip.\nWatch for Seizing: an extra face-down card can steal the Initiative once a round.\nKeep your ships fresh; damaged ships do not count for control.',
   'tut.7.title': 'Strikes and raids',
   'tut.7.body': 'Roll up to one die per fresh ship: Skirmish dice are safe, Assault dice hit harder but can hit you back, Raid dice carry keys.\nRaid dice need a defending building there, or a defender with no buildings at all. Keys steal tokens and syndicates.\nAn intercept lets every fresh defending ship hit you once.\nDestroying a city gives you unrest and lets you ransack a Senate card holding the defender\'s envoys.',
+  'hint.lead': 'Click a card in your hand and press "{lead}", or press "{pass}".',
+  'hint.leadOnly': 'Click a card in your hand, then press "{lead}".',
+  'hint.follow': 'Click a card in your hand, then press "{surpass}", "{copy}" or "{pivot}".',
+  'hint.mulligan': 'You may press "{swap}" before the first card is played.',
+  'hint.act': 'Pick an action, choose what it asks for (systems are picked on the map), then press "{go}". Actions left: {n}. "{end}" stops early.',
+  'hint.noPips': 'No actions left. Press "{end}".',
+
   'tour.1.title': 'Goal',
   'tour.1.body': "Earn Renown by winning ambitions each chapter.\nReach 27 / 30 / 33 Renown (4 / 3 / 2 players) to win.",
   'tour.2.title': 'How to win',

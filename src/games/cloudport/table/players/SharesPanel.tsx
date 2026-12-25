@@ -29,7 +29,7 @@ export const SharesPanel = ({ G, me, moves }: SharesPanelProps) => {
             {share.mortgaged && <span className="tb-muted">{t('isMortgaged')}</span>}
             {!over && (share.mortgaged
               ? <Button size="sm" disabled={cash < MORTGAGE_REDEEM} onClick={() => moves.redeem(i)}>{t('redeem')}</Button>
-              : <Button size="sm" onClick={() => moves.mortgage(i)}>{t('mortgage')}</Button>)}
+              : <Button size="sm" data-hint="mortgage" onClick={() => moves.mortgage(i)}>{t('mortgage')}</Button>)}
             {!over && <span className="cp-preview">{t('preview.line', share.mortgaged
               ? { cash: signed(previewRedeem().cash), worth: signed(previewRedeem().netWorth) }
               : { cash: signed(previewMortgage().cash), worth: signed(previewMortgage().netWorth) })}</span>}

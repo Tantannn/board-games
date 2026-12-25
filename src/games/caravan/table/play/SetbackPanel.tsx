@@ -39,13 +39,13 @@ export const SetbackPanel = ({ G, stage, me, names, moves, picks, onToggle, onSp
     <section className="cv-panel cv-active">
       <h3>{t('sb.title', { tile })}</h3>
       <p>{t('sb.text', { n: plan.count })}</p>
-      <div className="cv-tiles">
+      <div className="cv-tiles" data-hint="discard">
         {plan.options.map((id, i) => (
           <TileChip key={`${id}-${i}`} id={id} selected={picks.includes(i)} onClick={() => onToggle(i)} />
         ))}
       </div>
       {picks.length > 0 && <ChoicePreviewLine preview={previewDiscard(G, me, chosen)} />}
-      <Button variant="primary" disabled={!ready} onClick={confirm}>{t('sb.confirm')}</Button>
+      <Button variant="primary" data-hint="discardOk" disabled={!ready} onClick={confirm}>{t('sb.confirm')}</Button>
     </section>
   );
 };

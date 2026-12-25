@@ -30,7 +30,7 @@ export const OpponentsRow = ({ G, me, names, avatars, status, actor, pick }: Opp
       const chosen = pick !== undefined && pick.chosen === id;
       return (
         <li key={id} className={`sl-opp ${actor === id ? 'sl-opp-on' : ''} ${seat.out ? 'sl-opp-out' : ''} ${pickable ? 'sl-opp-pick' : ''} ${chosen ? 'sl-opp-chosen' : ''}`}>
-          {pickable && <Pressable className="sl-opp-hit" aria-pressed={chosen} aria-label={t('pickThem', { name: names[id] ?? id })} onClick={() => pick.onPick(id)} />}
+          {pickable && <Pressable className="sl-opp-hit" data-hint="target" aria-pressed={chosen} aria-label={t('pickThem', { name: names[id] ?? id })} onClick={() => pick.onPick(id)} />}
           {chosen && <span className="sl-target-tag">{t('targeted')}</span>}
           <div className="sl-opp-id">
             <AvatarZoom seat={id} id={avatars[id] ?? 'propeller'} name={names[id] ?? id} labels={{ enlarge: t('enlargePawn'), close: t('close') }} />

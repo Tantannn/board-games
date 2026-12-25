@@ -23,6 +23,12 @@ export interface TutorialLabels {
   readonly done: string;
   readonly close: string;
   readonly step: (n: number, total: number) => string;
+  /** The "Next step" line and its on/off switch. */
+  readonly hintTitle: string;
+  readonly hintWait: string;
+  readonly hintShow: string;
+  readonly hintsOn: string;
+  readonly hintsOff: string;
 }
 
 export interface TutorialInfo {

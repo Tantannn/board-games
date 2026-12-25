@@ -48,6 +48,7 @@ export const PlayersPanel = ({ G, me, names, avatars, status, actor, moves }: Pl
         const top = topDownIndex(g);
         const bidder = stage.kind === 'bidding' && stage.bidder === id;
         const lead = stage.kind === 'flip' && stage.challenger === id;
+        const canPick = flipping !== null && canFlip(G, flipping, id);
         const cls = ['bt-mat', actor === id ? 'bt-mat-on' : '', g.out ? 'bt-mat-out' : '', g.passed ? 'bt-mat-passed' : ''];
         return (
           <li key={id} className={cls.join(' ')}>
@@ -60,9 +61,9 @@ export const PlayersPanel = ({ G, me, names, avatars, status, actor, moves }: Pl
               </strong>
               <span className="bt-pips" aria-label={t('points', { n: g.points })}>{g.points > 0 ? '🌼' : '○'}</span>
             </div>
-            <div className="bt-stack" aria-label={t('stackOf', { name: names[id] ?? id })} {...matStyle(g.points > 0)}>
+            <div className="bt-stack" data-hint={canPick ? 'flip' : undefined} aria-label={t('stackOf', { name: names[id] ?? id })} {...matStyle(g.points > 0)}>
               {g.stack.map((d, i) => {
-                const flippable = flipping !== null && i === top && canFlip(G, flipping, id);
+                const flippable = canPick && i === top;
                 return (
                   <DiscChip key={i} kind={d.kind} up={d.up} mine={id === me}
                     label={flippable ? t('flipTop', { name: names[id] ?? id }) : undefined}

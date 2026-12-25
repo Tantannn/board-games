@@ -32,11 +32,11 @@ export const AuctionPanel = ({ G, auction, me, names, moves, sealPick, onSpent }
           <p>{forced ? t('bid.forced') : t('bid.turn', { high: highSeal })}</p>
           {sealPick !== null && valid && <ChoicePreviewLine preview={previewBid(G, me, sealPick)} />}
           <div className="cv-row">
-            <Button variant="primary" disabled={!valid}
+            <Button variant="primary" data-hint="bid" disabled={!valid}
               onClick={() => { if (sealPick !== null) { moves.bid(sealPick); onSpent(); } }}>
               {sealPick === null ? t('bid.pick') : t('bid.confirm', { n: sealPick })}
             </Button>
-            <Button disabled={forced} onClick={() => { moves.pass(); onSpent(); }}>{t('bid.pass')}</Button>
+            <Button data-hint="pass" disabled={forced} onClick={() => { moves.pass(); onSpent(); }}>{t('bid.pass')}</Button>
           </div>
         </>
       )}

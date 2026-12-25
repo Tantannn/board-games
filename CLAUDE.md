@@ -53,6 +53,7 @@ src/games/                 one folder per game, flat catalog of peers
                            table/{cards,play,players,status} (UI), view.ts (allow-list: own card and notes only)
 src/ui/                    design system: tokens (ui.css); controls/ (Button, IconButton, NumberStepper, Select, Pressable, SeatTag, LocaleToggle), dialogs/ (ConfirmDialog, ExitButton, InviteButton)
                            table/ (TableShell, LogList): shared game-table layout
+                           hints/ (NextStep line + HintToggle): "Next step" text per game; controls tagged `data-hint` glow
 src/lib/                   generic, domain-free: i18n/ (createT, locale, displayNames), audio/ (chime, sfx), log, assertNever, seatStatus
 docs/adr/                  decisions
 ```
@@ -62,7 +63,9 @@ Layers: `app → games → ui / lib`. Raw `<button>` is banned outside `src/ui/`
 1. `src/games/<kebab-id>/` with `game.ts`, `constants.ts`, `types.ts`, `Board.tsx`, `index.ts`, `client.ts`.
 2. Move args are `unknown` and validated with guards (ADR 0002). Client gets a typed `XxxMoves` interface.
 3. Register in `src/games/serverGames.ts` and `src/games/catalog.ts`.
-4. Tests in `__tests__/`: pure logic unit tests + a flow test with boardgame.io `Local` clients.
+4. Next step hint: `table/hintLogic.ts` exports `hintFor(G, me)` (one case per stage, button names via `t`, never typed twice);
+   pass it to `TableShell` and tag the controls it names with `data-hint`. A new stage or move needs its case.
+5. Tests in `__tests__/`: pure logic unit tests + a flow test with boardgame.io `Local` clients.
 
 ## Commands
 `npm run dev:server` + `npm run dev:client` (http://localhost:5173) · `npm run check` (tsc + tests) ·

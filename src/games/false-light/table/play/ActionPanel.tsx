@@ -27,7 +27,7 @@ const readyPrompt = (s: StageOf<'peek' | 'day'>, { G, me, moves }: ActionPanelPr
     hint: `${t(`${s.kind}.hint`)} ${count}`,
     mine: me !== null && s.kind === 'peek' && !isReady,
     controls: me !== null && (
-      <Button variant={isReady ? 'secondary' : 'primary'} aria-pressed={isReady} onClick={() => moves.setReady(!isReady)}>
+      <Button data-hint="send" variant={isReady ? 'secondary' : 'primary'} aria-pressed={isReady} onClick={() => moves.setReady(!isReady)}>
         {isReady ? t('unready') : t(`${s.kind}.ready`)}
       </Button>
     ),
@@ -48,7 +48,7 @@ const nightPrompt = (s: StageOf<'night'>, { picks, moves, onDone }: ActionPanelP
     title,
     hint: t(`power.${s.power}`),
     mine: true,
-    controls: <Button variant="primary" disabled={action === null} onClick={send}>{t(`do.${s.power}`)}</Button>,
+    controls: <Button variant="primary" data-hint="send" disabled={action === null} onClick={send}>{t(`do.${s.power}`)}</Button>,
   };
 };
 
@@ -66,7 +66,7 @@ const votePrompt = (s: StageOf<'vote'>, { G, me, names, picks, moves, onDone }: 
     hint: me === null ? count : `${mine} ${count}`,
     mine: me !== null && s.myVote === null,
     controls: me !== null && (
-      <Button variant="primary" disabled={target === undefined} onClick={send}>
+      <Button variant="primary" data-hint="send" disabled={target === undefined} onClick={send}>
         {target === undefined ? t('vote.pick') : t('vote.confirm', { name: names[target] ?? target })}
       </Button>
     ),

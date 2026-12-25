@@ -33,8 +33,8 @@ export const AuctionForm = ({ G, me, moves, stage, names }: AuctionProps) => {
         <div className="tb-row">
           <NumberStepper label={t('yourBid')} value={value} min={floor} max={Math.max(floor, max)}
             lessLabel={t('less')} moreLabel={t('more')} onChange={setAmount} />
-          <Button variant="primary" disabled={value > max} onClick={() => moves.bid(value)}>{t('bid')}</Button>
-          <Button onClick={() => moves.pass()}>{t('pass')}</Button>
+          <Button variant="primary" data-hint="bid" disabled={value > max} onClick={() => moves.bid(value)}>{t('bid')}</Button>
+          <Button data-hint="pass" onClick={() => moves.pass()}>{t('pass')}</Button>
         </div>
       )}
     </>
@@ -50,14 +50,14 @@ export const BuyForm = ({ G, me, moves }: FormProps) => (
         const price = -preview.cash;
         return (
           <span key={cargo} className="cp-buy">
-            <Button disabled={G.bank[cargo] === 0 || price > (G.cash[me] ?? 0)} onClick={() => moves.buyShare(cargo)}>
+            <Button data-hint="buy" disabled={G.bank[cargo] === 0 || price > (G.cash[me] ?? 0)} onClick={() => moves.buyShare(cargo)}>
               {t('buyCargo', { cargo: t(`cargo.${cargo}`), n: price })}
             </Button>
             <span className="cp-preview">{t('preview.line', { cash: signed(preview.cash), worth: signed(preview.netWorth) })}</span>
           </span>
         );
       })}
-      <Button variant="primary" onClick={() => moves.buyShare(null)}>{t('skipBuy')}</Button>
+      <Button variant="primary" data-hint="skip" onClick={() => moves.buyShare(null)}>{t('skipBuy')}</Button>
     </div>
   </>
 );
@@ -76,7 +76,7 @@ export const LoadForm = ({ moves }: Pick<FormProps, 'moves'>) => {
   return (
     <>
       <h3>{t('loadTitle')}</h3>
-      <div className="tb-row">
+      <div className="tb-row" data-hint="cargo">
         {CARGO_IDS.map((cargo) => (
           <Pressable key={cargo} className={`cp-pick cp-${cargo}`} aria-pressed={picks.some((p) => p.cargo === cargo)}
             onClick={() => toggle(cargo)}>
@@ -90,7 +90,7 @@ export const LoadForm = ({ moves }: Pick<FormProps, 'moves'>) => {
           onChange={(start) => setPicks((cur) => cur.map((p) => (p.cargo === pick.cargo ? { ...p, start } : p)))} />
       ))}
       <p className="tb-muted">{t('loadHint', { n: sum })}</p>
-      <Button variant="primary" disabled={!ready}
+      <Button variant="primary" data-hint="sail" disabled={!ready}
         onClick={() => moves.load(picks.map((p) => p.cargo), picks.map((p) => p.start))}>
         {t('sail')}
       </Button>

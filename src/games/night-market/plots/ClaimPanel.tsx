@@ -24,7 +24,7 @@ export const ClaimPanel = ({ G, names, picks, onToggle, onConfirm }: ClaimPanelP
       ) : (
         <>
           <p className="nm-muted">{t('claimText', { n: G.keepCount, total: G.myDealt.length })}</p>
-          <ul className="nm-tags">
+          <ul className="nm-tags" data-hint="deed">
             {[...G.myDealt].sort((a, b) => a - b).map((p) => (
               <li key={p}>
                 <Pressable className={`nm-tag ${picks.includes(p) ? 'nm-tag-on' : ''}`} aria-pressed={picks.includes(p)}
@@ -34,7 +34,7 @@ export const ClaimPanel = ({ G, names, picks, onToggle, onConfirm }: ClaimPanelP
               </li>
             ))}
           </ul>
-          <Button variant="primary" disabled={picks.length !== G.keepCount} onClick={onConfirm}>
+          <Button variant="primary" data-hint="keep" disabled={picks.length !== G.keepCount} onClick={onConfirm}>
             {t('claimConfirm')} ({t('claimPicked', { n: picks.length, need: G.keepCount })})
           </Button>
         </>

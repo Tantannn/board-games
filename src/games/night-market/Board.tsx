@@ -24,13 +24,14 @@ import { PlayersPanel } from './panels/PlayersPanel';
 import { EarningsPanel } from './panels/EarningsPanel';
 import { PlotInfo } from './status/PlotInfo';
 import { StatusBar } from './status/StatusBar';
+import { emptyPlotsOf, hintFor } from './status/hintLogic';
 import { SupplyPanel } from './panels/SupplyPanel';
 import { TonightPanel } from './panels/TonightPanel';
 import { presenceFromMatch } from './session/presenceLogic';
 import { useReadyIntent, useResend } from './useReadyIntent';
 import type { DealLeg, NightMarketMoves, NightMarketView, VendorType } from './types';
 import './board.css';
-import { Button, seatAvatars } from '@/ui';
+import { Button, NextStep, seatAvatars } from '@/ui';
 
 // gameover comes from game.ts endIf: { winners: string[] }.
 const winnersText = (gameover: unknown, names: Readonly<Record<string, string>>): string => {
@@ -96,6 +97,8 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
   const myStalls = G.stalls.filter((s) => s.owner === me);
   const myBuildTurn = playing && myBuildTurnId === me;
 
+  const open = new Set(myBuildTurn && pickedVendor !== null ? emptyPlotsOf(G.stalls, me) : []);
+
   const togglePlot = (i: number) => setPlotPicks((cur) => {
     if (cur.includes(i)) return cur.filter((x) => x !== i);
     return cur.length >= G.keepCount ? cur : [...cur, i];
@@ -149,12 +152,13 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
       <StatusBar night={G.night} stage={G.stage} winnerName={winnerName} endsAt={G.phaseEndsAt}
         timerMode={G.timer.mode} onTimeUp={playing ? () => moves.timeUp() : undefined}
         onQuit={playing ? () => moves.quit() : undefined} />
+      <NextStep hint={hintFor(G, me)} />
       <AlertToasts alerts={alerts} names={names} onDismiss={dismiss} />
 
       <main className="nm-main">
         <div className="nm-map-col" data-tour="board">
         <ZoomableBoard>
-          <StallGrid stalls={G.stalls} highlighted={highlighted} fresh={fresh} candidates={candidates} names={names}
+          <StallGrid stalls={G.stalls} highlighted={highlighted} fresh={fresh} candidates={candidates} open={open} names={names}
             onStallClick={handleStallClick} onStallInspect={setInspect} />
         </ZoomableBoard>
         <PlotInfo stalls={G.stalls} plot={inspect} names={names} />
@@ -195,11 +199,11 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
                 onPick={myBuildTurn ? setPickedVendor : undefined}
               />
               {G.stage === 'trade' && (
-                <Button variant="primary" onClick={() => ready.request(!ready.wantsReady)}>
+                <Button variant="primary" data-hint="done" onClick={() => ready.request(!ready.wantsReady)}>
                   {ready.wantsReady ? t('notReady') : t('done.trade')}
                 </Button>
               )}
-              {myBuildTurn && <Button variant="primary" onClick={() => moves.finishPlacing()}>{t('done.place')}</Button>}
+              {myBuildTurn && <Button variant="primary" data-hint="donePlacing" onClick={() => moves.finishPlacing()}>{t('done.place')}</Button>}
             </section>
           )}
 

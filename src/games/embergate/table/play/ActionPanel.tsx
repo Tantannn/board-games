@@ -49,7 +49,7 @@ export const ActionPanel = ({ G, me, names, moves, picked, onClear }: ActionPane
   return (
     <section className="tb-panel eg-actions" aria-label={t('doIt')}>
       <h3>{t(`suit.${turn.suit}`)} · {t(`mode.${turn.mode}`)} · {t('pipsLeft', { n: turn.pips })}</h3>
-      <div className="eg-row" role="tablist">
+      <div className="eg-row" role="tablist" data-hint="kind">
         {ALL_KINDS.map((k) => (
           <Button key={k} size="sm" variant={k === kind ? 'primary' : 'secondary'} aria-pressed={k === kind}
             title={t(`act.${k}.hint`)} onClick={() => setKind(k)}>
@@ -77,7 +77,7 @@ export const ActionPanel = ({ G, me, names, moves, picked, onClear }: ActionPane
       ))}
       <SpareTokens G={G} me={me} gains={MAX_GAIN} moves={moves} />
       <AbilityPanel G={G} me={me} names={names} picked={picked} run={run} use={moves.ability} />
-      <Button variant="primary" onClick={() => { moves.endTurn(); onClear(); }}>{t('endTurn')}</Button>
+      <Button variant="primary" data-hint="endTurn" onClick={() => { moves.endTurn(); onClear(); }}>{t('endTurn')}</Button>
     </section>
   );
 };

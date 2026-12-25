@@ -5,6 +5,7 @@ import { seatAvatars, TableShell } from '@/ui';
 import { tableArt } from './assets';
 import type { Disc } from './constants';
 import { t } from './messages';
+import { hintFor } from './table/hintLogic';
 import { sfxFor } from './sounds';
 import { ActionPanel } from './table/play/ActionPanel';
 import { HandPanel } from './table/play/HandPanel';
@@ -84,6 +85,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
           mine: mineNow,
           text: mineNow ? t('yourTurn') : t('turnOf', { name: names[actor] ?? actor }),
         }}
+        hint={hintFor(G, me)}
         labels={{ rules: t('rules'), close: t('close'), mute: t('soundOn'), unmute: t('soundOff') }}
         rules={<RulesBody />}
         wide="left"

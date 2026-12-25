@@ -40,8 +40,8 @@ export const WindowPanel = ({ stage, me, names, moves }: WindowPanelProps) => {
         <>
           <p>{stage.kind === 'challengeBlock' ? t('cb.hint') : t('win.challengeHint')}</p>
           <div className="cd-row">
-            <Button variant="primary" className="cd-btn-crimson" onClick={() => moves.challenge()}>{t('win.challenge')}</Button>
-            <Button onClick={() => moves.pass()}>{t('win.pass')}</Button>
+            <Button variant="primary" className="cd-btn-crimson" data-hint="answer" onClick={() => moves.challenge()}>{t('win.challenge')}</Button>
+            <Button data-hint="answer" onClick={() => moves.pass()}>{t('win.pass')}</Button>
           </div>
         </>
       )}
@@ -50,9 +50,9 @@ export const WindowPanel = ({ stage, me, names, moves }: WindowPanelProps) => {
           <p>{t('block.hint', { action: nameOf('act', stage.action) })}</p>
           <div className="cd-row">
             {blockRoles.map((r) => (
-              <Button key={r} variant="primary" onClick={() => moves.block(r)}>{t('block.with', { role: nameOf('role', r) })}</Button>
+              <Button key={r} variant="primary" data-hint="answer" onClick={() => moves.block(r)}>{t('block.with', { role: nameOf('role', r) })}</Button>
             ))}
-            <Button onClick={() => moves.pass()}>{t('block.pass')}</Button>
+            <Button data-hint="answer" onClick={() => moves.pass()}>{t('block.pass')}</Button>
           </div>
         </>
       )}

@@ -26,11 +26,11 @@ const KeepOne = ({ pending, onKeep }: { readonly pending: readonly SectorId[]; r
 
   return (
     <>
-      <div className="sh-cards">
+      <div className="sh-cards" data-hint="scan">
         {pending.map((c, i) => <SectorCard key={`${c}-${i}`} id={c} selected={picked === i} onClick={() => setPicked(picked === i ? null : i)} />)}
       </div>
       <div className="sh-confirm">
-        <Button size="lg" variant="primary" disabled={picked === null} onClick={() => picked !== null && onKeep(picked)}>{t('confirm')}</Button>
+        <Button size="lg" variant="primary" data-hint="keep" disabled={picked === null} onClick={() => picked !== null && onKeep(picked)}>{t('confirm')}</Button>
       </div>
     </>
   );
@@ -71,10 +71,10 @@ export const TurnPanel = ({ G, me, call, turn, names, selected, stationPick, mov
 
       <h4 className="sh-step">{t('step.gather')}</h4>
       <div className="sh-row">
-        <Button variant="primary" size="lg" disabled={turn.gathered} onClick={() => moves.gather('credits')}>
+        <Button variant="primary" size="lg" data-hint="gather" disabled={turn.gathered} onClick={() => moves.gather('credits')}>
           {t('gatherCredits', { n: GATHER_CREDITS + (hasSector(station, 'asteroidMine') ? MINE_BONUS : 0) })}
         </Button>
-        <Button variant="primary" size="lg" disabled={turn.gathered} onClick={() => moves.gather('cards')}>
+        <Button variant="primary" size="lg" data-hint="gather" disabled={turn.gathered} onClick={() => moves.gather('cards')}>
           {t('gatherCards', {
             n: hasSector(station, 'deepSpaceScanner') ? SCANNER_SCAN : GATHER_SCAN,
             keep: hasSector(station, 'dataArchive') ? 'all' : 1,
@@ -91,15 +91,15 @@ export const TurnPanel = ({ G, me, call, turn, names, selected, stationPick, mov
         <>
           <h4 className="sh-step">{t('step.ability')}</h4>
           <div className="sh-row">
-            <Button size="lg" disabled={!turn.gathered || turn.used.includes('ability')} onClick={() => moves.scout('credits')}>{t('scoutCredits')}</Button>
-            <Button size="lg" disabled={!turn.gathered || turn.used.includes('ability')} onClick={() => moves.scout('cards')}>{t('scoutCards')}</Button>
+            <Button size="lg" data-hint="ability" disabled={!turn.gathered || turn.used.includes('ability')} onClick={() => moves.scout('credits')}>{t('scoutCredits')}</Button>
+            <Button size="lg" data-hint="ability" disabled={!turn.gathered || turn.used.includes('ability')} onClick={() => moves.scout('cards')}>{t('scoutCards')}</Button>
           </div>
         </>
       )}
       {hasAbilityControls(call) && !turn.gatherOnly && (
         <>
           <h4 className="sh-step">{t('step.ability')}</h4>
-          <div className="sh-ability">
+          <div className="sh-ability" data-hint="ability">
             <AbilityPanel G={G} me={me} call={call} turn={turn} names={names} selected={selected} stationPick={stationPick} moves={moves} onDone={onSpent} />
           </div>
         </>

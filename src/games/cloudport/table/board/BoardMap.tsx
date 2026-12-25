@@ -35,7 +35,7 @@ export const BoardMap = ({ G, names, avatars, cash, onPlace }: BoardMapProps) =>
         const tip = `${label} · ${t('florins', { n: SPOT_COST[spot] })} · ${t(`hint.${spot}`)}`;
         return (
           <Pressable key={spot} className={`cp-spot ${price === null ? '' : 'cp-open'}`} style={boxAt(SPOT_BOX[spot])}
-            disabled={price === null} title={price === null || cash === null ? tip : `${tip} · ${t('cashAfter', { n: cash - price })}`}
+            data-hint="spot" disabled={price === null} title={price === null || cash === null ? tip : `${tip} · ${t('cashAfter', { n: cash - price })}`}
             aria-label={price === null || cash === null ? tip : `${t('takeSpot', { spot: label, n: price })}. ${t('cashAfter', { n: cash - price })}`} onClick={() => onPlace(spot)}>
             {owner !== null && (
               <span className={`cp-owner tb-p${owner}`} title={names[owner] ?? owner}>

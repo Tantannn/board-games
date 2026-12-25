@@ -43,7 +43,7 @@ export const DeclarePanel = ({ G, me, names, moves }: DeclarePanelProps) => {
         {ACTION_IDS.map((a) => {
           const badge = badgeOf(a);
           return (
-            <Pressable key={a} className={`cd-tile ${aiming === a ? 'cd-tile-on' : ''}`} disabled={!playable(a)} onClick={() => choose(a)}>
+            <Pressable key={a} className={`cd-tile ${aiming === a ? 'cd-tile-on' : ''}`} data-hint="decree" disabled={!playable(a)} onClick={() => choose(a)}>
               <span className="cd-tile-top">
                 <strong>{nameOf('act', a)}</strong>
                 <span className={`cd-badge cd-badge-${badge}`}>{t(`badge.${badge}`)}</span>
@@ -57,7 +57,7 @@ export const DeclarePanel = ({ G, me, names, moves }: DeclarePanelProps) => {
         <div className="cd-targets" role="group" aria-label={t('prompt.target', { action: nameOf('act', aiming) })}>
           <strong>{t('prompt.target', { action: nameOf('act', aiming) })}</strong>
           {targets.filter((x) => legalDeclare(G, me, aiming, x)).map((x) => (
-            <Button key={x} variant="primary" size="sm" onClick={() => { moves.declare(aiming, x); setAiming(null); }}>
+            <Button key={x} variant="primary" size="sm" data-hint="target" onClick={() => { moves.declare(aiming, x); setAiming(null); }}>
               {names[x] ?? x}
             </Button>
           ))}

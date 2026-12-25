@@ -19,7 +19,7 @@ export const VendorCards = ({ vendors, selected = null, onPick, emptyText = t('n
   if (groups.length === 0) return <p className="nm-muted">{emptyText}</p>;
 
   return (
-    <ul className="nm-cards">
+    <ul className="nm-cards" data-hint={onPick ? 'tile' : undefined}>
       {groups.map(({ vendor, count }) => {
         const label = t('vendorCard', { name: t(`vendor.${vendor}`), count, size: VENDOR_TARGET[vendor] });
         return (

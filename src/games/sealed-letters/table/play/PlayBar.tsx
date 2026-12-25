@@ -35,12 +35,12 @@ export const PlayBar = ({ me, names, moves, choice, edition }: PlayBarProps) => 
       <div className="sl-playbar">
         {(hint !== '' || noOneNote !== '') && <span className={`sl-hint ${askTarget ? 'sl-hint-glow' : ''}`}>{hint || noOneNote}</span>}
         {isPrince && !noOne && (
-          <Button variant={target === me ? 'primary' : 'secondary'} aria-pressed={target === me} onClick={() => choice.toggleTarget(me)}>
+          <Button data-hint="target" variant={target === me ? 'primary' : 'secondary'} aria-pressed={target === me} onClick={() => choice.toggleTarget(me)}>
             {t('you')}
           </Button>
         )}
         {target !== null && !askGuess && <span className="sl-hint">{t('targetIs', { name: names[target] ?? target })}</span>}
-        <Button variant="primary" disabled={!ready} onClick={() => choice.play(moves)}>{t('pick.play', { card: nameOf('card', card) })}</Button>
+        <Button variant="primary" data-hint="play" disabled={!ready} onClick={() => choice.play(moves)}>{t('pick.play', { card: nameOf('card', card) })}</Button>
         <Button onClick={choice.reset}>{t('pick.cancel')}</Button>
       </div>
       {askGuess && (
@@ -49,7 +49,7 @@ export const PlayBar = ({ me, names, moves, choice, edition }: PlayBarProps) => 
             <h2 className="sl-popover-title">{t('accuse', { name: names[target] ?? target })}</h2>
             <Pressable className="sl-target-pill" onClick={() => choice.setTarget(null)}>{t('changeTarget')}</Pressable>
           </div>
-          <div className="sl-suspects">
+          <div className="sl-suspects" data-hint="guess">
             {guessable(edition).map((c) => {
               const art = cardArt(c);
               return (
@@ -69,7 +69,7 @@ export const PlayBar = ({ me, names, moves, choice, edition }: PlayBarProps) => 
             <span className="sl-hint">{t('pick.guess')}</span>
             <div className="sl-popover-actions">
               <Button onClick={choice.reset}>{t('pick.cancel')}</Button>
-              <Button variant="primary" disabled={!ready} onClick={() => choice.play(moves)}>{t('pick.play', { card: nameOf('card', card) })}</Button>
+              <Button variant="primary" data-hint="play" disabled={!ready} onClick={() => choice.play(moves)}>{t('pick.play', { card: nameOf('card', card) })}</Button>
             </div>
           </div>
         </section>

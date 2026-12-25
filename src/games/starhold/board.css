@@ -4,7 +4,7 @@
 
 .sh-root {
   --c-bg: #070b12; --c-panel: #0f1824; --c-stall: #172536; --c-text: #e3f1fb; --c-muted: #8fa9bf;
-  --c-accent: #35d6ff; --sh-blue: #3b82ff; --sh-amber: #ffb52e; --sh-steel: #2b4257; --sh-edge: #3a5870;
+  --c-accent: #35d6ff; --c-hint: #ffb52e; --sh-blue: #3b82ff; --sh-amber: #ffb52e; --sh-steel: #2b4257; --sh-edge: #3a5870;
   --sh-glow: 0 0 14px color-mix(in srgb, var(--c-accent) 45%, transparent);
   --sh-display: 'Orbitron', 'Rajdhani', 'Segoe UI', system-ui, sans-serif;
   --sh-body: 'Exo 2', 'Rajdhani', 'Segoe UI', system-ui, sans-serif;

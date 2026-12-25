@@ -53,7 +53,7 @@ export const FleetPanel = ({ G, names, avatars, cash, broke, onPlace }: FleetPan
                   }
                   if (price !== null && slot === openSlot(ship)) {
                     return (
-                      <Pressable key={slot} className="cp-seat cp-open" onClick={() => onPlace(i)}>
+                      <Pressable key={slot} className="cp-seat cp-open" data-hint="spot" onClick={() => onPlace(i)}>
                         {t('board', { cargo: t(`cargo.${ship.cargo}`), n: price })}
                         {preview && cash !== null && <small className="cp-preview"> {t('cashAfter', { n: cash + preview.cash })} ({signed(preview.netWorth)})</small>}
                       </Pressable>

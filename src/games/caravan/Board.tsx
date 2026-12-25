@@ -1,9 +1,10 @@
-import { seatAvatars } from '@/ui';
+import { NextStep, seatAvatars } from '@/ui';
 import { useRef, useState } from 'react';
 import type { BoardProps } from 'boardgame.io/react';
 import { displayNames, seatStatus, useLogSfx, useSfxOnRise } from '@/lib';
 import { sfxFor } from './sounds';
 import { t } from './messages';
+import { hintFor } from './table/hintLogic';
 import { MarketPanel } from './table/market/MarketPanel';
 import { AuctionPanel } from './table/play/AuctionPanel';
 import { SealRack } from './table/play/SealRack';
@@ -61,6 +62,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
   return (
     <div className="cv-root">
       <StatusBar G={G} me={me} names={names} winnerName={winnerName} onRules={() => rules.current?.showModal()} />
+      <NextStep hint={hintFor(G, me)} />
       <RulesDialog ref={rules} />
       <main className="cv-main">
         <div className="cv-col">

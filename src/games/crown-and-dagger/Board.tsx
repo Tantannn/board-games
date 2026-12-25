@@ -2,6 +2,7 @@ import type { BoardProps } from 'boardgame.io/react';
 import { displayNames, seatStatus, useLogSfx, useSfxOnRise } from '@/lib';
 import { seatAvatars, TableShell } from '@/ui';
 import { t } from './messages';
+import { hintFor } from './table/hintLogic';
 import { sfxFor } from './sounds';
 import { ActionPanel } from './table/play/ActionPanel';
 import { DeclarePanel } from './table/play/DeclarePanel';
@@ -65,6 +66,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
           mine: mineNow,
           text: mineNow ? t('yourTurn') : t('turnOf', { name: names[actor] ?? actor }),
         }}
+        hint={hintFor(G, me)}
         labels={{ rules: t('rules'), close: t('close'), mute: t('soundOn'), unmute: t('soundOff') }}
         rules={<RulesBody />}
         wide="left"

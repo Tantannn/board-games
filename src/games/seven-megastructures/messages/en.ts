@@ -158,6 +158,9 @@ export const en = {
   'tut.5.body': 'At the end of each Epoch, compare Fleet Strength with each neighbor.\nHigher wins a Victory token (+1, +3, +5 by Epoch). Lower takes -1 Attrition. Ties give nothing.\nThe game ends after Epoch III.',
   'tut.6.title': 'Scoring and tips',
   'tut.6.body': 'Prestige: Victory tokens minus Attrition, 1 per 3 Credits, Megastructure stages, Civic, Logistics, Syndicate, and Research (N\u00b2 per symbol, +7 per full set).\nTip: watch your neighbors\' resources and Fleet, and spread your Research symbols.',
+  'hint.pick': 'Click a card in your hand, then press "{build}", "{stage}" or "{scrap}".',
+  'hint.revive': 'Click a module and press "{confirm}", or press "{none}".',
+
   'tour.1.title': 'Goal',
   'tour.1.body': 'Lead a faction and build your Megastructure to earn the most Prestige.\nYou get there by building modules and winning Conflicts.',
   'tour.2.title': 'How to win',

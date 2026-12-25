@@ -20,7 +20,7 @@ export const LosePanel = ({ G, me, moves }: ChoiceProps) => {
     <section className="cd-banner cd-banner-me">
       <h2>{t('lose.title')}</h2>
       <p>{t('lose.hint')}</p>
-      <div className="cd-hand">
+      <div className="cd-hand" data-hint="card">
         {noble.cards.map((c, i) => (c.revealed
           ? <RoleCard key={i} role={c.role} revealed />
           : <RoleCard key={i} role={c.role} selected={mark === i} onClick={() => toggle(i)} />))}
@@ -46,12 +46,12 @@ export const ExchangePanel = ({ G, me, moves, stage }: ChoiceProps & { readonly 
     <section className="cd-banner cd-banner-me">
       <h2>{t('ex.title')}</h2>
       <p>{t('ex.hint', { n: keep })}</p>
-      <div className="cd-hand">
+      <div className="cd-hand" data-hint="card">
         {pool.map((role, i) => (
           <RoleCard key={i} role={role} selected={picked.includes(i)} onClick={() => toggle(i)} />
         ))}
       </div>
-      <Button variant="primary" disabled={picked.length !== keep} onClick={() => { moves.exchange(picked); setPicked([]); }}>
+      <Button variant="primary" data-hint="keep" disabled={picked.length !== keep} onClick={() => { moves.exchange(picked); setPicked([]); }}>
         {t('ex.confirm')}
       </Button>
     </section>

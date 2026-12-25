@@ -26,7 +26,7 @@ const Banner = ({ G, me, names, moves }: Omit<ArenaProps, 'children'>) => {
         <p>{t('ro.winners', { names: sum.winners.map(name).join(', ') })} · {t(sum.reason === 'lastStanding' ? 'ro.last' : 'ro.showdown')}</p>
         {Object.entries(sum.hands).map(([id, c]) => <p key={id} className="tb-muted">{t('ro.hand', { name: name(id), card: nameOf('card', c) })}</p>)}
         {sum.spyBonus !== null && <p>{t('ro.spy', { name: name(sum.spyBonus) })}</p>}
-        {s.kind === 'roundOver' && G.seats[me] !== undefined && <Button variant="primary" onClick={() => moves.nextRound()}>{t('ro.next')}</Button>}
+        {s.kind === 'roundOver' && G.seats[me] !== undefined && <Button variant="primary" data-hint="nextRound" onClick={() => moves.nextRound()}>{t('ro.next')}</Button>}
       </section>
     );
   }

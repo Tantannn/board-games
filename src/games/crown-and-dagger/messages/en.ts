@@ -136,6 +136,13 @@ export const en = {
   'tut.5.body': 'With 10 or more gold you must Usurp.\nUsurp costs 7 and cannot be blocked or challenged.\nA paid Assassination is refunded if it is successfully challenged, but the gold is lost if it is blocked.\nIn a 2-player game each noble starts with 1 gold.',
   'tut.6.title': 'Tips',
   'tut.6.body': 'Bluff boldly, but remember a wrong challenge costs you an Influence.\nWatch which roles others claim and which cards they have revealed.\nSave gold for Usurp, and keep a Queen or Duke claim ready when someone targets you.',
+  'hint.declare': 'Click one action. If it needs a target, click a player next.',
+  'hint.usurp': 'You have 10 or more gold. Click "{usurp}", then click a player.',
+  'hint.challenge': 'Press "{challenge}" if you think it is a lie, or "{pass}" to allow it.',
+  'hint.block': 'Press a block button to stop it, or press "{pass}".',
+  'hint.lose': 'Click the card you give up, then press "{confirm}".',
+  'hint.exchange': 'Click {n} card(s) to keep, then press "{confirm}".',
+
   'tour.1.title': 'Goal',
   'tour.1.body': 'Outlast every rival: keep at least one face-down card. Each noble starts with 2 cards and 2 gold (1 gold in a 2-player game).',
   'tour.2.title': 'How to win',

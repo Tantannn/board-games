@@ -31,7 +31,7 @@ export const ArtifactCard = ({ card, onPick, marked = false }: ArtifactCardProps
 
   return (
     <span className="rq-card-wrap">
-      <Pressable className={`${className} rq-pickable ${marked ? 'rq-marked' : ''}`} aria-pressed={marked} onClick={onPick}>{body}</Pressable>
+      <Pressable className={`${className} rq-pickable ${marked ? 'rq-marked' : ''}`} data-hint="card" aria-pressed={marked} onClick={onPick}>{body}</Pressable>
       <CardZoom src={artifactSprite(card)} name={def.name} caption={t(`auction.${def.auction}`)} labels={{ enlarge: t('enlargeImage'), close: t('close') }} />
     </span>
   );

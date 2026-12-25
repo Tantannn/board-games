@@ -29,18 +29,18 @@ export const NavigateForm = ({ G, stage, moves }: NavigateFormProps) => {
       <div className="tb-row">
         {G.ships.map((ship, i) => ship.status === 'sailing' && (
           <label key={ship.cargo}>{t(`cargo.${ship.cargo}`)}{' '}
-            <Select value={deltas[i] ?? 0} onChange={(e) => setDeltas((cur) => ({ ...cur, [i]: Number(e.target.value) }))}>
+            <Select data-hint="shift" value={deltas[i] ?? 0} onChange={(e) => setDeltas((cur) => ({ ...cur, [i]: Number(e.target.value) }))}>
               {options.map((n) => <option key={n} value={n}>{n > 0 ? `+${n}` : n}</option>)}
             </Select>
           </label>
         ))}
       </div>
       <div className="tb-row">
-        <Button variant="primary" disabled={shifts.length === 0 || !isLegalShift(role, G.ships, shifts)}
+        <Button variant="primary" data-hint="move" disabled={shifts.length === 0 || !isLegalShift(role, G.ships, shifts)}
           onClick={() => send(shifts)}>
           {t('move')}
         </Button>
-        <Button onClick={() => send([])}>{t('noMove')}</Button>
+        <Button data-hint="stay" onClick={() => send([])}>{t('noMove')}</Button>
       </div>
     </>
   );

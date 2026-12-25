@@ -158,6 +158,14 @@ export const en = {
   'tut.6.title': 'The vote',
   'tut.6.body': 'Vote for another player. The most votes drowns, ties included, but one vote each drowns nobody.\nThe Doomed Captain wants to drown, so be careful who you accuse.',
 
+  'hint.peek': 'Read your card, then press "{ready}".',
+  'hint.day': 'Talk with the others. Press "{ready}" when you have a suspect.',
+  'hint.player': "Click a player's card, then press \"{go}\".",
+  'hint.twoPlayers': 'Click the cards of two players, then press "{go}".',
+  'hint.tide': 'Click one tide card, then press "{go}".',
+  'hint.look': "Click one player's card or two tide cards, then press \"{go}\".",
+  'hint.vote': "Click a player's card, then press the vote button.",
+
   'tour.1.title': 'What to do now',
   'tour.1.body': 'This banner shows the current step, the clock, and your button when there is something to do.',
   'tour.2.title': 'Players',

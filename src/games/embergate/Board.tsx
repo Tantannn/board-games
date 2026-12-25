@@ -4,6 +4,7 @@ import { displayNames, seatStatus, useLogSfx, useSfxOnRise } from '@/lib';
 import { seatAvatars, TableShell } from '@/ui';
 import { WIN_POWER } from './constants';
 import { t } from './messages';
+import { hintFor } from './table/hintLogic';
 import { sfxFor } from './sounds';
 import { MapView } from './table/map/MapView';
 import { CourtPanel } from './table/court/CourtPanel';
@@ -56,7 +57,8 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
         mine: actor === me,
         text: actor === me ? t('yourTurn') : t('turnOf', { name: names[actor] ?? actor }),
       }}
-      labels={{ rules: t('rules'), close: t('close'), mute: t('soundOn'), unmute: t('soundOff') }}
+      hint={hintFor(G, me)}
+        labels={{ rules: t('rules'), close: t('close'), mute: t('soundOn'), unmute: t('soundOff') }}
       rules={<RulesBody />}
       wide="left"
       left={(

@@ -4,6 +4,7 @@ import { displayNames, seatStatus, useLogSfx, useSfxOnRise } from '@/lib';
 import { seatAvatars, TableShell } from '@/ui';
 import { tableArt } from './assets';
 import { t } from './messages';
+import { hintFor } from './table/hintLogic';
 import { sfxFor } from './sounds';
 import { PlayArea } from './table/play/PlayArea';
 import { MyPanel } from './table/players/MyPanel';
@@ -50,6 +51,7 @@ export const Board = ({ G, moves: rawMoves, playerID, matchData }: BoardProps<Li
         title={t('title')}
         status={<span className="tb-muted">{t(`stage.${G.stage.kind}`)}</span>}
         turn={mineNow ? { mine: true, text: t('yourTurn') } : null}
+        hint={hintFor(G, me)}
         labels={{ rules: t('rules'), close: t('close'), mute: t('soundOn'), unmute: t('soundOff') }}
         rules={<RulesBody />}
         wide="left"

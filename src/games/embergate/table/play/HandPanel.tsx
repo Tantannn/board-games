@@ -5,7 +5,7 @@ import { t } from '../../messages';
 import type { ActionCard, EmbergateMoves, EmbergateView, Mode } from '../../types';
 import { suitIcon } from '../../assets';
 import { DeclareExtras, NO_EXTRAS, type Extras } from './DeclareExtras';
-import { canSeizeNow, declarable, modesFor, pipsOf } from './playChoices';
+import { canMulligan, canPassInitiative, canSeizeNow, declarable, modesFor, pipsOf } from './playChoices';
 import { SpareTokens } from './SpareTokens';
 
 interface HandPanelProps {
@@ -31,8 +31,8 @@ export const HandPanel = ({ G, me, names, moves }: HandPanelProps) => {
   const picks = modes.flatMap(picksFor);
   const others = G.myHand.map((c, i) => ({ c, i })).filter(({ i }) => i !== sel);
   const extraIdx = others.some((o) => o.i === extra) ? extra : (others[0]?.i ?? 0);
-  const canPass = myTurn && G.initiative === me && G.round?.leadSuit === null;
-  const canSwap = G.mulligan && G.phase === 'play' && G.initiative !== me && G.round?.played.length === 0;
+  const canPass = canPassInitiative(G, me);
+  const canSwap = canMulligan(G, me);
   const canSeize = canSeizeNow(G, me);
 
   const play = (mode: Mode) => {
@@ -53,7 +53,7 @@ export const HandPanel = ({ G, me, names, moves }: HandPanelProps) => {
   return (
     <section className="tb-panel eg-hand-panel" aria-label={t('hand')} data-tour="hand">
       <h3>{t('hand')}</h3>
-      <ul className="eg-hand">
+      <ul className="eg-hand" data-hint="hand">
         {G.myHand.map((c, i) => (
           <li key={`${c.suit}${c.rank}`}>
             <Pressable className={`eg-card eg-suit-${c.suit}`} aria-pressed={sel === i} onClick={() => setSel(sel === i ? null : i)}>
@@ -67,8 +67,8 @@ export const HandPanel = ({ G, me, names, moves }: HandPanelProps) => {
       </ul>
       {(canPass || canSwap) && (
         <div className="eg-row">
-          {canPass && <Button size="sm" onClick={() => moves.pass()}>{t('pass')}</Button>}
-          {canSwap && <Button size="sm" onClick={() => moves.mulligan()}>{t('mulligan')}</Button>}
+          {canPass && <Button size="sm" data-hint="pass" onClick={() => moves.pass()}>{t('pass')}</Button>}
+          {canSwap && <Button size="sm" data-hint="mulligan" onClick={() => moves.mulligan()}>{t('mulligan')}</Button>}
         </div>
       )}
       <div className="eg-form eg-form-slot">
@@ -98,7 +98,7 @@ export const HandPanel = ({ G, me, names, moves }: HandPanelProps) => {
           )}
           <div className="eg-row">
             {modes.map((m) => (
-              <Button key={m} variant="primary" size="sm" title={t(`mode.${m}.hint`)} onClick={() => play(m)}>{t(`mode.${m}`)}</Button>
+              <Button key={m} variant="primary" size="sm" data-hint="mode" title={t(`mode.${m}.hint`)} onClick={() => play(m)}>{t(`mode.${m}`)}</Button>
             ))}
           </div>
           </>

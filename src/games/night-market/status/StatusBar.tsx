@@ -7,7 +7,7 @@ import { PhaseClock } from '../flow/PhaseClock';
 import type { TimerMode } from '../flow/timerLogic';
 import { QuitButton } from '../session/QuitButton';
 import { RulesDialog } from './RulesDialog';
-import { Button, InviteButton, LocaleToggle, SoundToggle, ToolsMenu, TourButton, TutorialButton } from '@/ui';
+import { Button, HintToggle, InviteButton, LocaleToggle, SoundToggle, ToolsMenu, TourButton, TutorialButton } from '@/ui';
 
 const PHASES = ['claim', 'draw', 'trade', 'place', 'income'] as const;
 
@@ -52,6 +52,7 @@ export const StatusBar = ({ night, stage, winnerName, endsAt, timerMode, onTimeU
       <SoundToggle muteLabel={t('soundOn')} unmuteLabel={t('soundOff')} />
       <TutorialButton />
       <TourButton />
+      <HintToggle />
       <RulesDialog />
       <Button onClick={toggleFullscreen}>⛶ {t('fullscreen')}</Button>
       <InviteButton />

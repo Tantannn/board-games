@@ -20,7 +20,7 @@ export const DrawPanel = ({ G, me, names, tiles, onDraw }: DrawPanelProps) => {
       <h3>{t('drawTitle')}</h3>
       <p className="nm-muted">{t('drawText')}</p>
       {mine ? (
-        <Button variant="primary" className="nm-draw-btn" onClick={onDraw}>{t('drawButton', { n: tiles })}</Button>
+        <Button variant="primary" data-hint="draw" className="nm-draw-btn" onClick={onDraw}>{t('drawButton', { n: tiles })}</Button>
       ) : (
         <p>{t('drawWait', { name: names[current ?? ''] ?? '' })}</p>
       )}

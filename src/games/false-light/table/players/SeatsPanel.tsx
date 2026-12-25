@@ -58,7 +58,7 @@ export const SeatsPanel = ({ G, me, names, avatars, status, marked, onPick }: Se
             </div>
             {onPick !== null && id !== me
               ? (
-                <Pressable className="fl-slot fl-hit" aria-pressed={marked.includes(id)} aria-label={t('pickPlayer', { name })} onClick={() => onPick(id)}>
+                <Pressable className="fl-slot fl-hit" data-hint="card" aria-pressed={marked.includes(id)} aria-label={t('pickPlayer', { name })} onClick={() => onPick(id)}>
                   {card}
                 </Pressable>
               )

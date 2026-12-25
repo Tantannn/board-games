@@ -19,13 +19,13 @@ const RolePicker = ({ pool, onConfirm }: { readonly pool: readonly RoleId[]; rea
 
   return (
     <>
-      <ul className="sh-roles">
+      <ul className="sh-roles" data-hint="role">
         {[...pool].sort(byCallOrder).map((r) => (
           <li key={r}><RoleCard id={r} selected={picked === r} onClick={() => setPicked(picked === r ? null : r)} /></li>
         ))}
       </ul>
       <div className="sh-confirm">
-        <Button size="lg" variant="primary" disabled={picked === null} onClick={() => picked !== null && onConfirm(picked)}>{t('confirm')}</Button>
+        <Button size="lg" variant="primary" data-hint="roleOk" disabled={picked === null} onClick={() => picked !== null && onConfirm(picked)}>{t('confirm')}</Button>
         <span className="sh-muted">{picked === null ? t('confirmPick') : t(`role.${picked}`)}</span>
       </div>
     </>
@@ -52,9 +52,9 @@ const TheaterChoices = ({ G, me, names, moves }: DraftPanelProps) => {
       </div>
       <div className="sh-row">
         {Object.keys(G.players).filter((id) => id !== me && !G.left.includes(id)).map((id) => (
-          <Button key={id} onClick={() => swap(id)}>{t('theater.swap', { name: names[id] ?? id })}</Button>
+          <Button key={id} data-hint="theater" onClick={() => swap(id)}>{t('theater.swap', { name: names[id] ?? id })}</Button>
         ))}
-        <Button onClick={() => moves.theaterSwap(null, null, 0)}>{t('theater.pass')}</Button>
+        <Button data-hint="theater" onClick={() => moves.theaterSwap(null, null, 0)}>{t('theater.pass')}</Button>
       </div>
     </>
   );

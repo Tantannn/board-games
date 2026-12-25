@@ -27,8 +27,8 @@ const BidControls = ({ min, max, label, onBid, onPass }: BidControlsProps) => {
     <div className="bt-bid">
       <NumberStepper label={t('bid.amount')} value={n} min={min} max={max} onChange={setWanted}
         lessLabel={t('bid.less')} moreLabel={t('bid.more')} suffix={t('bid.of', { n: max })} />
-      <Button variant="primary" disabled={min > max} onClick={() => onBid(n)}>{label}</Button>
-      {onPass && <Button onClick={onPass}>{t('bid.pass')}</Button>}
+      <Button variant="primary" data-hint="bid" disabled={min > max} onClick={() => onBid(n)}>{label}</Button>
+      {onPass && <Button data-hint="pass" onClick={onPass}>{t('bid.pass')}</Button>}
     </div>
   );
 };
@@ -39,7 +39,7 @@ const FirstPicker = ({ ids, who, onChoose }: { readonly ids: readonly string[]; 
   return (
     <div className="bt-bid">
       {ids.map((id) => (
-        <Button key={id} variant={mark === id ? 'primary' : 'secondary'} aria-pressed={mark === id} onClick={() => toggle(id)}>{who(id)}</Button>
+        <Button key={id} data-hint="first" variant={mark === id ? 'primary' : 'secondary'} aria-pressed={mark === id} onClick={() => toggle(id)}>{who(id)}</Button>
       ))}
       {mark !== null && (
         <ConfirmBar text={who(mark)} confirmLabel={t('markConfirm')} cancelLabel={t('markCancel')}

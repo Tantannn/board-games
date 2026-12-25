@@ -43,7 +43,7 @@ const Controls = ({ G, me, names, moves, stage }: ControlProps & { readonly stag
               {raise((stage.high?.amount ?? 0) + 1)}
               {stage.passed.includes(me)
                 ? <span className="tb-muted">{t('passed')}</span>
-                : <Button onClick={() => moves.pass()}>{t('pass')}</Button>}
+                : <Button data-hint="pass" onClick={() => moves.pass()}>{t('pass')}</Button>}
             </div>
           )}
         </>
@@ -55,7 +55,7 @@ const Controls = ({ G, me, names, moves, stage }: ControlProps & { readonly stag
           {stage.queue[0] === me ? (
             <div className="tb-row">
               {raise((stage.high?.amount ?? 0) + 1)}
-              <Button onClick={() => moves.pass()}>{t('pass')}</Button>
+              <Button data-hint="pass" onClick={() => moves.pass()}>{t('pass')}</Button>
             </div>
           ) : waitFor(stage.queue[0] ?? stage.seller)}
         </>
@@ -74,8 +74,8 @@ const Controls = ({ G, me, names, moves, stage }: ControlProps & { readonly stag
           <p>{t('price')} <Money n={stage.price} /></p>
           {stage.queue[0] === me ? (
             <div className="tb-row">
-              <Button variant="primary" disabled={cash < stage.price} onClick={() => moves.buy()}>{t('buy')}</Button>
-              <Button onClick={() => moves.pass()}>{t('pass')}</Button>
+              <Button variant="primary" data-hint="buy" disabled={cash < stage.price} onClick={() => moves.buy()}>{t('buy')}</Button>
+              <Button data-hint="pass" onClick={() => moves.pass()}>{t('pass')}</Button>
             </div>
           ) : waitFor(stage.queue[0] ?? stage.seller)}
         </>
@@ -112,7 +112,7 @@ export const AuctionPanel = (props: ControlProps) => {
       {stage.kind === 'pairing' && stage.queue[0] === me && (
         <div className="tb-row">
           <span>{t('pairPrompt')}</span>
-          <Button onClick={() => moves.pair(null)}>{t('pairPass')}</Button>
+          <Button data-hint="pass" onClick={() => moves.pair(null)}>{t('pairPass')}</Button>
         </div>
       )}
     </section>

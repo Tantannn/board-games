@@ -19,7 +19,7 @@ export const TidePanel = ({ tide, marked, onPick }: TidePanelProps) => (
         const label = t('tideCard', { n: slot + 1 });
         if (onPick === null) return <div key={slot} className="fl-slot">{card}<small>{label}</small></div>;
         return (
-          <Pressable key={slot} className="fl-slot fl-hit" aria-pressed={marked.includes(slot)} aria-label={label} onClick={() => onPick(slot)}>
+          <Pressable key={slot} className="fl-slot fl-hit" data-hint="card" aria-pressed={marked.includes(slot)} aria-label={label} onClick={() => onPick(slot)}>
             {card}<small>{label}</small>
           </Pressable>
         );

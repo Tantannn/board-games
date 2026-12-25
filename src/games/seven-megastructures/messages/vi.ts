@@ -160,6 +160,9 @@ export const vi = {
   'tut.5.body': 'Cuối mỗi Kỷ nguyên, so Sức mạnh Hạm đội với từng hàng xóm.\nCao hơn nhận thẻ Chiến thắng (+1, +3, +5 theo Kỷ nguyên). Thấp hơn nhận -1 Hao tổn. Hòa thì không có gì.\nTrò chơi kết thúc sau Kỷ nguyên III.',
   'tut.6.title': 'Tính điểm và mẹo',
   'tut.6.body': 'Prestige: thẻ Chiến thắng trừ Hao tổn, 1 điểm mỗi 3 Credits, giai đoạn Megastructure, Dân sự, Hậu cần, Syndicate và Nghiên cứu (N\u00b2 mỗi biểu tượng, +7 mỗi bộ đủ).\nMẹo: theo dõi tài nguyên và Hạm đội của hàng xóm, và trải đều biểu tượng Nghiên cứu.',
+  'hint.pick': 'Bấm một lá trên tay, rồi bấm "{build}", "{stage}" hoặc "{scrap}".',
+  'hint.revive': 'Bấm một module rồi bấm "{confirm}", hoặc bấm "{none}".',
+
   'tour.1.title': 'Mục tiêu',
   'tour.1.body': 'Dẫn dắt một phe và xây Megastructure để có nhiều Prestige nhất.\nBạn đạt được điều đó bằng cách xây module và thắng Xung đột.',
   'tour.2.title': 'Cách thắng',

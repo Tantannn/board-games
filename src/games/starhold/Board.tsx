@@ -6,6 +6,7 @@ import { sfxFor } from './sounds';
 import type { StarholdResult } from './game';
 import { t } from './messages';
 import { BuildPanel } from './table/play/BuildPanel';
+import { hintFor } from './table/hintLogic';
 import { DraftPanel } from './table/play/DraftPanel';
 import { LogPanel } from './table/log/LogPanel';
 import { PlayersPanel } from './table/players/PlayersPanel';
@@ -22,7 +23,7 @@ import { HOLO_MAX_MARKS, ROLE } from './constants';
 import type { StarholdMoves, StarholdView } from './types';
 import './board.css';
 import './theme.css';
-import { Button, seatAvatars } from '@/ui';
+import { Button, NextStep, seatAvatars } from '@/ui';
 
 const asResult = (gameover: unknown): StarholdResult | null =>
   typeof gameover === 'object' && gameover !== null && 'winners' in gameover && 'scores' in gameover
@@ -98,6 +99,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
       <StatusBar G={G} me={me} names={names} winnerName={winnerName} onRules={() => rules.current?.showModal()}
         onQuit={playing ? () => moves.quit() : undefined}
         onTimeUp={playing ? () => moves.timeUp() : undefined} />
+      <NextStep hint={hintFor(G, me)} />
       <ToastStack toast={current} waiting={waiting} names={names} onDismiss={dismiss} />
       <RulesDialog ref={rules} />
       <main className="sh-main">
@@ -107,7 +109,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
         {seated && (
           <section className="sh-panel" data-tour="hand">
             <h3>{t('yourHand')} <span className="sh-muted">{G.myRoles.length > 0 ? G.myRoles.map((r) => t(`role.${r}`)).join(', ') : ''}</span></h3>
-            <div className="sh-cards sh-hand">
+            <div className="sh-cards sh-hand" data-hint="hand">
               {G.hand.length === 0 && <span className="sh-muted">{t('handEmpty')}</span>}
               {G.hand.map((c, i) => (
                 <SectorCard key={`${c}-${i}`} id={c} selected={selected.includes(i)} onClick={() => toggle(i)} />
@@ -123,10 +125,10 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
               <h3>{t('tributeTitle')}</h3>
               <p>{t('tributeText', { name: names[owesTribute.to] ?? owesTribute.to })}</p>
               <div className="sh-row">
-                <Button variant="primary" disabled={(G.players[me]?.credits ?? 0) < 1} onClick={() => moves.payTribute('credit', 0)}>
+                <Button variant="primary" data-hint="tribute" disabled={(G.players[me]?.credits ?? 0) < 1} onClick={() => moves.payTribute('credit', 0)}>
                   {t('tributePayCredit')}
                 </Button>
-                <Button disabled={selected[0] === undefined}
+                <Button data-hint="tribute" disabled={selected[0] === undefined}
                   onClick={() => { moves.payTribute('card', selected[0] ?? 0); setSelected([]); }}>
                   {t('tributePayCard')}
                 </Button>

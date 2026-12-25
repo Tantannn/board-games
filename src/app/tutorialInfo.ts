@@ -12,6 +12,7 @@ export const tutorialOf = (entry: CatalogEntry): TutorialInfo | null => {
     labels: {
       open: t('howToPlay'), tour: t('tourButton'), prev: t('tutorialPrev'), next: t('tutorialNext'), done: t('tutorialDone'), close: t('tutorialClose'),
       step: (n, total) => t('tutorialStep', { n, total }),
+      hintTitle: t('hintTitle'), hintWait: t('hintWait'), hintShow: t('hintShow'), hintsOn: t('hintsOn'), hintsOff: t('hintsOff'),
     },
   };
 };

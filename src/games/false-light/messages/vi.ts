@@ -160,6 +160,14 @@ export const vi = {
   'tut.6.title': 'Bỏ phiếu',
   'tut.6.body': 'Bầu cho một người khác. Nhiều phiếu nhất bị dìm, kể cả hòa, nhưng mỗi người một phiếu thì không ai bị dìm.\nThuyền Trưởng Tận Số muốn bị dìm, nên hãy cẩn thận khi buộc tội.',
 
+  'hint.peek': 'Đọc lá bài của bạn, rồi bấm "{ready}".',
+  'hint.day': 'Trò chuyện với mọi người. Bấm "{ready}" khi bạn đã có nghi phạm.',
+  'hint.player': 'Bấm bài của một người, rồi bấm "{go}".',
+  'hint.twoPlayers': 'Bấm bài của hai người, rồi bấm "{go}".',
+  'hint.tide': 'Bấm một lá thủy triều, rồi bấm "{go}".',
+  'hint.look': 'Bấm bài của một người hoặc hai lá thủy triều, rồi bấm "{go}".',
+  'hint.vote': 'Bấm bài của một người, rồi bấm nút bầu.',
+
   'tour.1.title': 'Việc cần làm',
   'tour.1.body': 'Bảng này cho biết bước hiện tại, đồng hồ, và nút bấm khi bạn có việc cần làm.',
   'tour.2.title': 'Người chơi',

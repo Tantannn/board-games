@@ -16,7 +16,7 @@ const Choices = ({ options }: { readonly options: readonly Option[] }) => {
   return (
     <div className="tb-row">
       {options.map((o) => (
-        <Button key={o.key} variant={mark === o.key ? 'primary' : 'secondary'} aria-pressed={mark === o.key} onClick={() => toggle(o.key)}>{o.label}</Button>
+        <Button key={o.key} data-hint="choice" variant={mark === o.key ? 'primary' : 'secondary'} aria-pressed={mark === o.key} onClick={() => toggle(o.key)}>{o.label}</Button>
       ))}
       {chosen && (
         <ConfirmBar text={chosen.label} confirmLabel={t('markConfirm')} cancelLabel={t('markCancel')}
@@ -56,7 +56,7 @@ const MyAction = ({ G, me, moves, cash, stage }: ActionPanelProps & { readonly s
           <h3>{t('placeTitle')}</h3>
           <p className="tb-muted">{t('placeHint')}</p>
           {cash !== null && !mustPlace(G.ships, G.spots, cash) && (
-            <Button onClick={() => moves.skipPlace()}>{t('skipPlace')}</Button>
+            <Button data-hint="skip" onClick={() => moves.skipPlace()}>{t('skipPlace')}</Button>
           )}
         </>
       );
@@ -64,7 +64,7 @@ const MyAction = ({ G, me, moves, cash, stage }: ActionPanelProps & { readonly s
       return (
         <>
           <h3>{t('rollTitle')}</h3>
-          <Button variant="primary" size="lg" onClick={() => moves.roll()}>{t('roll')}</Button>
+          <Button variant="primary" size="lg" data-hint="roll" onClick={() => moves.roll()}>{t('roll')}</Button>
         </>
       );
     case 'board':

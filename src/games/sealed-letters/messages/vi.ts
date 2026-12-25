@@ -132,6 +132,11 @@ export const vi: Record<keyof typeof en, string> = {
   'tut.5.body': 'Ván kết thúc khi chỉ còn một người, hoặc khi hết bài. Khi đó lá cao nhất thắng. Nhiều người hòa đều nhận một thẻ (bộ cổ điển: ai có tổng giá trị các lá đã đánh cao hơn sẽ thắng).\nĐiệp viên duy nhất nhận thêm một thẻ.\nMục tiêu: 2 người 6, 3 người 5, 4 người 4, 5-6 người 3 (bộ cổ điển: 7, 5, 4).',
   'tut.6.title': 'Mẹo chơi',
   'tut.6.body': 'Hãy theo dõi bài người khác đánh. Lá đã đánh nằm ngửa, nên bạn đoán được lá còn úp.\nDùng Cha giải tội và Lính canh để biết người khác cầm gì.\nGiữ lá cao cho an toàn, nhưng đừng để kẹt với Người thương mà không có chỗ giấu.\nNgười hộ tống giúp bạn an toàn một lượt.',
+  'hint.turn': 'Bấm một trong hai lá của bạn, chọn những gì nó cần (người chơi, tên lá), rồi bấm nút Đánh.',
+  'hint.forced': 'Bạn buộc phải đánh {card}. Bấm lá đó, rồi bấm nút Đánh.',
+  'hint.steward': 'Bấm {n} lá để đặt xuống đáy bộ bài, rồi bấm "{confirm}".',
+  'hint.nextRound': 'Bấm "{next}" để chơi tiếp.',
+
   'tour.1.title': 'Mục tiêu',
   'tour.1.body': 'Thắng các ván để nhận thẻ. Là người đầu tiên đạt đủ số thẻ mục tiêu: 2 người 6, 3 người 5, 4 người 4, 5-6 người 3 (bộ cổ điển: 7, 5, 4).',
   'tour.2.title': 'Cách thắng',

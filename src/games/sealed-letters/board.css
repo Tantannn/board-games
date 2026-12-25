@@ -309,3 +309,17 @@ button.sl-card:disabled { cursor: not-allowed; filter: grayscale(0.55) brightnes
 
 /* Cormorant Garamond mis-spaces stacked Vietnamese marks; Noto Serif draws them cleanly. */
 .sl-root:lang(vi) { --sl-serif: 'Noto Serif', Georgia, serif; }
+
+/* Room for the next-step line on short screens. */
+@media (max-height: 900px) {
+  .sl-arena { gap: 7px; }
+  .sl-ribbon { padding-block: 5px; }
+  .sl-slot { height: 58px; }
+}
+
+/* Phones: two hand cards fit side by side; the Steward's third card wraps. */
+@media (max-width: 480px) {
+  .sl-dock { padding-inline: 8px; }
+  .sl-cards { flex-wrap: wrap; gap: 8px; padding-inline: 0; }
+  .sl-hero .sl-card, .sl-hand .sl-card { width: 144px; }
+}

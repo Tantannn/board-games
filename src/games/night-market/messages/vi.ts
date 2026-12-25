@@ -236,6 +236,13 @@ export const vi = {
   'tut.5.body': 'Trao đổi mọi thứ bạn có: lô trống, lô đã xây (kèm quầy), thẻ và xu. Giao dịch có hiệu lực ngay, lời hứa không ràng buộc.\nChuỗi càng dài, mỗi đêm trả càng nhiều. Chuỗi Đủ trả nhiều nhất. Xem bảng thu nhập dự kiến và thông tin lô.',
   'tut.6.title': 'Thắng cuộc và mẹo',
   'tut.6.body': 'Sau đêm 6, nhiều xu nhất thắng. Hòa: nhiều quầy đã xây hơn, rồi nhiều lô hơn, nếu không thì cùng thắng.\nMẹo: xây cạnh quầy cùng loại của bạn, nhắm tới chuỗi Đủ, và đổi lấy lô nối hai chuỗi của bạn.',
+  'hint.claim': 'Bấm {n} số lô muốn giữ, rồi bấm "{keep}".',
+  'hint.draw': 'Bấm nút Rút để lấy thẻ quầy của bạn.',
+  'hint.answer': 'Có người gửi đề nghị cho bạn. Bấm "{accept}" hoặc "{decline}".',
+  'hint.trade': 'Chọn một người ở mục "{offer}" rồi bấm "{send}", hoặc bấm "{done}".',
+  'hint.place': 'Bấm một thẻ quầy, rồi bấm một lô trống của bạn. Bấm "{done}" để dừng.',
+  'hint.placeDone': 'Không còn gì để đặt. Bấm "{done}".',
+
   'tour.1.title': 'Mục tiêu',
   'tour.1.body': 'Xây quầy ăn trên các lô của chợ và kiếm xu mỗi đêm. Kết thúc với nhiều xu hơn mọi người; ai cũng bắt đầu với 50 xu, giữ bí mật.',
   'tour.2.title': 'Cách thắng',

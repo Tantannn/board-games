@@ -23,7 +23,7 @@ export const StewardPanel = ({ G, moves, played }: StewardPanelProps) => {
       <div className="sl-steward">
         <h3 className="sl-steward-title">{t('ch.title')}</h3>
         <p className="sl-steward-hint">{t('ch.hint')}</p>
-        <div className="sl-cards sl-hero">
+        <div className="sl-cards sl-hero" data-hint="hand">
           {hand.map((c, i) => (
             <LetterCard key={`${c}-${i}`} card={c} edition={G.edition} selected={bottom.includes(i)} badge={bottom.includes(i) ? bottom.indexOf(i) + 1 : undefined}
               onClick={() => toggle(i)} />
@@ -31,7 +31,7 @@ export const StewardPanel = ({ G, moves, played }: StewardPanelProps) => {
         </div>
       </div>
       <aside className="sl-dock-side sl-dock-end">
-        <Button variant="primary" disabled={bottom.length !== need} onClick={() => { moves.chancellor(keep, bottom); setBottom([]); }}>
+        <Button variant="primary" data-hint="stewardOk" disabled={bottom.length !== need} onClick={() => { moves.chancellor(keep, bottom); setBottom([]); }}>
           {t('ch.confirm')}
         </Button>
       </aside>

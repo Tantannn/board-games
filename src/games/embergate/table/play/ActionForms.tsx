@@ -22,7 +22,7 @@ const TaxForm = ({ G, me, names, run }: FormProps) => {
     <>
       <OptionSelect label={t('fCity')} value={v} onChange={setV} options={options} />
       {gate && <OptionSelect label={t('fResource')} value={res} onChange={setRes} options={clusterRes(def.cluster).map((r) => ({ value: r, text: t(`res.${r}`) }))} />}
-      <Button variant="primary" size="sm" disabled={v === '' || (gate && res === '')} onClick={() => run({ ...split(v), ...(gate ? { res } : {}) })}>{t('doIt')}</Button>
+      <Button variant="primary" size="sm" data-hint="run" disabled={v === '' || (gate && res === '')} onClick={() => run({ ...split(v), ...(gate ? { res } : {}) })}>{t('doIt')}</Button>
     </>
   );
 };
@@ -40,7 +40,7 @@ const BuildForm = ({ G, me, picked, run }: FormProps) => {
         </Select>
       </label>
       <span className="tb-muted">{sys ? nameOf('sys', sys) : t('fNeedPick')}{left ? ` · ${left.ships}/${left.cities}/${left.ports}` : ''}</span>
-      <Button variant="primary" size="sm" disabled={sys === undefined} onClick={() => run({ kind, sys })}>{t('doIt')}</Button>
+      <Button variant="primary" size="sm" data-hint="run" disabled={sys === undefined} onClick={() => run({ kind, sys })}>{t('doIt')}</Button>
     </>
   );
 };
@@ -57,7 +57,7 @@ const RepairForm = ({ G, me, names, run }: FormProps) => {
   return (
     <>
       <OptionSelect label={t('fPiece')} value={a} onChange={setA} options={options} />
-      <Button variant="primary" size="sm" disabled={a === ''} onClick={() => run({ targets: [target] })}>{t('doIt')}</Button>
+      <Button variant="primary" size="sm" data-hint="run" disabled={a === ''} onClick={() => run({ targets: [target] })}>{t('doIt')}</Button>
     </>
   );
 };
@@ -73,7 +73,7 @@ const MoveForm = ({ G, me, picked, run }: FormProps) => {
       <span>{t('fFrom')}: {from ? nameOf('sys', from) : '—'} → {t('fTo')}: {to ? nameOf('sys', to) : '—'}</span>
       <NumberStepper label={t('fresh')} value={fresh} min={0} max={have?.fresh ?? 0} onChange={setFresh} lessLabel="-" moreLabel="+" />
       <NumberStepper label={t('damaged')} value={dmg} min={0} max={have?.dmg ?? 0} onChange={setDmg} lessLabel="-" moreLabel="+" />
-      <Button variant="primary" size="sm" disabled={!from || !to || fresh + dmg === 0} onClick={() => run({ from, to, fresh, dmg })}>{t('doIt')}</Button>
+      <Button variant="primary" size="sm" data-hint="run" disabled={!from || !to || fresh + dmg === 0} onClick={() => run({ from, to, fresh, dmg })}>{t('doIt')}</Button>
     </>
   );
 };
@@ -87,7 +87,7 @@ const InfluenceForm = ({ G, run }: FormProps) => {
   return (
     <>
       <OptionSelect label={t('fCard')} value={v} onChange={setV} options={cardOptions(G)} />
-      <Button variant="primary" size="sm" disabled={v === ''} onClick={() => run({ card: Number(v) })}>{t('doIt')}</Button>
+      <Button variant="primary" size="sm" data-hint="run" disabled={v === ''} onClick={() => run({ card: Number(v) })}>{t('doIt')}</Button>
     </>
   );
 };
@@ -107,7 +107,7 @@ const SecureForm = ({ G, me, names, run }: FormProps) => {
       {card && needs && <VoxChoice card={card} G={G} me={me} names={names} slot={Number(v)} value={choice} onChange={setChoice} />}
       {charisma && <OptionSelect label={t('fInfluence')} value={inf} onChange={setInf} options={cardOptions(G)} />}
       {charisma && inf !== '' && <label className="eg-check"><input type="checkbox" checked={after} onChange={(e) => setAfter(e.target.checked)} /> {t('fAfter')}</label>}
-      <Button variant="primary" size="sm" disabled={v === '' || (needs && choice.value === '')}
+      <Button variant="primary" size="sm" data-hint="run" disabled={v === '' || (needs && choice.value === '')}
         onClick={() => run({ card: Number(v), ...(needs && card ? { choice: voxParam(card, choice) } : {}), ...(charisma && inf !== '' ? { inf: Number(inf), infAfter: after } : {}) })}>{t('doIt')}</Button>
     </>
   );

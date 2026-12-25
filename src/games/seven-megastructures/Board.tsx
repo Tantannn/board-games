@@ -5,6 +5,7 @@ import { t } from './messages';
 import { hasSeventh, neighborsOf } from './rules/cardLogic';
 import { turnsLeft } from './rules/progressLogic';
 import { scoreAll } from './rules/scoreLogic';
+import { hintFor } from './table/hintLogic';
 import { sfxFor } from './table/sounds';
 import { HandPanel } from './table/play/HandPanel';
 import { RevivePanel } from './table/play/RevivePanel';
@@ -56,6 +57,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
           ? <span data-tour="status">{t('epochTurn', { epoch: G.epoch, turn: G.turn })} · {t('turnsLeft', { n: turnsLeft(G.epoch, G.turn, G.seats.some((id) => hasSeventh(G, id))) })}</span>
           : <strong role="status">{t('gameOver', { name: winnerName })}</strong>}
         turn={banner === null ? null : { mine: needsPick || reviving, text: banner }}
+        hint={hintFor(G, me)}
         labels={{ rules: t('rules'), close: t('close'), mute: t('soundOn'), unmute: t('soundOff') }}
         rules={<RulesBody />}
         left={(

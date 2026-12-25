@@ -16,6 +16,14 @@ export const modesFor = (G: EmbergateView, card: ActionCard): Mode[] => {
   return modes;
 };
 
+/** The holder of the Initiative may give it away instead of leading. */
+export const canPassInitiative = (G: EmbergateView, me: string): boolean =>
+  G.phase === 'play' && G.actor === me && G.initiative === me && G.round?.leadSuit === null;
+
+/** 2 players: the one without the Initiative may swap their hand once, before any card is played. */
+export const canMulligan = (G: EmbergateView, me: string): boolean =>
+  G.mulligan && G.phase === 'play' && G.initiative !== me && G.round?.played.length === 0;
+
 /** Seizing: once a round, never by the holder of the Initiative, and it costs a second card. */
 export const canSeizeNow = (G: EmbergateView, me: string): boolean =>
   G.phase === 'play' && G.actor === me && G.initiative !== me && G.round?.seized === null && G.myHand.length > 1;

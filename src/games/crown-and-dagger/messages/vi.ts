@@ -138,6 +138,13 @@ export const vi: Record<keyof typeof en, string> = {
   'tut.5.body': 'Có từ 10 vàng bạn bắt buộc phải Soán ngôi.\nSoán ngôi tốn 7 vàng và không thể bị chặn hay thách thức.\nTiền Ám sát được hoàn lại nếu lời tuyên bố bị thách thức thành công, nhưng mất nếu bị chặn.\nVán 2 người: mỗi quý tộc bắt đầu với 1 vàng.',
   'tut.6.title': 'Mẹo',
   'tut.6.body': 'Cứ nói dối mạnh dạn, nhưng thách thức sai sẽ khiến bạn mất một Ảnh hưởng.\nChú ý vai trò người khác tuyên bố và các lá họ đã lật.\nDành vàng để Soán ngôi, và sẵn sàng tuyên bố Nữ hoàng hay Công tước khi bị nhắm tới.',
+  'hint.declare': 'Bấm một hành động. Nếu cần mục tiêu, bấm tiếp một người chơi.',
+  'hint.usurp': 'Bạn có từ 10 vàng trở lên. Bấm "{usurp}", rồi bấm một người chơi.',
+  'hint.challenge': 'Bấm "{challenge}" nếu bạn nghĩ đó là nói dối, hoặc "{pass}" để cho phép.',
+  'hint.block': 'Bấm một nút chặn để ngăn lại, hoặc bấm "{pass}".',
+  'hint.lose': 'Bấm lá bạn chịu mất, rồi bấm "{confirm}".',
+  'hint.exchange': 'Bấm {n} lá muốn giữ, rồi bấm "{confirm}".',
+
   'tour.1.title': 'Mục tiêu',
   'tour.1.body': 'Trụ lại lâu hơn mọi đối thủ: luôn giữ ít nhất một lá bài úp. Mỗi quý tộc bắt đầu với 2 lá bài và 2 vàng (ván 2 người: 1 vàng).',
   'tour.2.title': 'Cách thắng',

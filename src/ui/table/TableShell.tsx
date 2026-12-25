@@ -3,6 +3,9 @@ import { Button } from '../controls/Button';
 import { ExitButton } from '../dialogs/ExitButton';
 import { InviteButton } from '../dialogs/InviteButton';
 import { EmoteToasts } from '../emotes/EmoteButton';
+import { HintToggle } from '../hints/HintToggle';
+import type { Hint } from '../hints/hintLogic';
+import { NextStep } from '../hints/NextStep';
 import { TourButton } from '../tutorial/TourButton';
 import { TutorialButton } from '../tutorial/TutorialButton';
 import { ToolsMenu } from './ToolsMenu';
@@ -17,6 +20,8 @@ interface TableShellProps {
   readonly status: ReactNode;
   /** Whose turn; null once the game is over. */
   readonly turn: { readonly text: string; readonly mine: boolean } | null;
+  /** What the viewer should do now; null hides the line. */
+  readonly hint: Hint | null;
   readonly labels: {
     readonly rules: string; readonly close: string; readonly mute: string; readonly unmute: string;
   };
@@ -29,7 +34,7 @@ interface TableShellProps {
   readonly asideRight?: boolean;
 }
 
-export const TableShell = ({ title, status, turn, labels, rules, left, right, wide, asideRight = false }: TableShellProps) => {
+export const TableShell = ({ title, status, turn, hint, labels, rules, left, right, wide, asideRight = false }: TableShellProps) => {
   useTurnTitle(turn?.mine ?? false, turn?.text ?? '');
 
   const dialog = useRef<HTMLDialogElement>(null);
@@ -46,11 +51,13 @@ export const TableShell = ({ title, status, turn, labels, rules, left, right, wi
           <SoundToggle muteLabel={labels.mute} unmuteLabel={labels.unmute} />
           <TutorialButton />
           <TourButton />
+          <HintToggle />
           <Button size="sm" onClick={() => dialog.current?.showModal()}>{labels.rules}</Button>
           <InviteButton />
           <ExitButton />
         </ToolsMenu>
       </header>
+      <NextStep hint={hint} />
       <EmoteToasts />
       <dialog ref={dialog} className="ui-dialog tb-rules">
         <h2>{title}</h2>

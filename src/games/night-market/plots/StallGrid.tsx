@@ -12,6 +12,8 @@ interface StallGridProps {
   readonly fresh: ReadonlySet<number>;
   /** Plots I was dealt and may still keep (claim stage). */
   readonly candidates: ReadonlySet<number>;
+  /** My empty plots while I hold a stall tile to place. */
+  readonly open: ReadonlySet<number>;
   readonly names: Readonly<Record<string, string>>;
   readonly onStallClick: (i: number) => void;
   readonly onStallInspect: (i: number) => void;
@@ -35,13 +37,14 @@ const boxStyle = (i: number): CSSProperties => {
   return { left: `${left}%`, top: `${top}%`, width: `${PLOT_SIZE.w}%`, height: `${PLOT_SIZE.h}%` };
 };
 
-export const StallGrid = ({ stalls, highlighted, fresh, candidates, names, onStallClick, onStallInspect }: StallGridProps) => (
+export const StallGrid = ({ stalls, highlighted, fresh, candidates, open, names, onStallClick, onStallInspect }: StallGridProps) => (
   <div className="nm-grid" style={BOARD_VARS}>
     <img className="nm-board-img" src={boardSprite()} alt="" draggable={false} />
     {stalls.map((s, i) => (
         <Pressable
           key={i}
           style={boxStyle(i)}
+          data-hint={open.has(i) ? 'lot' : undefined}
           className={stallClass(s, highlighted.has(i), fresh.has(i), candidates.has(i))}
           aria-label={stallLabel(i, s, names)}
           onClick={() => {

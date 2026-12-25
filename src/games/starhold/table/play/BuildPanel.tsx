@@ -70,7 +70,7 @@ export const BuildPanel = ({ G, me, selected, moves, onSpent }: BuildPanelProps)
       <p className="sh-muted">{t(`build.${why}`)}</p>
       {card === 'smugglersCove' && <p className="sh-muted">{t('build.cove')}</p>}
       <div className="sh-row">
-        <Button variant="primary" disabled={!open || player.credits < toPay}
+        <Button variant="primary" data-hint="build" disabled={!open || player.credits < toPay}
           onClick={() => act({ kind: 'pay', cards: coveCards })}>
           {t('build')}{card !== undefined && ` (${toPay})`}
         </Button>
@@ -86,7 +86,7 @@ export const BuildPanel = ({ G, me, selected, moves, onSpent }: BuildPanelProps)
       </div>
       {turn && !turn.gatherOnly && (
         <div className="sh-endturn">
-          <Button variant="primary" size="lg" disabled={!turn.gathered || G.tribute !== null || turn.pending.length > 0}
+          <Button variant="primary" size="lg" data-hint="endTurn" disabled={!turn.gathered || G.tribute !== null || turn.pending.length > 0}
             onClick={() => moves.endTurn()}>{t('endTurn')}</Button>
         </div>
       )}

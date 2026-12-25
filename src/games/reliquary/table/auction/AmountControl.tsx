@@ -21,7 +21,7 @@ export const AmountControl = ({ label, action, min, max, onSubmit, preview }: Am
     <>
       <NumberStepper label={label} value={value} min={min} max={Math.max(min, max)}
         lessLabel={t('less')} moreLabel={t('more')} onChange={setAmount} />
-      <Button variant="primary" disabled={min > max} onClick={() => onSubmit(value)}>{action}</Button>
+      <Button variant="primary" data-hint="amount" disabled={min > max} onClick={() => onSubmit(value)}>{action}</Button>
       {preview && <p className="rq-preview" aria-live="polite">{preview(value)}</p>}
     </>
   );

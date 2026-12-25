@@ -15,7 +15,7 @@ export const HandPanel = ({ hand, onPick }: HandPanelProps) => {
   return (
   <section className={`bt-hand ${onPick ? 'bt-hand-on' : ''}`} data-tour="hand">
     <h3>{t('hand')}</h3>
-    <div className="bt-hand-row">
+    <div className="bt-hand-row" data-hint="hand">
       {DISCS.map((kind) => {
         const n = hand.filter((d) => d === kind).length;
         if (n === 0) return null;

@@ -50,7 +50,7 @@ export const CardActions = ({ G, me, card, names, moves }: CardActionsProps) => 
         const preview = quote.ok ? previewChoice(G, me, card, action, pick) : null;
         return (
           <div key={action} className="tb-row">
-            <Button variant={action === 'scrap' ? 'secondary' : 'primary'} size="sm" disabled={!quote.ok}
+            <Button variant={action === 'scrap' ? 'secondary' : 'primary'} size="sm" data-hint="action" disabled={!quote.ok}
               onClick={() => moves.choose(card, action, pick)}>
               {t(LABEL[action])}
             </Button>

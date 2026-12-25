@@ -4,7 +4,7 @@ import { progressOf } from '../../rules/progressLogic';
 import { STAT_ICON } from '../icons';
 import { t } from '../../messages';
 import type { CaravanView } from '../../types';
-import { Button, ExitButton, InviteButton, ToolsMenu, TourButton, TutorialButton, useTurnTitle, LocaleToggle, SoundToggle } from '@/ui';
+import { Button, HintToggle, ExitButton, InviteButton, ToolsMenu, TourButton, TutorialButton, useTurnTitle, LocaleToggle, SoundToggle } from '@/ui';
 
 interface StatusBarProps {
   readonly G: CaravanView;
@@ -47,6 +47,7 @@ export const StatusBar = ({ G, me, names, winnerName, onRules }: StatusBarProps)
         <SoundToggle muteLabel={t('soundOn')} unmuteLabel={t('soundOff')} />
         <TutorialButton />
         <TourButton />
+        <HintToggle />
         <Button size="sm" onClick={onRules}>{t('rules')}</Button>
         <InviteButton />
         <ExitButton />

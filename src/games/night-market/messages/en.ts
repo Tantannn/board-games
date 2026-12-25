@@ -234,6 +234,13 @@ export const en = {
   'tut.5.body': 'Trade anything you own: empty plots, built plots (the stall goes with it), tiles and coins. Deals are instant, promises are not enforced.\nA longer chain pays more each night. Complete chains pay the most. Check the earnings preview and plot info.',
   'tut.6.title': 'Winning and tips',
   'tut.6.body': 'After night 6, most coins wins. Tie: most built stalls, then most plots, else shared win.\nTips: build next to your own matching stalls, aim for Complete chains, and trade for the plot that joins two of your chains.',
+  'hint.claim': 'Click {n} plot numbers to keep, then press "{keep}".',
+  'hint.draw': 'Press the Draw button to take your stall tiles.',
+  'hint.answer': 'Someone made you an offer. Press "{accept}" or "{decline}".',
+  'hint.trade': 'Choose a player under "{offer}" and press "{send}", or press "{done}".',
+  'hint.place': 'Click a stall tile, then one of your empty plots. Press "{done}" to stop.',
+  'hint.placeDone': 'Nothing left to place. Press "{done}".',
+
   'tour.1.title': 'Goal',
   'tour.1.body': 'Build food stalls on the market plots and earn coins every night. Finish with more coins than anyone else; everyone starts with 50, kept secret.',
   'tour.2.title': 'How to win',

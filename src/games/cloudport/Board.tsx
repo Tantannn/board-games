@@ -4,6 +4,7 @@ import { TRACK } from './constants';
 import { t } from './messages';
 import { unmortgaged } from './rules/moneyLogic';
 import { progressOf } from './rules/progressLogic';
+import { hintFor } from './table/hintLogic';
 import { sfxFor } from './sounds';
 import { BoardMap } from './table/board/BoardMap';
 import { ExchangePanel } from './table/board/ExchangePanel';
@@ -56,7 +57,8 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
         mine: actor === me,
         text: actor === me ? t('yourTurn') : t('turnOf', { name: names[actor] ?? actor }),
       }}
-      labels={{ rules: t('rules'), close: t('close'), mute: t('soundOn'), unmute: t('soundOff') }}
+      hint={hintFor(G, me)}
+        labels={{ rules: t('rules'), close: t('close'), mute: t('soundOn'), unmute: t('soundOff') }}
       rules={<RulesBody />}
       wide="left"
       left={(

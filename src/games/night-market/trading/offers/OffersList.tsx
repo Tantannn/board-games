@@ -39,8 +39,8 @@ export const OffersList = ({ offers, me, myCoins, stalls, names, onRespond, onCa
           <OfferPreview stalls={stalls} me={me} offer={o} />
           {o.from !== me ? (
             <>
-              <Button size="sm" disabled={o.get.coins > myCoins} onClick={() => onRespond(o.id, true)}>{t('accept')}</Button>
-              {o.to !== null && <Button size="sm" onClick={() => onRespond(o.id, false)}>{t('decline')}</Button>}
+              <Button size="sm" data-hint={o.to === me ? 'respond' : undefined} disabled={o.get.coins > myCoins} onClick={() => onRespond(o.id, true)}>{t('accept')}</Button>
+              {o.to !== null && <Button size="sm" data-hint="respond" onClick={() => onRespond(o.id, false)}>{t('decline')}</Button>}
             </>
           ) : (
             <Button size="sm" onClick={() => onCancel(o.id)}>{t('cancel')}</Button>
