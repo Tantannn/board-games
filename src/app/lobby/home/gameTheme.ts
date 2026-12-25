@@ -22,6 +22,7 @@ const THEMES: Readonly<Record<string, GameTheme>> = {
   'crown-and-dagger': { accent: '#f6b042', tint: 'rgba(246, 176, 66, 0.18)', genre: 'genre.bluffing' },
   'sealed-letters': { accent: '#f472b6', tint: 'rgba(244, 114, 182, 0.16)', genre: 'genre.deduction' },
   'bloom-and-thorn': { accent: '#4ade80', tint: 'rgba(74, 222, 128, 0.15)', genre: 'genre.bluffing' },
+  'false-light': { accent: '#ffc861', tint: 'rgba(255, 200, 97, 0.16)', genre: 'genre.deduction' },
 };
 
 export const themeOf = (gameId: string): GameTheme => THEMES[gameId] ?? DEFAULT_THEME;

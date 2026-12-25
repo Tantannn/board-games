@@ -7,6 +7,8 @@ import { Button } from '@/ui';
 interface OffersListProps {
   readonly offers: readonly TradeOffer[];
   readonly me: string;
+  /** My own stash: an offer that asks for more cannot be accepted. */
+  readonly myCoins: number;
   readonly stalls: readonly Stall[];
   readonly names: Record<string, string>;
   readonly onRespond: (id: number, accept: boolean) => void;
@@ -22,7 +24,7 @@ export const describeBundle = (b: Bundle): string => {
   return parts.join(' + ') || t('nothing');
 };
 
-export const OffersList = ({ offers, me, stalls, names, onRespond, onCancel }: OffersListProps) => {
+export const OffersList = ({ offers, me, myCoins, stalls, names, onRespond, onCancel }: OffersListProps) => {
   const relevant = offers.filter((o) => o.from === me || o.to === me || o.to === null);
 
   return (
@@ -37,7 +39,7 @@ export const OffersList = ({ offers, me, stalls, names, onRespond, onCancel }: O
           <OfferPreview stalls={stalls} me={me} offer={o} />
           {o.from !== me ? (
             <>
-              <Button size="sm" onClick={() => onRespond(o.id, true)}>{t('accept')}</Button>
+              <Button size="sm" disabled={o.get.coins > myCoins} onClick={() => onRespond(o.id, true)}>{t('accept')}</Button>
               {o.to !== null && <Button size="sm" onClick={() => onRespond(o.id, false)}>{t('decline')}</Button>}
             </>
           ) : (

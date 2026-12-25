@@ -66,12 +66,12 @@ export const AbilityPanel = ({ G, me, call, turn, names, selected, stationPick, 
   const confirmed = (run: () => void) => () => { run(); setPick(null); };
 
   if (turn.used.includes('ability')) {
-    const mark = G.myHack ?? G.myHijack;
-    return mark !== null ? <p className="sh-muted">{t('myHack', { n: slotOf(mark) })}</p> : null;
+    return G.myHack !== null ? <p className="sh-muted">{t('myHack', { n: slotOf(G.myHack) })}</p> : null;
   }
 
   if (targets) {
     const chosen = pick?.kind === 'role' ? pick.role : null;
+    const tooEarly = call === ROLE.neuralHijacker && (!turn.gathered || turn.built > 0);
     const run = () => {
       if (chosen === null) return;
       if (call === ROLE.eliminator) moves.eliminate(chosen);
@@ -81,12 +81,13 @@ export const AbilityPanel = ({ G, me, call, turn, names, selected, stationPick, 
     return (
       <div>
         <p>{t(targets.label)}</p>
+        {call === ROLE.neuralHijacker && <p className="sh-muted">{t('hijackHint')}</p>}
         <ul className="sh-roles">
           {targets.roles.map((r) => (
             <li key={r}><RoleCard id={r} selected={chosen === r} onClick={() => setPick({ kind: 'role', role: r })} /></li>
           ))}
         </ul>
-        <ConfirmButton target={chosen === null ? null : t(`role.${chosen}`)} onConfirm={confirmed(run)} />
+        <ConfirmButton target={chosen === null || tooEarly ? null : t(`role.${chosen}`)} onConfirm={confirmed(run)} />
       </div>
     );
   }
@@ -111,7 +112,8 @@ export const AbilityPanel = ({ G, me, call, turn, names, selected, stationPick, 
       return (
         <div>
           <p>{t('spyPick')}</p>
-          <PlayerChoices ids={others} names={names} chosen={chosenPlayer} onPick={(id) => setPick({ kind: 'player', id })} />
+          <PlayerChoices ids={others.filter((id) => (G.handSizes[id] ?? 0) > 0)} names={names} chosen={chosenPlayer}
+            onPick={(id) => setPick({ kind: 'player', id })} />
           <ConfirmButton target={chosenPlayer === null ? null : (names[chosenPlayer] ?? chosenPlayer)}
             onConfirm={confirmed(() => chosenPlayer !== null && moves.spyLook(chosenPlayer))} />
         </div>

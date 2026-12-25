@@ -78,11 +78,12 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
   });
 
   const sectorAction = (player: string, index: number) =>
-    myTurn ? (
+    myTurn && !myTurn.turn.gatherOnly ? (
       <SectorActions G={G} me={me} turn={myTurn} player={player} index={index} stationPick={stationPick}
         onPick={pickStation} moves={moves} />
     ) : null;
 
+  const paused = playing && G.myHijack !== null && G.reveals[G.myHijack] === undefined ? G.myHijack : null;
   const owesTribute = playing && G.tribute !== null && G.tribute.payer === me ? G.tribute : null;
 
 
@@ -137,6 +138,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
               moves={moves} onSpent={() => { setSelected([]); setStationPick([]); }} />
           )}
           {playing && waitingFor !== null && <p className="sh-panel">{t('waiting', { name: names[waitingFor] ?? waitingFor })}</p>}
+          {paused !== null && <p className="sh-panel">{t('hijackWait', { role: t(`role.${paused}`) })}</p>}
           {iLeft && (
             <section className="sh-panel">
               <p>{t('youLeft')}</p>

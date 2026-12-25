@@ -2,9 +2,8 @@ import {
   AMB_MARKERS, AMB_RANK, CITY_BONUS, MAX_MARKERS, SUPPLY, type AmbId,
 } from '../constants';
 import type { EmbergateState, Marker } from '../types';
-import { SYSTEMS } from './mapData';
 import { dropTokens, say } from './helpers';
-import { iconsOf } from './mapLogic';
+import { coveredRes, iconsOf } from './mapLogic';
 import { hasPerk } from './perks';
 
 /** Markers this chapter, best first; a marker is gold once its flip chapter has ended. */
@@ -45,8 +44,8 @@ const DUMMY = '#';
 /** 2 players: the resources of the covered planets sit on the ambition boxes and score as a third player. */
 const dummyStanding = (G: Pick<EmbergateState, 'oop' | 'p'>, amb: AmbId): number => {
   if (Object.keys(G.p).length !== 2) return 0;
-  const on = SYSTEMS.filter((s) => s.kind === 'planet' && G.oop.includes(s.cluster)).map((s) => s.res);
-  const count = (...kinds: string[]): number => on.filter((r) => r !== null && kinds.includes(r)).length;
+  const on = coveredRes(G.oop);
+  const count = (...kinds: string[]): number => on.filter((r) => kinds.includes(r)).length;
   switch (amb) {
     case 'magnate': return count('alloy', 'ember');
     case 'conqueror': return count('arms');
@@ -56,7 +55,7 @@ const dummyStanding = (G: Pick<EmbergateState, 'oop' | 'p'>, amb: AmbId): number
   }
 };
 
-/** Elder's Just / Warrior's Violent: no second-place Power, but first place also takes second-place Power. */
+/** Elder's Just / Warrior's Violent: second place pays nothing; first place pays only the second-place value, without the city bonus. */
 const SOFTEN = { jailer: 'just', seer: 'violent' } as const satisfies Partial<Record<AmbId, string>>;
 
 const soften = (G: EmbergateState, amb: AmbId, gains: Record<string, number>, first: string | null, second: number): Record<string, number> => {
@@ -65,7 +64,7 @@ const soften = (G: EmbergateState, amb: AmbId, gains: Record<string, number>, fi
   const out = { ...gains };
   for (const id of Object.keys(out)) {
     if (!hasPerk(G, id, perk)) continue;
-    if (id === first) out[id] = (out[id] ?? 0) + second;
+    if (id === first) out[id] = second;
     else delete out[id];
   }
   return out;
@@ -97,7 +96,7 @@ const dropEmber = (G: EmbergateState): void => {
   for (const id of Object.keys(G.p).filter((p) => hasPerk(G, p, 'drinkerTycoon'))) dropTokens(G, id, 'ember');
 };
 
-/** Cartels: after Tycoon scores, every Rival discards all of the cartel's resource. */
+/** Cartels: after scoring, whatever was scored, every Rival discards all of the cartel's resource. */
 const cartelSweep = (G: EmbergateState): void => {
   for (const [card, res] of [['BC03', 'alloy'], ['BC06', 'ember']] as const) {
     for (const holder of Object.keys(G.p).filter((id) => hasPerk(G, id, card))) {
@@ -118,7 +117,8 @@ export const scoreChapter = (G: EmbergateState): AmbitionPayout[] => {
       if (n > 0) say(G, 'score', id, { amb, n });
     }
     out.push(payout);
-    if (amb === 'magnate') { cartelSweep(G); dropEmber(G); }
+    if (amb === 'magnate') dropEmber(G);
   }
+  cartelSweep(G);
   return out;
 };

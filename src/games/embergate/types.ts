@@ -17,6 +17,8 @@ export interface PlayerState {
   res: Record<Res, number>;
   /** Resource slots 1-7 (see SLOT_KEYS); a token's slot sets its raid cost. */
   slots: (Res | null)[];
+  /** Tokens to discard, first choice first, when a gain finds no open slot. */
+  spare: Res[];
   unrest: Res[];
   captives: string[];
   trophies: Trophy[];
@@ -41,8 +43,12 @@ export interface Turn {
   pipped: boolean;
   /** A Weapon was spent: pips may be spent on Battle this turn. */
   weapon: boolean;
-  /** Starports that already built a ship this turn. */
+  /** Systems where a starport built a ship this turn, once per ship. */
   built: string[];
+  /** Tokens spent in the Prelude; they reach the supply when it ends. */
+  spent: Res[];
+  /** Guild cards secured this turn: no Prelude abilities until the next one. */
+  secured: string[];
 }
 
 export interface Played {
@@ -107,7 +113,7 @@ export interface EmbergateView extends Omit<EmbergateState, 'hands' | 'court' | 
   handSizes: Record<string, number>;
   myHand: ActionCard[];
   court: { deckSize: number; row: (CourtSlot | null)[] };
-  round: (Omit<Round, 'played'> & { played: (Omit<Played, 'card'> & { card: ActionCard | null })[] }) | null;
+  round: (Omit<Round, 'played' | 'extras'> & { extraCount: number; played: (Omit<Played, 'card'> & { card: ActionCard | null })[] }) | null;
   myPeek: { target: string; cards: ActionCard[] } | null;
 }
 
@@ -129,6 +135,9 @@ export interface EmbergateMoves {
   mulligan: () => void;
   act: (kind: ActionKind, params: unknown, pay?: { as: Res; with?: Res }) => void;
   ability: (id: string, params?: unknown) => void;
+  /** Spends a Weapon (or a token a loyal guild lets stand in for one): pips may pay for Battle this turn. */
+  arm: (from?: Res) => void;
+  spare: (list: readonly Res[]) => void;
   endTurn: () => void;
 }
 

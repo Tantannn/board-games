@@ -65,7 +65,7 @@
 .rq-now { position: absolute; transform: translate(-50%, -50%); border-radius: 10px; border: 3px solid var(--rq-candle); box-shadow: 0 0 16px var(--rq-candle), inset 0 0 14px var(--rq-candle-glow); background: #f0b34a12; pointer-events: none; }
 @keyframes rq-drop { from { transform: translate(-50%, -90%) scale(1.5); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .rq-token-on { animation: none; } }
-.rq-emblem { width: 1.5rem; height: 1.5rem; object-fit: contain; vertical-align: middle; margin-right: 4px; }
+.rq-emblem { width: 1.5rem; height: 1.5rem; border-radius: 50%; object-fit: contain; vertical-align: middle; margin-right: 4px; }
 
 /* Cards: bone and ivory under glass; the tone stripe is the stained-glass value */
 .rq-card { display: grid; gap: 2px; width: 9.5rem; box-sizing: border-box; padding: 6px 9px; border-radius: 8px; border: 1px solid var(--rq-bone-2); border-top: 4px solid var(--rq-tone); background: linear-gradient(180deg, var(--rq-bone-1), var(--rq-bone-2)); color: var(--rq-ink); font: inherit; font-size: 0.95rem; font-weight: 600; text-align: left; align-content: start; box-shadow: 0 4px 10px #000a; }

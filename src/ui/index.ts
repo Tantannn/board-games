@@ -35,6 +35,7 @@ export { EmoteButton, EmoteToasts } from './emotes/EmoteButton';
 export { withEmotes } from './emotes/withEmotes';
 export { EmoteBubble } from './emotes/EmoteBubble';
 export { withChat } from './chat/withChat';
+export { GlobalChat } from './chat/GlobalChat';
 export { TutorialButton } from './tutorial/TutorialButton';
 export { TourButton } from './tutorial/TourButton';
 export { TutorialContext } from './tutorial/tutorialContext';

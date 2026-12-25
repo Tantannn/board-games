@@ -29,7 +29,10 @@ const FLOW = [
   { glyph: '🏷️', text: 'rules.step.bid' },
   { glyph: '🏆', text: 'rules.step.win' },
   { glyph: '🔄', text: 'rules.step.swap' },
+  { glyph: '🌅', text: 'rules.step.next' },
 ] as const satisfies readonly { glyph: string; text: MessageKey }[];
+
+const AUCTION_NOTES = ['rules.auction.order', 'rules.auction.none', 'rules.auction.after'] as const satisfies readonly MessageKey[];
 
 const SETBACKS: readonly { id: TileId; hits: readonly TileId[]; note?: MessageKey }[] = [
   { id: 'rivalIntrigue', hits: ['patron', 'patron'] },
@@ -56,6 +59,7 @@ export const RulesDialog = forwardRef<HTMLDialogElement>((_, ref) => (
     <h2>{t('rules.title')}</h2>
 
     <Section head="rules.h.turn">
+      <p className="cv-muted">{t('rules.first')}</p>
       <div className="cv-rule-cards">
         {TURN.map((c) => (
           <div key={c.name} className="cv-rule-card">
@@ -76,6 +80,7 @@ export const RulesDialog = forwardRef<HTMLDialogElement>((_, ref) => (
           </span>
         ))}
       </div>
+      {AUCTION_NOTES.map((key) => <p key={key} className="cv-muted">{t(key)}</p>)}
     </Section>
 
     <Section head="rules.h.setback">

@@ -61,7 +61,7 @@ const openSeat = async (browser, matchID, seat, viewport = { width: 1366, height
   const page = await (await browser.createBrowserContext()).newPage();
   await page.setViewport(viewport);
   await page.goto(`${BASE}/?game=night-market&match=${matchID}`);
-  await page.evaluate((m, s) => localStorage.setItem(`seat:${m}`, JSON.stringify(s)), matchID,
+  await page.evaluate((m, s) => { localStorage.setItem('playerName', 'Tester'); localStorage.setItem('locale', 'en'); localStorage.setItem(`seat:${m}`, JSON.stringify(s)); }, matchID,
     { playerID: seat.playerID, credentials: seat.playerCredentials });
   await page.reload({ waitUntil: 'networkidle0' });
   await page.waitForSelector('.nm-grid');
@@ -166,7 +166,7 @@ const scenarios = {
     await a.waitForFunction(() => !document.querySelector('.nm-badge-off'), { timeout: 10_000 });
     check('reconnect toast shown', (await toasts(a)).includes('is back'), await toasts(a));
     at('A quits via the confirm dialog');
-    const actions = await a.$$('.nm-status-actions > .ui-btn'); // direct children: dialogs hold buttons too
+    const actions = await a.$$('.tb-tools > .ui-btn'); // direct children: dialogs hold buttons too
     await actions[actions.length - 1].click();
     await a.waitForSelector('dialog.ui-dialog[open]');
     await a.click('dialog.ui-dialog[open] .ui-btn-primary');

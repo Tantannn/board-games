@@ -37,6 +37,16 @@ describe('Brokers', () => {
   });
 });
 
+describe('Draw', () => {
+  it('is the whole turn: the next player acts', () => {
+    const G = makeG();
+    call(turnMoves.draw, G, '0');
+    expect(G.market).toEqual(['silk']);
+    expect(G.stage).toEqual({ kind: 'turn', actor: '1' });
+    expect(call(turnMoves.draw, G, '0')).toBe(INVALID_MOVE);
+  });
+});
+
 describe('Ring the bell', () => {
   it('is allowed on an empty Market Row, and the ringer is then forced to bid', () => {
     const G = makeG();

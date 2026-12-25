@@ -1,9 +1,10 @@
 import type { Game } from 'boardgame.io';
 import { ActivePlayers, INVALID_MOVE } from 'boardgame.io/core';
 import { PURPLE_IN_DECK, SECTORS, slotOf, START_CREDITS, START_HAND, stationGoal, type RoleId, type SectorId } from './constants';
-import {
-  activeSeats, advanceDraft, beginCalls, finishTurn, forceAdvance, giveCards, startRound, syncClock,
-} from './flow/flow';
+import { forceAdvance, syncClock } from './flow/clock';
+import { giveCards } from './flow/deck';
+import { advanceDraft, beginCalls, finishTurn, startRound } from './flow/flow';
+import { activeSeats } from './flow/seats';
 import { parseRoleSetup, resolveDeck } from './draft/roleSetLogic';
 import { draftMoves } from './moves/draftMoves';
 import { expansionMoves } from './moves/expansionMoves';
@@ -55,7 +56,6 @@ export const Starhold: Game<StarholdState> = {
       players: Object.fromEntries(seats.map((id) => [id, { credits: START_CREDITS, station: [], tucked: 0, marks: [], anomalyRound: null }])),
       hands: Object.fromEntries(seats.map((id) => [id, []])),
       deck: random.Shuffle([...basic, ...purple]),
-      discard: [],
       picks: {},
       chip: random.Shuffle([...seats])[0] ?? '0',
       reveals: {},
@@ -73,7 +73,7 @@ export const Starhold: Game<StarholdState> = {
       clockStarted: false,
       clockKey: '',
     };
-    for (const id of seats) giveCards(G, random, id, START_HAND);
+    for (const id of seats) giveCards(G, id, START_HAND);
     startRound(G, random, seats);
     syncClock(G, Date.now());
     return G;

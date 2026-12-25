@@ -13,7 +13,9 @@ export const RulesBody = () => (
     <ul>
       {SPOT_IDS.map((spot) => <li key={spot}><strong>{t(`spot.${spot}`)}</strong>: {t(`hint.${spot}`)}</li>)}
     </ul>
+    <p>{t('rules.plunder')}</p>
     <h3>{t('rules.money.h')}</h3>
     <p>{t('rules.money')}</p>
+    <p>{t('rules.stowaway')}</p>
   </>
 );

@@ -17,6 +17,7 @@ export const turnMoves = {
     if (tileKind(tile) !== 'bell') {
       G.market.push(tile);
       G.log.push({ kind: 'draw', player: playerID, tile });
+      endAction(G, ctx.playOrder, playerID);
       return;
     }
     G.bells += 1;

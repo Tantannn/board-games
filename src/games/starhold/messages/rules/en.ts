@@ -20,6 +20,8 @@ export const en = {
   'rules.turn.2': "Gather (required): take 2 Credits, or scan 2 sector cards, keep 1 and put the other on the bottom of the deck.",
   'rules.turn.3': "Construct (optional): pay Credits equal to a sector's cost to build up to 1 sector. You cannot build a sector with the same name as one in your station.",
   'rules.turn.4': "Ability (optional): use your role's ability once per turn, at the timing on the card (or any time in your turn).",
+  'rules.turn.5': "A completed station cannot be targeted by Rank 8 roles (Warmonger, Envoy).",
+  'rules.turn.6': "Eliminated: nobody answers when that role is called. An eliminated Commander still takes the Command Chip at the end of the round.",
   'rules.players.title': "Player counts",
   'rules.players.1': "4-7 players may use 8 or 9 roles. 3 and 8 players must use 9 roles. The Consul only works with 5 or more players, so it is replaced by the Holo-Designer with fewer.",
   'rules.players.2': "2 players: 8 roles (no Galactic CEO), build 8 sectors. Each player gets 2 roles and takes 2 turns per round, with one shared station and Credit stash. Draft: the Chip holder discards 1 role face down and keeps 1; then each player keeps 1 and discards 1 face down before passing back.",
@@ -29,6 +31,6 @@ export const en = {
   'rules.end.2': "Sector values: points equal to the Credit cost of every sector in your station.",
   'rules.end.3': "All 5 types: +3 if you have at least 1 sector of each type (Command, Science, Industrial, Tactical, Experimental). The Anomaly Zone can fill one missing type.",
   'rules.end.4': "First online: +4 for the first player to finish. Other completed stations: +2 for anyone else who finished before the round ended.",
-  'rules.end.5': "Experimental bonuses: any end-of-game points printed on experimental sectors (Stargate, Credit Vault, Singularity Core...).",
-  'rules.end.6': "Tiebreaker: among tied players, whoever revealed the highest-numbered role rank in the last round wins.",
+  'rules.end.5': "Experimental bonuses: any end-of-game points printed on experimental sectors (Stargate, Gold Reserve, Singularity Core...).",
+  'rules.end.6': "Tiebreaker: among tied players, whoever revealed the highest-numbered role rank in the last round wins. An eliminated role counts as 0.",
 } as const;

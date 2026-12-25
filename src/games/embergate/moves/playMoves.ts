@@ -2,8 +2,8 @@ import { INVALID_MOVE } from 'boardgame.io/core';
 import { AMBS, HAND, PIPS, ambitionsOf, type AmbId } from '../constants';
 import { beginRound, endChapter } from '../flow/chapter';
 import { finishTurn, startTurn } from '../flow/turn';
-import { declareAmbition, type DeclareExtra } from '../rules/declareLogic';
-import { isRecord, isRes, say } from '../rules/helpers';
+import { declareAmbition, parseExtra } from '../rules/declareLogic';
+import { isRecord, say } from '../rules/helpers';
 import { hasPerk } from '../rules/perks';
 import type { ActionCard, EmbergateState, Mode } from '../types';
 import { isIndex, serverMove, type MoveFn } from './guards';
@@ -22,13 +22,7 @@ const declareFor = (G: EmbergateState, pid: string, card: ActionCard, mode: Mode
   const bards = mode !== 'lead' && hasPerk(G, pid, 'BC25') && r !== null && !r.declared;
   if (mode !== 'lead' && !(bards && (mode === 'surpass' || mode === 'pivot'))) return false;
   if (!AMBS.some((a) => a === amb) || !ambitionsOf(card.rank).includes(amb as AmbId)) return false;
-  const extra: DeclareExtra = {
-    ...(typeof opts.give === 'string' ? { give: opts.give } : {}),
-    ...(isRes(opts.gain) ? { gain: opts.gain } : {}),
-    ...(typeof opts.peek === 'string' ? { peek: opts.peek } : {}),
-    ...(Array.isArray(opts.influence) ? { influence: (opts.influence as unknown[]).filter((x): x is number => typeof x === 'number') } : {}),
-  };
-  return declareAmbition(G, pid, amb as AmbId, extra);
+  return declareAmbition(G, pid, amb as AmbId, parseExtra(opts));
 };
 
 const playCard: MoveFn = ({ G, ctx, random, playerID }, rawIdx, rawMode, rawOpts) => {
@@ -59,6 +53,7 @@ const playCard: MoveFn = ({ G, ctx, random, playerID }, rawIdx, rawMode, rawOpts
   const gone = [rawIdx, ...(seizeIdx === undefined ? [] : [seizeIdx as number])].sort((a, b) => b - a);
   for (const i of gone) hand.splice(i, 1);
   r.played.push({ player: playerID, mode, card, faceUp, seized });
+  G.mulligan = false;
   if (extra) r.extras.push(extra);
   if (seized) r.seized = playerID;
   say(G, 'play', playerID, { mode, suit: faceUp ? card.suit : 'hidden', rank: faceUp ? card.rank : 0, seize: seized ? 1 : 0 });
@@ -91,6 +86,7 @@ const pass: MoveFn = ({ G, random, playerID }) => {
   const order = Object.keys(G.p);
   const holders = order.filter((id) => (G.hands[id]?.length ?? 0) > 0);
   G.passes += 1;
+  G.mulligan = false;
   say(G, 'pass', playerID, {});
   if (G.passes >= holders.length) {
     for (const id of order) { G.discard.push(...(G.hands[id] ?? [])); G.hands[id] = []; }

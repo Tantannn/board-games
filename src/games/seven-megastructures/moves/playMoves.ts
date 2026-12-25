@@ -10,7 +10,7 @@ type MoveCtx = FnContext<MegaState> & { playerID: string; random: RandomAPI };
 type MoveFn = (c: MoveCtx, ...args: unknown[]) => typeof INVALID_MOVE | void;
 
 // Hands are hidden from clients, so a client cannot simulate any move.
-const serverMove = (move: MoveFn) => ({ client: false as const, move });
+const serverMove = (move: MoveFn) => ({ client: false as const, redact: true, move });
 
 const isAction = (x: unknown): x is Action => ACTIONS.some((a) => a === x);
 const shuffler = (random: RandomAPI) => <T,>(xs: T[]): T[] => random.Shuffle(xs);

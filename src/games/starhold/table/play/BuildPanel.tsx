@@ -1,6 +1,6 @@
 import { ROLE, SECTOR_BY_ID } from '../../constants';
 import { t } from '../../messages';
-import { buildCost, hasSector } from '../../sectors/sectorLogic';
+import { buildClosed, buildCost, hasSector, isFreeBuild } from '../../sectors/sectorLogic';
 import type { BuildPayment, StarholdMoves, StarholdView } from '../../types';
 import { sectorText } from '../cards/sectorText';
 import { previewBuild } from '../../scoring/liveScoreLogic';
@@ -16,7 +16,7 @@ interface BuildPanelProps {
 
 const signed = (n: number): string => (n > 0 ? `+${n}` : `${n}`);
 
-type Why = 'pick' | 'wait' | 'gather' | 'limit' | 'afford' | 'ok' | 'noBuild';
+type Why = 'pick' | 'wait' | 'gather' | 'limit' | 'afford' | 'ok' | 'noBuild' | 'rankEight' | 'hijacked';
 
 // Always visible: shows what the selected card costs and why it can or cannot be built right now.
 export const BuildPanel = ({ G, me, selected, moves, onSpent }: BuildPanelProps) => {
@@ -31,13 +31,16 @@ export const BuildPanel = ({ G, me, selected, moves, onSpent }: BuildPanelProps)
   const extra = selected.slice(1);
   const coveCards = card === 'smugglersCove' ? extra : [];
   const toPay = Math.max(0, cost - coveCards.length);
-  const freeBuild = card === 'shuttleBay';
+  const freeBuild = card !== undefined && turn !== null && isFreeBuild(card, turn);
+  const closed = stage.kind === 'turn' && turn !== null && buildClosed(stage.call, turn);
 
   const reason = (): Why => {
+    if (turn?.gatherOnly) return 'hijacked';
     if (card === undefined) return 'pick';
     if (turn === null) return 'wait';
     if (stage.kind === 'turn' && stage.call === ROLE.starScout) return 'noBuild';
     if (!turn.gathered) return 'gather';
+    if (closed) return 'rankEight';
     if (turn.built >= turn.buildLimit && !freeBuild) return 'limit';
     return player.credits < toPay ? 'afford' : 'ok';
   };
@@ -48,7 +51,7 @@ export const BuildPanel = ({ G, me, selected, moves, onSpent }: BuildPanelProps)
     moves.build(index, payment);
     onSpent();
   };
-  const open = turn !== null && turn.gathered && card !== undefined && (turn.built < turn.buildLimit || freeBuild);
+  const open = turn !== null && turn.gathered && !turn.gatherOnly && !closed && card !== undefined && (turn.built < turn.buildLimit || freeBuild);
 
   return (
     <section className={`sh-panel ${turn ? 'sh-active' : ''}`}>
@@ -81,7 +84,7 @@ export const BuildPanel = ({ G, me, selected, moves, onSpent }: BuildPanelProps)
           </Button>
         ))}
       </div>
-      {turn && (
+      {turn && !turn.gatherOnly && (
         <div className="sh-endturn">
           <Button variant="primary" size="lg" disabled={!turn.gathered || G.tribute !== null || turn.pending.length > 0}
             onClick={() => moves.endTurn()}>{t('endTurn')}</Button>

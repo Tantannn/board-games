@@ -1,5 +1,6 @@
 import { useContext, useRef, useState } from 'react';
 import { Button } from '../controls/Button';
+import { IconButton } from '../controls/IconButton';
 import { TutorialContext, type TutorialInfo } from './tutorialContext';
 
 const Slides = ({ info, onClose }: { readonly info: TutorialInfo; readonly onClose: () => void }) => {
@@ -12,7 +13,10 @@ const Slides = ({ info, onClose }: { readonly info: TutorialInfo; readonly onClo
 
   return (
     <>
-      <h2>{info.title}</h2>
+      <header className="ui-tut-head">
+        <h2>{info.title}</h2>
+        <IconButton label={labels.close} onClick={onClose}>✕</IconButton>
+      </header>
       <p className="ui-tut-step">{labels.step(index + 1, slides.length)}</p>
       {slide.image !== null && <img className="ui-tut-img" src={slide.image} alt="" />}
       <h3 className="ui-tut-title">{slide.title}</h3>

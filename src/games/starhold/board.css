@@ -37,7 +37,7 @@
 .sh-roles { list-style: none; margin: 6px 0; padding: 0; display: grid; gap: 6px; }
 .sh-link { color: var(--c-accent); }
 
-.sh-players { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.sh-players { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; }
 .sh-player { background: var(--c-stall); border-radius: 8px; padding: 5px 8px; }
 .sh-player-active { outline: 2px solid var(--c-accent); }
 .sh-player-left { opacity: 0.5; }
@@ -50,7 +50,7 @@
 .sh-type-tactical { --sh-tone: var(--c-p0); }
 .sh-type-experimental { --sh-tone: var(--c-p4); }
 
-.sh-log { list-style: none; margin: 0; padding: 0; max-height: 380px; overflow-y: auto; font-size: 0.9rem; display: grid; gap: 3px; scrollbar-width: thin; }
+.sh-log { list-style: none; margin: 0; padding: 0; max-height: 380px; overflow-y: auto; font-size: 0.9rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; scrollbar-width: thin; }
 .sh-scores-wrap { overflow-x: auto; }
 .sh-scores { width: 100%; border-collapse: collapse; }
 .sh-scores th, .sh-scores td { padding: 4px 8px; text-align: right; }
@@ -58,7 +58,7 @@
 .sh-winner { color: var(--c-accent); font-weight: 700; }
 
 @media (max-width: 800px) {
-  .sh-main { grid-template-columns: 1fr; grid-auto-rows: max-content; overflow-y: auto; }
+  .sh-main { grid-template-columns: minmax(0, 1fr); grid-auto-rows: max-content; overflow-y: auto; }
   .sh-table, .sh-side { overflow: visible; min-height: auto; }
   .sh-table > *, .sh-side > * { flex: none; }
   .sh-toasts { left: 8px; right: 8px; }

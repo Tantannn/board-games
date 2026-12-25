@@ -14,5 +14,7 @@ export const RulesBody = () => (
     </ul>
     <h3>{t('rules.end.h')}</h3>
     <p>{t('rules.end')}</p>
+    <p>{t('rules.end.pair')}</p>
+    <p>{t('rules.end.next')}</p>
   </>
 );

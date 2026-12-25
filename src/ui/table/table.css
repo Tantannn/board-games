@@ -1,6 +1,6 @@
 /* Shared game-table layout: status bar, two scrolling columns, panels, player colours. */
 .tb-root { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
-.tb-status { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 8px 16px; background: var(--c-panel); border-bottom: 1px solid var(--c-stall); }
+.tb-status { position: relative; z-index: 30; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 8px 16px; background: var(--c-panel); border-bottom: 1px solid var(--c-stall); }
 .tb-title { font-size: 1.2rem; margin: 0; color: var(--c-accent); letter-spacing: 0.15em; }
 .tb-spacer { flex: 1; }
 .tb-muted { color: var(--c-muted); font-size: 0.85rem; }
@@ -23,6 +23,8 @@
 .tb-p5 { --tb-player: var(--c-p5); }
 .tb-p6 { --tb-player: var(--c-p6); }
 .tb-p7 { --tb-player: var(--c-p7); }
+.tb-p8 { --tb-player: var(--c-p8); }
+.tb-p9 { --tb-player: var(--c-p9); }
 .tb-who { color: var(--tb-player, var(--c-text)); font-weight: 700; }
 
 .tb-log { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; max-height: 320px; overflow-y: auto; font-size: 0.85rem; scrollbar-width: thin; }

@@ -1,4 +1,4 @@
-import { CARD_IDS, NEEDS_OPPONENT, VALUE, type CardId } from '../constants';
+import { CARD_IDS, NEEDS_OPPONENT, VALUES, type CardId } from '../constants';
 import { activeIds, discardCard, eliminate, finishTurn, seatOf } from '../flow/round';
 import type { SealedState } from '../types';
 
@@ -64,15 +64,16 @@ const prince = (G: SealedState, target: string): void => {
   if (next !== null) seat.hand.push(next);
 };
 
-const loserOf = (mine: CardId, theirs: CardId, actor: string, target: string): string | null => {
-  if (VALUE[mine] === VALUE[theirs]) return null;
-  return VALUE[mine] < VALUE[theirs] ? actor : target;
+const loserOf = (mine: number, theirs: number, actor: string, target: string): string | null => {
+  if (mine === theirs) return null;
+  return mine < theirs ? actor : target;
 };
 
 const baron = (G: SealedState, actor: string, target: string): void => {
   const mine = seatOf(G, actor).hand[0] as CardId;
   const theirs = seatOf(G, target).hand[0] as CardId;
-  const loser = loserOf(mine, theirs, actor, target);
+  const value = VALUES[G.edition];
+  const loser = loserOf(value[mine], value[theirs], actor, target);
   G.log.push({ kind: 'baron', player: actor, target, loser });
   if (loser === null) {
     G.peeks = [{ viewer: actor, target, card: theirs }, { viewer: target, target: actor, card: mine }];

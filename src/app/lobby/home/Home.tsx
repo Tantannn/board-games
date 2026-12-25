@@ -1,13 +1,15 @@
 import { useState } from 'react';
 import { LobbyClient } from 'boardgame.io/client';
 import { CATALOG } from '@/games';
-import { LocaleToggle } from '@/ui';
+import { Button, LocaleToggle } from '@/ui';
 import { GameLibrary } from './GameLibrary';
 import { JoinByCode } from './JoinByCode';
 import { OpenRooms } from './OpenRooms';
 import { RoomPanel } from './RoomPanel';
 import { t } from '../../messages';
 import { SERVER_URL } from '../api/serverUrl';
+import { LobbyChat } from '../chat/LobbyChat';
+import { usePlayerName } from '../name/playerNameContext';
 import '../lobby.css';
 import '../theme.css';
 import './home.css';
@@ -16,11 +18,14 @@ const lobby = new LobbyClient({ server: SERVER_URL });
 
 interface HomeProps {
   readonly onCreated: (gameId: string, matchID: string) => void;
+  readonly onRename: () => void;
 }
 
 const DEFAULT_PLAYERS = 4;
 
-export const Home = ({ onCreated }: HomeProps) => {
+export const Home = ({ onCreated, onRename }: HomeProps) => {
+  const name = usePlayerName();
+
   const [gameId, setGameId] = useState(CATALOG[0]?.id ?? '');
   const [wantedPlayers, setWantedPlayers] = useState(DEFAULT_PLAYERS);
   const [notFound, setNotFound] = useState(false);
@@ -46,7 +51,10 @@ export const Home = ({ onCreated }: HomeProps) => {
             <span className="lb-brand-emblem" aria-hidden="true">♛</span>
             <span className="lb-brand-title">{t('appTitle')}</span>
           </span>
-          <LocaleToggle label={t('language')} />
+          <div className="lb-header-tools">
+            <Button size="sm" aria-label={t('nameChange', { name })} onClick={onRename}>{name} ✎</Button>
+            <LocaleToggle label={t('language')} />
+          </div>
         </div>
       </header>
       <main className="lb-main">
@@ -58,6 +66,7 @@ export const Home = ({ onCreated }: HomeProps) => {
           <div className="lb-join"><OpenRooms lobby={lobby} onJoin={onCreated} /></div>
         </aside>
       </main>
+      <LobbyChat />
     </div>
   );
 };

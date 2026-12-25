@@ -17,12 +17,12 @@ const peekFor = (G: StarholdState, stage: StarholdState['stage'], me: string): S
   return G.hands[stage.turn.spyTarget] ?? [];
 };
 
-/** Strips secrets: other players' hands and roles, the decks, an unannounced Hacker target. */
+/** Strips secrets: other players' hands and roles, the deck, a stolen card, unannounced targets, a neutralized Commander. */
 export const toView = (G: StarholdState, playerID: string | null): StarholdView => {
-  const { deck, discard, hands, picks, hacked, hijack, stage, ...rest } = G;
+  const { deck, hands, picks, hacked, hijack, chipClaim, stage, ...rest } = G;
   const me = playerID ?? '';
   const turn = stage.kind === 'turn' && stage.actor !== me
-    ? { ...stage, turn: { ...stage.turn, pending: [] } }
+    ? { ...stage, turn: { ...stage.turn, pending: [], spyCard: null } }
     : stage;
   return {
     ...rest,
@@ -30,7 +30,6 @@ export const toView = (G: StarholdState, playerID: string | null): StarholdView 
       ? { ...stage, pool: draftOptionsFor(stage, me), down: null }
       : turn,
     deckSize: deck.length,
-    discardSize: discard.length,
     handSizes: Object.fromEntries(Object.entries(hands).map(([id, h]) => [id, h.length])),
     hand: hands[me] ?? [],
     myRoles: picks[me] ?? [],

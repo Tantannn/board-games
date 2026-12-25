@@ -35,6 +35,22 @@ export const addShips = (G: EmbergateState, sys: string, pid: string, n: number,
 export const clusterRes = (cluster: number): Res[] =>
   [...new Set(SYSTEMS.filter((s) => s.cluster === cluster && s.res !== null).map((s) => s.res as Res))];
 
+/** Resources of the covered planets, one entry per planet. */
+export const coveredRes = (oop: readonly number[]): Res[] =>
+  SYSTEMS.filter((s) => s.res !== null && oop.includes(s.cluster)).map((s) => s.res as Res);
+
+/** Takes a building off the map; this turn's taxed marks ("system:index") follow the buildings behind it. */
+export const removeBuilding = (G: EmbergateState, sys: string, idx: number): void => {
+  G.blds[sys] = bldsAt(G, sys).filter((_, i) => i !== idx);
+  if (!G.turn) return;
+  G.turn.taxed = G.turn.taxed.flatMap((key) => {
+    const [at, i] = key.split(':');
+    const n = Number(i);
+    if (at !== sys || n < idx) return [key];
+    return n === idx ? [] : [`${sys}:${n - 1}`];
+  });
+};
+
 /** A system holds a Loyal ship or building of this player. */
 export const hasLoyal = (G: Pick<EmbergateState, 'fleet' | 'blds'>, sys: string, pid: string): boolean => {
   const s = stackOf(G, sys, pid);

@@ -10,7 +10,7 @@ export const tutorialOf = (entry: CatalogEntry): TutorialInfo | null => {
     slides: entry.tutorial,
     tour: entry.tour ?? [],
     labels: {
-      open: t('howToPlay'), tour: t('tourButton'), prev: t('tutorialPrev'), next: t('tutorialNext'), done: t('tutorialDone'),
+      open: t('howToPlay'), tour: t('tourButton'), prev: t('tutorialPrev'), next: t('tutorialNext'), done: t('tutorialDone'), close: t('tutorialClose'),
       step: (n, total) => t('tutorialStep', { n, total }),
     },
   };

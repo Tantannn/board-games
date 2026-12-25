@@ -3,6 +3,7 @@ import type { CatalogEntry } from '@/games';
 import { Button } from '@/ui';
 import { GameIcon } from '../home/GameIcon';
 import { themeOf } from '../home/gameTheme';
+import { LobbyChat } from '../chat/LobbyChat';
 import { t } from '../../messages';
 import '../theme.css';
 import './room.css';
@@ -36,6 +37,7 @@ export const RoomShell = ({ entry, onExit, children }: RoomShellProps) => {
         </header>
         {children}
       </div>
+      <LobbyChat />
     </div>
   );
 };

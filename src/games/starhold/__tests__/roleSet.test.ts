@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ROLE, slotOf } from '../constants';
 import { DEFAULT_ROLE_SETUP, parseRoleSetup, resolveDeck, type RoleSetup } from '../draft/roleSetLogic';
-import { isNextTo } from '../flow/flow';
+import { isNextTo } from '../flow/seats';
 import { exchangeCost } from '../moves/expansionMoves';
 import { scoreStation } from '../scoring/scoringLogic';
 

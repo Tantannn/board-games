@@ -7,7 +7,7 @@ export interface PlayerState {
   station: SectorId[];
   /** Cards tucked under Xeno-Vault: only the count matters. */
   tucked: number;
-  /** Holo-Designer upgrades: sectors worth +1 point each while they stay in the station. */
+  /** Holo-Designer upgrades, one entry per gold token: +1 point each while the sector stays in the station. */
   marks: SectorId[];
   /** Round in which Anomaly Zone was built (it is not wild if built in the final round). */
   anomalyRound: number | null;
@@ -17,6 +17,8 @@ export type OncePerTurn = 'income' | 'ability' | 'matterConverter' | 'xenoVault'
 
 export interface TurnState {
   gathered: boolean;
+  /** Holder of a hijacked role: may gather, nothing else. */
+  gatherOnly: boolean;
   /** Scanned cards waiting for the player to keep one. */
   pending: SectorId[];
   built: number;
@@ -38,6 +40,9 @@ export type Stage =
 
 export interface Hack { role: RoleId; by: string }
 
+/** `used`: once-per-turn sector effects the hijacker already spent before the pause. */
+export interface Hijack extends Hack { used: OncePerTurn[] }
+
 /** Galactic CEO: `payer` got the chip and owes `to` 1 Credit or 1 card. */
 export interface Tribute { payer: string; to: string }
 
@@ -46,7 +51,7 @@ export type LogEvent =
   | { kind: 'draft'; round: number; up: RoleId[] }
   | { kind: 'called'; role: RoleId; player: string }
   | { kind: 'eliminated'; role: RoleId; by: string }
-  | { kind: 'skipped'; role: RoleId; player: string }
+  | { kind: 'skipped'; role: RoleId }
   | { kind: 'hacked'; from: string; to: string; credits: number }
   | { kind: 'hackSet'; player: string }
   | { kind: 'hijackSet'; player: string }
@@ -80,18 +85,17 @@ export interface StarholdState {
   players: Record<string, PlayerState>;
   hands: Record<string, SectorId[]>;
   deck: SectorId[];
-  discard: SectorId[];
   picks: Record<string, RoleId[]>;
   chip: string;
   /** Role -> holder, filled as roles are called this round. */
   reveals: Partial<Record<RoleId, string>>;
   eliminated: RoleId | null;
   hacked: Hack | null;
-  hijack: Hack | null;
+  hijack: Hijack | null;
   tribute: Tribute | null;
   /** Roles in play this game, in call order. */
   roleDeck: RoleId[];
-  /** Commander was eliminated: holder still takes the chip at round end. */
+  /** Commander was eliminated: holder still takes the chip at round end. Secret until then. */
   chipClaim: string | null;
   /** Players with a finished station, in completion order. Non-empty = final round. */
   completed: string[];
@@ -107,9 +111,8 @@ export interface StarholdState {
 }
 
 /** What a client sees: secrets stripped by `toView`. */
-export interface StarholdView extends Omit<StarholdState, 'deck' | 'discard' | 'hands' | 'picks' | 'hacked' | 'hijack'> {
+export interface StarholdView extends Omit<StarholdState, 'deck' | 'hands' | 'picks' | 'hacked' | 'hijack' | 'chipClaim'> {
   deckSize: number;
-  discardSize: number;
   handSizes: Record<string, number>;
   /** Only the viewer's own hand. */
   hand: SectorId[];

@@ -1,7 +1,7 @@
 import { CARD_IDS } from '../../constants';
 import { nameOf, t } from '../../messages';
 
-const SECTIONS = [['rules.goal.h', 'rules.goal'], ['rules.turn.h', 'rules.turn'], ['rules.out.h', 'rules.out'], ['rules.protect.h', 'rules.protect']] as const;
+const SECTIONS = [['rules.goal.h', 'rules.goal'], ['rules.turn.h', 'rules.turn'], ['rules.out.h', 'rules.out'], ['rules.protect.h', 'rules.protect'], ['rules.empty.h', 'rules.empty']] as const;
 
 export const RulesBody = () => (
   <>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { NightMarketState } from '../../types';
-import { holds, transfer } from '../offers/tradeLogic';
+import { dealHolds, holds, isBundle, transfer } from '../offers/tradeLogic';
 
 const makeState = (): NightMarketState => ({
   night: 1,
@@ -50,6 +50,28 @@ describe('holds', () => {
     ['fractional coins', { stalls: [], vendors: [], coins: 0.5 }],
   ] as const)('rejects %s', (_, bundle) => {
     expect(holds(makeState(), '0', { ...bundle, stalls: [...bundle.stalls], vendors: [...bundle.vendors] })).toBe(false);
+  });
+});
+
+describe('isBundle', () => {
+  it('rejects negative coins', () => {
+    expect(isBundle({ stalls: [], vendors: [], coins: 10 })).toBe(true);
+    expect(isBundle({ stalls: [], vendors: [], coins: -10 })).toBe(false);
+  });
+});
+
+describe('dealHolds', () => {
+  const legs = [
+    { from: '0', to: '1', give: { stalls: [], vendors: [], coins: 10 } },
+    { from: '1', to: '0', give: { stalls: [2], vendors: [], coins: 60 } }, // '1' has 50
+  ];
+
+  it('checks coins only for players who agreed, plots for everyone', () => {
+    expect(dealHolds(makeState(), legs, ['0'])).toBe(true);
+    expect(dealHolds(makeState(), legs, ['0', '1'])).toBe(false);
+    const G = makeState();
+    G.stalls = [];
+    expect(dealHolds(G, legs, ['0'])).toBe(false);
   });
 });
 

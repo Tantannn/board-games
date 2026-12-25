@@ -21,6 +21,8 @@ export const vi = {
   'rules.turn.2': 'Thu thập (bắt buộc): lấy 2 Credits, hoặc xem 2 lá sector, giữ 1 và đặt lá kia xuống đáy bộ bài.',
   'rules.turn.3': 'Xây dựng (tùy chọn): trả Credits bằng giá của sector để xây tối đa 1 sector. Không được xây sector trùng tên với sector đã có trong trạm.',
   'rules.turn.4': 'Kỹ năng (tùy chọn): dùng kỹ năng vai trò một lần mỗi lượt, đúng thời điểm ghi trên lá bài (hoặc bất cứ lúc nào trong lượt).',
+  'rules.turn.5': 'Trạm đã hoàn thành không thể bị vai trò hạng 8 (Warmonger, Envoy) nhắm vào.',
+  'rules.turn.6': 'Bị loại: không ai lên tiếng khi vai trò đó được gọi. Commander bị loại vẫn nhận Command Chip vào cuối vòng.',
   'rules.players.title': 'Số người chơi',
   'rules.players.1': '4-7 người có thể dùng 8 hoặc 9 vai trò. 3 và 8 người bắt buộc dùng 9 vai trò. Consul chỉ hoạt động với từ 5 người trở lên, nên với ít người hơn sẽ được thay bằng Holo-Designer.',
   'rules.players.2': '2 người: 8 vai trò (không có Galactic CEO), xây 8 sector. Mỗi người có 2 vai trò và chơi 2 lượt mỗi vòng, dùng chung một trạm và kho Credits. Chọn vai trò: người giữ Chip bỏ úp 1 vai trò và giữ 1; sau đó mỗi người giữ 1 và bỏ úp 1 trước khi chuyền lại.',
@@ -30,6 +32,6 @@ export const vi = {
   'rules.end.2': 'Giá trị sector: điểm bằng giá Credits của mọi sector trong trạm của bạn.',
   'rules.end.3': 'Đủ 5 loại: +3 nếu có ít nhất 1 sector mỗi loại (Command, Science, Industrial, Tactical, Experimental). Anomaly Zone có thể thay cho một loại còn thiếu.',
   'rules.end.4': 'Hoàn thành đầu tiên: +4 cho người xong đầu tiên. Các trạm hoàn thành khác: +2 cho ai xong trước khi vòng kết thúc.',
-  'rules.end.5': 'Thưởng experimental: mọi điểm cuối ván in trên sector experimental (Stargate, Credit Vault, Singularity Core...).',
-  'rules.end.6': 'Phân định hòa: trong số người hòa, ai lật vai trò có hạng số cao nhất ở vòng cuối sẽ thắng.',
+  'rules.end.5': 'Thưởng experimental: mọi điểm cuối ván in trên sector experimental (Stargate, Gold Reserve, Singularity Core...).',
+  'rules.end.6': 'Phân định hòa: trong số người hòa, ai lật vai trò có hạng số cao nhất ở vòng cuối sẽ thắng. Vai trò bị loại tính là 0.',
 } as const satisfies Record<keyof typeof en, string>;

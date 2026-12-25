@@ -68,7 +68,7 @@ export const Arena = (props: ArenaProps) => {
         {G.faceUp.length > 0 && (
           <div className="sl-zone">
             <span className="sl-label">{t('faceUpTitle')}</span>
-            <div className="sl-pile">{G.faceUp.map((c, i) => <LetterCard key={i} mini card={c} />)}</div>
+            <div className="sl-pile">{G.faceUp.map((c, i) => <LetterCard key={i} mini card={c} edition={G.edition} />)}</div>
           </div>
         )}
       </div>

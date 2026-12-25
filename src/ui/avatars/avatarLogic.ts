@@ -19,10 +19,10 @@ export const takenAvatars = (seats: readonly AvatarSeat[], exceptId?: string): R
 export const firstFreeAvatar = (taken: ReadonlySet<AvatarId>): AvatarId =>
   AVATAR_IDS.find((id) => !taken.has(id)) ?? AVATAR_IDS[0];
 
-/** True when a lower-numbered seat holds the same avatar as seat `me`: that seat keeps it, `me` must pick another. */
+/** True when a lower-numbered seat holds the same avatar as seat `me`: that seat keeps it, `me` must pick another. With all pawns taken (9+ seats) seats share, so nobody switches. */
 export const lostAvatarTie = (seats: readonly AvatarSeat[], me: string): boolean => {
   const mine = chosenAvatar(seats.find((s) => String(s.id) === me)?.data);
-  if (mine === null) return false;
+  if (mine === null || takenAvatars(seats, me).size === AVATAR_IDS.length) return false;
   return seats.some((s) => Number(s.id) < Number(me) && chosenAvatar(s.data) === mine);
 };
 

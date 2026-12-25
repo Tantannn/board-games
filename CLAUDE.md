@@ -1,6 +1,6 @@
 # Board Games: project guide
 
-Private web app to play custom board games online with friends (2–8 players), hosted for $0.
+Private web app to play custom board games online with friends (2–10 players), hosted for $0.
 Not published or sold. Many games over time; each game is a self-contained module.
 
 ## Direction
@@ -48,6 +48,9 @@ src/games/                 one folder per game, flat catalog of peers
   seven-megastructures/  simultaneous card-draft game (3–7). data/ (cards.ts generated from the CSV, boards.ts: 7 megastructures, sides A/B), setup/ (room options), assets/ (78 card crops + 7 megastructure banners),
                            rules/ (quoteLogic = neighbor trade plans, scoreLogic), flow/ (turns, passing, conflict), moves/, table/{cards,play,players,sector,status} (UI), view.ts (hides hands)
   bloom-and-thorn/       bluff-and-bid disc game (3–6; Skull-style rules, own names/art). constants.ts, flow/ (round end, penalties), moves/, rules/ruleLogic.ts, table/{discs,play,players,status} (UI), view.ts (hides face-down discs and hands)
+  false-light/           one-night hidden-role game (3–10; One Night Werewolf-style rules, own names). constants.ts (roles, wake order, random step lengths),
+                           setup/ (deck + room options), flow/ (stages), moves/, rules/ (nightLogic = powers, outcomeLogic = votes + winners),
+                           table/{cards,play,players,status} (UI), view.ts (allow-list: own card and notes only)
 src/ui/                    design system: tokens (ui.css); controls/ (Button, IconButton, NumberStepper, Select, Pressable, SeatTag, LocaleToggle), dialogs/ (ConfirmDialog, ExitButton, InviteButton)
                            table/ (TableShell, LogList): shared game-table layout
 src/lib/                   generic, domain-free: i18n/ (createT, locale, displayNames), audio/ (chime, sfx), log, assertNever, seatStatus

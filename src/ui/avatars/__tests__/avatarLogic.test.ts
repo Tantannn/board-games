@@ -28,6 +28,11 @@ describe('avatars', () => {
     expect(lostAvatarTie(seats, '2')).toBe(false);
   });
 
+  it('stops switching once every pawn is taken (9+ seats)', () => {
+    const seats = [...AVATAR_IDS, AVATAR_IDS[0]].map((avatar, id) => ({ id, data: { avatar } }));
+    expect(lostAvatarTie(seats, String(AVATAR_IDS.length))).toBe(false);
+  });
+
   it('never fails with more seats than avatars', () => {
     const ids = Array.from({ length: AVATAR_IDS.length + 2 }, (_, i) => String(i));
     expect(Object.keys(seatAvatars(ids, undefined))).toHaveLength(ids.length);

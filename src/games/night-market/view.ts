@@ -11,8 +11,10 @@ export const toView = (G: NightMarketState, playerID: string | null, numPlayers:
   const publicPlayers: Record<string, PublicPlayer> = Object.fromEntries(
     Object.entries(players).map(([id, p]) => [id, { vendors: p.vendors, coins: over || id === me ? p.coins : null }]),
   );
+  // Facedown tiles still count as in the bag, or the change would name the tiles just drawn.
+  const unseen = [...vendorBag, ...Object.values(facedown).flat()];
   const bagCounts = Object.fromEntries(
-    VENDOR_TYPES.map((v) => [v, vendorBag.filter((x) => x === v).length]),
+    VENDOR_TYPES.map((v) => [v, unseen.filter((x) => x === v).length]),
   ) as Record<VendorType, number>;
   return {
     ...rest,

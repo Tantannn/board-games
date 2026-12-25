@@ -58,8 +58,7 @@ const playOneStep = (clients: readonly TestClient[]): boolean => {
     if (turn.pending.length > 0) {
       m.keepCard(0);
     } else if (!turn.gathered) {
-      if (v.stage.call === 17) m.scout('credits');
-      else m.gather(v.hand.length < 3 ? 'cards' : 'credits');
+      m.gather(v.hand.length < 3 ? 'cards' : 'credits');
     } else {
       const credits = v.players[me]?.credits ?? 0;
       const station = v.players[me]?.station ?? [];

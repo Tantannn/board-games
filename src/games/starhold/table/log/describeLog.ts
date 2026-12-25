@@ -9,7 +9,7 @@ export const describeLog = (e: LogEvent, nm: (id: string) => string): string => 
     case 'draft': return t('log.draft', { round: e.round, list: e.up.map(roleName).join(', ') || t('none') });
     case 'called': return t('log.called', { n: slotOf(e.role), role: roleName(e.role), name: nm(e.player) });
     case 'eliminated': return t('log.eliminated', { name: nm(e.by), n: slotOf(e.role), role: roleName(e.role) });
-    case 'skipped': return t('log.skipped', { n: slotOf(e.role), role: roleName(e.role), name: nm(e.player) });
+    case 'skipped': return t('log.skipped', { n: slotOf(e.role), role: roleName(e.role) });
     case 'hacked': return t('log.hacked', { to: nm(e.to), from: nm(e.from), n: e.credits });
     case 'hackSet': return t('log.hackSet', { name: nm(e.player) });
     case 'hijackSet': return t('log.hijackSet', { name: nm(e.player) });

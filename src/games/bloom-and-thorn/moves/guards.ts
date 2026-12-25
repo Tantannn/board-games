@@ -8,6 +8,6 @@ export type MoveCtx = FnContext<BloomState> & { playerID: string; random: Random
 export type MoveFn = (c: MoveCtx, ...args: unknown[]) => typeof INVALID_MOVE | void;
 
 // Face-down discs are hidden from clients, so a client cannot simulate any move.
-export const serverMove = (move: MoveFn) => ({ client: false as const, move });
+export const serverMove = (move: MoveFn) => ({ client: false as const, redact: true, move });
 
 export const asDisc = (x: unknown): Disc | null => DISCS.find((d) => d === x) ?? null;

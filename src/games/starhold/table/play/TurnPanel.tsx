@@ -43,6 +43,8 @@ export const TurnPanel = ({ G, me, call, turn, names, selected, stationPick, mov
   const station = player.station;
   const incomeType = call in INCOME_TYPE ? INCOME_TYPE[call as keyof typeof INCOME_TYPE] : null;
   const card = selected[0];
+  const hijack = [...G.log].reverse().find((e) => e.kind === 'hijacked');
+  const hijacker = hijack?.kind === 'hijacked' ? (names[hijack.by] ?? hijack.by) : '';
 
   if (turn.pending.length > 0) {
     return (
@@ -62,37 +64,39 @@ export const TurnPanel = ({ G, me, call, turn, names, selected, stationPick, mov
           <h3>{t(`role.${call}`)}</h3>
         </div>
       </header>
-      <p className="sh-turnhead-text">{t(`role.${call}.text`)}</p>
+      <p className="sh-turnhead-text">
+        {turn.gatherOnly ? t('gatherOnly', { name: hijacker }) : t(`role.${call}.text`)}
+      </p>
       {G.tribute !== null && <p className="sh-muted">{t('tributeWait', { name: names[G.tribute.payer] ?? G.tribute.payer })}</p>}
 
       <h4 className="sh-step">{t('step.gather')}</h4>
       <div className="sh-row">
-        {call === ROLE.starScout ? (
-          <>
-            <Button variant="primary" size="lg" disabled={turn.gathered} onClick={() => moves.scout('credits')}>{t('scoutCredits')}</Button>
-            <Button variant="primary" size="lg" disabled={turn.gathered} onClick={() => moves.scout('cards')}>{t('scoutCards')}</Button>
-          </>
-        ) : (
-          <>
-            <Button variant="primary" size="lg" disabled={turn.gathered} onClick={() => moves.gather('credits')}>
-              {t('gatherCredits', { n: GATHER_CREDITS + (hasSector(station, 'asteroidMine') ? MINE_BONUS : 0) })}
-            </Button>
-            <Button variant="primary" size="lg" disabled={turn.gathered} onClick={() => moves.gather('cards')}>
-              {t('gatherCards', {
-                n: hasSector(station, 'deepSpaceScanner') ? SCANNER_SCAN : GATHER_SCAN,
-                keep: hasSector(station, 'dataArchive') ? 'all' : 1,
-              })}
-            </Button>
-          </>
-        )}
-        {incomeType !== null && (
+        <Button variant="primary" size="lg" disabled={turn.gathered} onClick={() => moves.gather('credits')}>
+          {t('gatherCredits', { n: GATHER_CREDITS + (hasSector(station, 'asteroidMine') ? MINE_BONUS : 0) })}
+        </Button>
+        <Button variant="primary" size="lg" disabled={turn.gathered} onClick={() => moves.gather('cards')}>
+          {t('gatherCards', {
+            n: hasSector(station, 'deepSpaceScanner') ? SCANNER_SCAN : GATHER_SCAN,
+            keep: hasSector(station, 'dataArchive') ? 'all' : 1,
+          })}
+        </Button>
+        {incomeType !== null && !turn.gatherOnly && (
           <Button size="lg" disabled={turn.used.includes('income')} onClick={() => moves.collectIncome()}>
             {t('collectIncome', { type: t(`type.${incomeType}`) })} (+{incomeCount(station, incomeType)})
           </Button>
         )}
       </div>
 
-      {hasAbilityControls(call) && (
+      {call === ROLE.starScout && !turn.gatherOnly && (
+        <>
+          <h4 className="sh-step">{t('step.ability')}</h4>
+          <div className="sh-row">
+            <Button size="lg" disabled={!turn.gathered || turn.used.includes('ability')} onClick={() => moves.scout('credits')}>{t('scoutCredits')}</Button>
+            <Button size="lg" disabled={!turn.gathered || turn.used.includes('ability')} onClick={() => moves.scout('cards')}>{t('scoutCards')}</Button>
+          </div>
+        </>
+      )}
+      {hasAbilityControls(call) && !turn.gatherOnly && (
         <>
           <h4 className="sh-step">{t('step.ability')}</h4>
           <div className="sh-ability">
@@ -100,7 +104,7 @@ export const TurnPanel = ({ G, me, call, turn, names, selected, stationPick, mov
           </div>
         </>
       )}
-      <div className="sh-row">
+      {!turn.gatherOnly && <div className="sh-row">
         {hasSector(station, 'matterConverter') && (
           <Button size="sm" disabled={turn.used.includes('matterConverter') || card === undefined}
             onClick={() => { if (card !== undefined) moves.matterConvert(card); onSpent(); }}>{t('matterConvert')}</Button>
@@ -113,8 +117,7 @@ export const TurnPanel = ({ G, me, call, turn, names, selected, stationPick, mov
           <Button size="sm" disabled={turn.used.includes('nanoFabricator') || player.credits < 2}
             onClick={() => moves.fabricate()}>{t('fabricate')}</Button>
         )}
-      </div>
-
+      </div>}
     </section>
   );
 };

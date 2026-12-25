@@ -4,13 +4,18 @@ import { ABILITIES, RES, type AbilityId } from '../../constants';
 import { t, nameOf } from '../../messages';
 import { hasPerk } from '../../rules/perks';
 import { defendersAt, ownBuildings, rivalBuildings } from './actionChoices';
-import { OptionSelect, optLabel, split, type FormProps } from './ActionForms';
+import { OptionSelect, optLabel, split, type FormProps } from './fields';
 
 type Field = 'card' | 'target' | 'mine' | 'theirs' | 'res' | 'building' | 'defender' | 'loot' | 'n' | 'discards';
 const FIELDS: Readonly<Partial<Record<AbilityId, readonly Field[]>>> = {
   BC02: ['target'], BC09: ['target'], BC03: ['target'], BC06: ['target'], BC17: ['discards'], BC20: ['target', 'loot'], BC24: ['res'],
   farswap: ['mine', 'theirs'], pressgang: ['n', 'res'], execute: ['n'], abduct: ['card'], trade: ['building', 'res'],
   rifles: ['defender'], nurture: ['building'], prune: ['building'],
+};
+
+const buttonLabel = (used: boolean, claimed: boolean): 'abilityUsed' | 'abilityClaimed' | 'doIt' => {
+  if (used) return 'abilityUsed';
+  return claimed ? 'abilityClaimed' : 'doIt';
 };
 
 interface AbilityPanelProps extends FormProps {
@@ -24,8 +29,9 @@ const Row = ({ id, G, me, names, picked, use }: AbilityPanelProps & { readonly i
 
   const set = (f: Field) => (x: string) => setV({ ...v, [f]: x });
   const fields = FIELDS[id] ?? [];
-  const def: { readonly perk: string; readonly once?: boolean } = ABILITIES[id];
+  const def: { readonly perk: string; readonly kind?: string; readonly once?: boolean } = ABILITIES[id];
   const used = def.once === true && (G.turn?.used.includes(id) ?? false);
+  const claimed = def.kind === undefined && (G.turn?.secured.includes(def.perk) ?? false);
   const rivals = Object.keys(G.p).filter((p) => p !== me);
   const foe = v.target ? G.p[v.target] : undefined;
   const cards = G.court.row.flatMap((s, i) => (s ? [{ value: String(i), text: `${i + 1}. ${nameOf('card', s.card)}` }] : []));
@@ -67,7 +73,7 @@ const Row = ({ id, G, me, names, picked, use }: AbilityPanelProps & { readonly i
       {fields.includes('res') && <OptionSelect label={t('fResource')} value={v.res ?? ''} onChange={set('res')} options={res} />}
       {fields.includes('n') && <NumberStepper label={t('fCount')} value={n} min={1} max={Math.max(1, G.p[me]?.captives.length ?? 1)} onChange={setN} lessLabel="-" moreLabel="+" />}
       {fields.includes('building') && <OptionSelect label={t('fPiece')} value={v.building ?? ''} onChange={set('building')} options={buildings.map((o) => ({ value: o.value, text: optLabel(o, names, G) }))} />}
-      <Button size="sm" disabled={used} onClick={() => use(id, params())}>{used ? t('abilityUsed') : t('doIt')}</Button>
+      <Button size="sm" disabled={used || claimed} onClick={() => use(id, params())}>{t(buttonLabel(used, claimed))}</Button>
     </li>
   );
 };

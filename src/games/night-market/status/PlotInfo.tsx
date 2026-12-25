@@ -1,8 +1,8 @@
 import { stallSprite } from '../assets';
-import { COMPLETE_PAYOUT, INCOMPLETE_PAYOUT, VENDOR_BLURB, VENDOR_TARGET } from '../constants';
+import { VENDOR_BLURB, VENDOR_TARGET } from '../constants';
 import { MARKET } from '../plots/marketLayout';
 import { t } from '../messages';
-import { chainPay, groupSizeAt } from '../scoring/scoringLogic';
+import { groupIncome, groupSizeAt } from '../scoring/scoringLogic';
 import type { Stall } from '../types';
 
 interface PlotInfoProps {
@@ -12,7 +12,7 @@ interface PlotInfoProps {
 }
 
 const NEXT_TIER_GAIN = (size: number, max: number): number =>
-  size >= max ? 0 : chainPay(size + 1, max) - chainPay(size, max);
+  size >= max ? 0 : groupIncome(size + 1, max) - groupIncome(size, max);
 
 // Fixed-height strip under the map: what is on the plot I last hovered / tapped.
 export const PlotInfo = ({ stalls, plot, names }: PlotInfoProps) => {
@@ -36,7 +36,7 @@ export const PlotInfo = ({ stalls, plot, names }: PlotInfoProps) => {
 const VendorLine = ({ stalls, plot, vendor }: { stalls: readonly Stall[]; plot: number; vendor: NonNullable<Stall['vendor']> }) => {
   const max = VENDOR_TARGET[vendor];
   const size = groupSizeAt(stalls, MARKET.neighbours, plot);
-  const pays = size >= max ? COMPLETE_PAYOUT[size] ?? 0 : INCOMPLETE_PAYOUT[size] ?? 0;
+  const pays = groupIncome(size, max);
   return (
     <span>
       <img className="nm-plot-img" src={stallSprite(vendor)} alt="" /> <strong>{t(`vendor.${vendor}`)}</strong> · {VENDOR_BLURB[vendor]} ·{' '}

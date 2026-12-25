@@ -114,7 +114,9 @@ describe('scoring', () => {
     expect(e(['singularityCore', 'stargate'])).toBe(2 + 2);
     expect(e(['harmonicSpire', 'cantina', 'bioLab', 'dropZone'])).toBe(2);
     expect(e(['assemblyNexus', 'cantina', 'starport', 'exchangeHub'])).toBe(3);
-    expect(e(['assemblyNexus', 'cantina', 'starport', 'anomalyZone'])).toBe(3);
+    // Anomaly Zone is wild for the all-types bonus only.
+    expect(e(['assemblyNexus', 'cantina', 'starport', 'anomalyZone'])).toBe(0);
+    expect(e(['assemblyNexus', 'bunkerVault', 'anomalyZone'], { anomalyWild: false })).toBe(3);
     expect(e([], { hand: ['encryptedCache'] })).toBe(3);
     expect(e(['xenoVault'], { tucked: 3 })).toBe(3);
   });
@@ -136,14 +138,18 @@ describe('scoring', () => {
 
 describe('CSV rule audit', () => {
   it('Anomaly Zone is not wild when built in the final round', () => {
-    const station = ['coreSpire', 'bioLab', 'cantina', 'sensorArray', 'anomalyZone'] as const;
+    // Missing Tactical: only a wild Anomaly Zone can fill it.
+    const station = ['coreSpire', 'bioLab', 'cantina', 'stargate', 'anomalyZone'] as const;
     expect(scoreStation(input({ station: [...station] })).spectrum).toBe(3);
     expect(scoreStation(input({ station: [...station], anomalyWild: false })).spectrum).toBe(0);
+    // It is still a printed Experimental sector.
+    const purple = ['coreSpire', 'bioLab', 'cantina', 'sensorArray', 'anomalyZone'] as const;
+    expect(scoreStation(input({ station: [...purple], anomalyWild: false })).spectrum).toBe(3);
   });
 
   it('Holo-Designer gold raises the Rank 8 prices', () => {
     expect(destroyCost(['coreSpire'], 0, ['coreSpire'])).toBe(5);
-    expect(exchangeCost('cantina', 'bioLab', ['bioLab'], [], ['bioLab'])).toBe(2);
-    expect(exchangeCost('cantina', 'coreSpire', ['coreSpire'], ['cantina'], [])).toBe(3);
+    expect(exchangeCost('cantina', 'bioLab', ['bioLab'], false, true)).toBe(2);
+    expect(exchangeCost('cantina', 'coreSpire', ['coreSpire'], true)).toBe(3);
   });
 });

@@ -115,5 +115,5 @@ export const vi = {
   "tour.5.title": "Việc cần làm lúc này",
   "tour.5.body": "Bảng này cho biết bàn chơi đang chờ ai. Đến lượt bạn, hãy đặt đĩa, mở cược, tăng cược hoặc bỏ qua tại đây.",
   "tour.6.title": "Nhật ký",
-  "tour.6.body": "Bên phải là nhật ký, sự kiện mới nhất nằm trên cùng. Xem lại để nhớ ai đã cược bao nhiêu.",
+  "tour.6.body": "Nhật ký ghi mọi sự kiện, mới nhất nằm trên cùng. Xem lại để nhớ ai đã cược bao nhiêu.",
 } satisfies Record<keyof typeof en, string>;

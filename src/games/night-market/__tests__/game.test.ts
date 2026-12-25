@@ -111,6 +111,19 @@ describe('NightMarket claim phase', () => {
   });
 });
 
+describe('NightMarket bag counts', () => {
+  it('do not name the facedown tiles', () => {
+    const { view, keepAll, mv } = setup();
+    keepAll();
+    const before = view().bagCounts;
+    const drawer = Number(view().drawOrder[view().drawing]);
+    mv(drawer).drawTiles();
+    expect(view().stage).toBe('draw');
+    expect(view().facedownCounts[String(drawer)]).toBeGreaterThan(0);
+    expect(view().bagCounts).toEqual(before);
+  });
+});
+
 describe('NightMarket trading', () => {
   const toTrade = () => {
     const ctx = setup();
@@ -191,6 +204,21 @@ describe('NightMarket trading', () => {
     expect(view().deals).toHaveLength(1);
     mv(1).respondDeal(id, false);
     expect(view().deals).toHaveLength(0);
+  });
+
+  it('asking for more coins than a player has looks like any other offer, but cannot be accepted', () => {
+    const { view, mv } = toTrade();
+    const none = { stalls: [], vendors: [], coins: 0 };
+    mv(0).proposeTrade('1', { ...none, coins: 10 }, { ...none, coins: 9990 });
+    expect(view().offers).toHaveLength(1);
+    mv(0).proposeDeal([
+      { from: '0', to: '1', give: { ...none, coins: 10 } },
+      { from: '1', to: '0', give: { ...none, coins: 9990 } },
+    ]);
+    const id = view().deals[0]?.id ?? -1;
+    mv(1).respondDeal(id, true);
+    expect(view().deals[0]?.accepted).toEqual(['0']);
+    expect(view(1).players['1']?.coins).toBe(START_COINS);
   });
 
   it('rejects claim moves outside the claim phase', () => {

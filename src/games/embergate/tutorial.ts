@@ -8,6 +8,7 @@ export const TUTORIAL: readonly TutorialSlide[] = [
   { title: t('tut.2.title'), body: t('tut.2.body'), image: null },
   { title: t('tut.3.title'), body: t('tut.3.body'), image: tutorialArt('turn') },
   { title: t('tut.4.title'), body: t('tut.4.body'), image: null },
+  { title: t('tut.7.title'), body: t('tut.7.body'), image: null },
   { title: t('tut.5.title'), body: t('tut.5.body'), image: tutorialArt('detail') },
   { title: t('tut.6.title'), body: t('tut.6.body'), image: null },
   { title: t('tut.1.title'), body: t('tut.1.body'), image: tutorialArt('table') },

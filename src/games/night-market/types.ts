@@ -112,7 +112,7 @@ export type NightMarketView = Omit<NightMarketState, 'players' | 'vendorBag' | '
   players: Record<string, PublicPlayer>;
   /** How many tiles each player holds facedown during the draw stage. */
   facedownCounts: Record<string, number>;
-  /** Tiles still in the bag, by type (public: bag = all tiles minus those on the table). */
+  /** Tiles nobody has seen yet, by type: in the bag or facedown. */
   bagCounts: Record<VendorType, number>;
   bagSize: number;
   plotDeckSize: number;

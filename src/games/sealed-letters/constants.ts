@@ -5,8 +5,7 @@ export const CLASSIC_MAX_PLAYERS = 4;
 export const CARD_IDS = ['spy', 'guard', 'priest', 'baron', 'handmaid', 'prince', 'chancellor', 'king', 'countess', 'princess'] as const;
 export type CardId = (typeof CARD_IDS)[number];
 
-/** Rank used for the Baron and the showdown. Same order in both editions. */
-export const VALUE = {
+const FULL_VALUES = {
   spy: 0, guard: 1, priest: 2, baron: 3, handmaid: 4, prince: 5, chancellor: 6, king: 7, countess: 8, princess: 9,
 } as const satisfies Record<CardId, number>;
 
@@ -19,6 +18,12 @@ export const CLASSIC_COUNTS = { ...FULL_COUNTS, spy: 0, chancellor: 0, guard: 5 
 
 export const EDITIONS = ['full', 'classic'] as const;
 export type Edition = (typeof EDITIONS)[number];
+
+/** The number on each card: Baron, showdown and the classic tie-break sum all use it. */
+export const VALUES = {
+  full: FULL_VALUES,
+  classic: { ...FULL_VALUES, king: 6, countess: 7, princess: 8 },
+} as const satisfies Record<Edition, Record<CardId, number>>;
 
 export const TOKENS_TO_WIN = {
   full: { 2: 6, 3: 5, 4: 4, 5: 3, 6: 3 },

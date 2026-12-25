@@ -1,6 +1,6 @@
 import { RANK_EIGHT, ROLE, type RoleId } from '../../constants';
 import { t } from '../../messages';
-import { destroyCost } from '../../sectors/sectorLogic';
+import { destroyCost, isMarked } from '../../sectors/sectorLogic';
 import type { StarholdMoves, StarholdView, TurnState } from '../../types';
 import { exchangeCost } from '../../moves/expansionMoves';
 import { Button } from '@/ui';
@@ -30,7 +30,7 @@ export const SectorActions = ({ G, me, turn, player, index, stationPick, onPick,
   const name = t(`sector.${sector}`);
   const warmonger = turn.call === ROLE.warmonger && ability && turn.turn.gathered;
   const cannon = mine.includes('orbitalCannon') && sector !== 'orbitalCannon';
-  const envoy = turn.call === ROLE.envoy && ability;
+  const envoy = turn.call === ROLE.envoy && ability && turn.turn.gathered;
   const holo = turn.call === ROLE.holoDesigner && ability && own;
   const picked = stationPick.includes(index);
   const give = stationPick[0];
@@ -51,7 +51,7 @@ export const SectorActions = ({ G, me, turn, player, index, stationPick, onPick,
       )}
       {envoy && !own && give !== undefined && giveSector !== undefined && (
         <Button size="sm" onClick={() => moves.exchange(give, player, index)}>
-          {t('envoySwap', { cost: exchangeCost(giveSector, sector, station, myMarks, marks) })}
+          {t('envoySwap', { cost: exchangeCost(giveSector, sector, station, isMarked(mine, give, myMarks), isMarked(station, index, marks)) })}
         </Button>
       )}
     </>

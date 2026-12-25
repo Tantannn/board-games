@@ -1,30 +1,33 @@
 import { INVALID_MOVE } from 'boardgame.io/core';
 import { GATHER_CREDITS, GATHER_SCAN, MINE_BONUS, ROLE, SCANNER_SCAN, TARIFF_GAIN } from '../constants';
-import { draw, finishTurn, markComplete } from '../flow/flow';
+import { draw } from '../flow/deck';
+import { afterGather, finishTurn, markComplete } from '../flow/flow';
+import { controllerOf } from '../flow/seats';
 import {
-  buildCost, checkBuildable, hasSector, incomeCount, incomeTypeOf,
+  buildClosed, buildCost, checkBuildable, hasSector, incomeCount, incomeTypeOf, isFreeBuild, marksWithout,
 } from '../sectors/sectorLogic';
 import type { StarholdState } from '../types';
-import { canUse, dropMark, isIndex, isIndexList, myTurn, removeAt, serverMove } from './guards';
+import { canUse, isIndex, isIndexList, myTurn, removeAt, serverMove } from './guards';
 
 export const turnMoves = {
-  gather: serverMove(({ G, playerID, random }, how) => {
-    const t = myTurn(G, playerID);
+  gather: serverMove(({ G, ctx, playerID, random }, how) => {
+    const t = G.stage.kind === 'turn' && G.stage.actor === playerID ? G.stage : null;
     const me = G.players[playerID];
     const hand = G.hands[playerID];
-    if (!t || !me || !hand || t.turn.gathered || t.call === ROLE.starScout || (how !== 'credits' && how !== 'cards')) return INVALID_MOVE;
+    if (!t || !me || !hand || t.turn.gathered || (how !== 'credits' && how !== 'cards')) return INVALID_MOVE;
     if (how === 'credits') {
       me.credits += GATHER_CREDITS + (hasSector(me.station, 'asteroidMine') ? MINE_BONUS : 0);
     } else {
-      const scan = draw(G, random, hasSector(me.station, 'deepSpaceScanner') ? SCANNER_SCAN : GATHER_SCAN);
+      const scan = draw(G, hasSector(me.station, 'deepSpaceScanner') ? SCANNER_SCAN : GATHER_SCAN);
       if (hasSector(me.station, 'dataArchive') || scan.length <= 1) hand.push(...scan);
       else t.turn.pending = scan;
     }
     t.turn.gathered = true;
     G.log.push({ kind: 'gather', player: playerID, how });
+    if (t.turn.pending.length === 0) afterGather(G, random, ctx.playOrder);
   }),
 
-  keepCard: serverMove(({ G, playerID }, index) => {
+  keepCard: serverMove(({ G, ctx, playerID, random }, index) => {
     const t = G.stage.kind === 'turn' && G.stage.actor === playerID ? G.stage : null;
     const hand = G.hands[playerID];
     if (!t || !hand || !isIndex(index, t.turn.pending.length)) return INVALID_MOVE;
@@ -32,6 +35,7 @@ export const turnMoves = {
     if (kept) hand.push(kept);
     G.deck.push(...t.turn.pending);
     t.turn.pending = [];
+    afterGather(G, random, ctx.playOrder);
   }),
 
   collectIncome: serverMove(({ G, playerID }) => {
@@ -53,10 +57,8 @@ export const turnMoves = {
     if (!t || !me || !hand || !t.turn.gathered || !isIndex(cardIndex, hand.length) || !pay) return INVALID_MOVE;
     const card = hand[cardIndex];
     if (!card) return INVALID_MOVE;
-    if (t.call === ROLE.starScout) return INVALID_MOVE;
-    // The card taken by the Corporate Spy may be built on top of the normal build, duplicates allowed.
-    const bonus = t.call === ROLE.corporateSpy && t.turn.spyCard === card && !t.turn.spyBuilt;
-    const free = card === 'shuttleBay' || bonus;
+    if (t.call === ROLE.starScout || buildClosed(t.call, t.turn)) return INVALID_MOVE;
+    const free = isFreeBuild(card, t.turn);
     if (!free && t.turn.built >= t.turn.buildLimit) return INVALID_MOVE;
 
     let station = [...me.station];
@@ -80,19 +82,19 @@ export const turnMoves = {
       spend -= pay.cards.length;
     }
     if (destroyed.length > 0) station = station.filter((_, i) => !destroyed.includes(i));
-    if (checkBuildable(card, bonus ? station.filter((x) => x !== card) : station) !== 'ok' || me.credits < spend) return INVALID_MOVE;
+    // Having taken a card, the Corporate Spy may build duplicates for the rest of the turn.
+    if (checkBuildable(card, station, t.turn.spyCard !== null) !== 'ok' || me.credits < spend) return INVALID_MOVE;
 
-    const lost = me.station.filter((_, i) => destroyed.includes(i));
-    G.discard.push(...lost);
+    G.deck.push(...me.station.filter((_, i) => destroyed.includes(i)));
+    for (const i of destroyed) me.marks = marksWithout(me.station, i, me.marks);
     const paidWith = handCards.flatMap((i) => hand[i] ?? []);
     removeAt(hand, [cardIndex, ...handCards]);
-    G.discard.push(...paidWith);
+    G.deck.push(...paidWith);
     me.credits -= spend;
     me.station = [...station, card];
-    for (const gone of lost) dropMark(G, playerID, gone);
     if (card === 'anomalyZone') me.anomalyRound = G.round;
-    if (bonus) t.turn.spyBuilt = true;
-    else if (!free) t.turn.built++;
+    if (card === t.turn.spyCard) t.turn.spyBuilt = true;
+    if (!free) t.turn.built++;
     t.turn.spent += spend;
     payTariff(G, playerID);
     G.log.push({ kind: 'built', player: playerID, sector: card });
@@ -105,7 +107,7 @@ export const turnMoves = {
     const hand = G.hands[playerID];
     if (!t || !me || !hand || !isIndex(cardIndex, hand.length)) return INVALID_MOVE;
     if (!hasSector(me.station, 'matterConverter') || !canUse(t, 'matterConverter')) return INVALID_MOVE;
-    G.discard.push(...removeAt(hand, [cardIndex]));
+    G.deck.push(...removeAt(hand, [cardIndex]));
     me.credits += 2;
     t.turn.used.push('matterConverter');
   }),
@@ -121,14 +123,14 @@ export const turnMoves = {
     t.turn.used.push('xenoVault');
   }),
 
-  fabricate: serverMove(({ G, playerID, random }) => {
+  fabricate: serverMove(({ G, playerID }) => {
     const t = myTurn(G, playerID);
     const me = G.players[playerID];
     const hand = G.hands[playerID];
     if (!t || !me || !hand || !hasSector(me.station, 'nanoFabricator') || !canUse(t, 'nanoFabricator')) return INVALID_MOVE;
     if (me.credits < 2) return INVALID_MOVE;
     me.credits -= 2;
-    hand.push(...draw(G, random, 3));
+    hand.push(...draw(G, 3));
     t.turn.used.push('nanoFabricator');
   }),
 
@@ -139,12 +141,13 @@ export const turnMoves = {
   }),
 };
 
-// Tariff Droid: 1 Credit for every sector others build after the Droid has been called this round.
+// Tariff Droid: every other builder pays it 1 Credit per sector once it has been called, if they have any left.
 const payTariff = (G: StarholdState, builder: string): void => {
-  const droid = G.reveals[ROLE.tariffDroid];
-  if (droid === undefined || droid === builder || G.eliminated === ROLE.tariffDroid || G.left.includes(droid)) return;
-  const owner = G.players[droid];
-  if (!owner) return;
+  const droid = G.reveals[ROLE.tariffDroid] === undefined ? null : controllerOf(G, ROLE.tariffDroid);
+  const owner = droid === null ? undefined : G.players[droid];
+  const payer = G.players[builder];
+  if (droid === null || droid === builder || !owner || !payer || payer.credits < TARIFF_GAIN) return;
+  payer.credits -= TARIFF_GAIN;
   owner.credits += TARIFF_GAIN;
   G.log.push({ kind: 'tariff', player: droid, from: builder });
 };

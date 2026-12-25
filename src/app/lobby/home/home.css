@@ -2,6 +2,7 @@
 /* Header */
 .lb-header { position: sticky; top: 0; z-index: 40; backdrop-filter: blur(14px); background: rgba(13, 12, 20, 0.78); border-bottom: 1px solid var(--lb-line); }
 .lb-header-inner { max-width: 1180px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.lb-header-tools { display: flex; align-items: center; gap: 8px; }
 .lb-brand { display: inline-flex; align-items: center; gap: 12px; }
 .lb-brand-emblem { width: 38px; height: 38px; display: grid; place-items: center; font-size: 1.3rem; color: var(--c-accent); border-radius: 12px; border: 1px solid rgba(246, 176, 66, 0.35); background: linear-gradient(145deg, rgba(246, 176, 66, 0.18), rgba(246, 176, 66, 0.04)); box-shadow: 0 0 18px rgba(246, 176, 66, 0.14); }
 .lb-brand-title { font-family: var(--lb-display); font-size: 1.25rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; background: linear-gradient(135deg, #ffd17a, #f6b042 55%, #e89b2d); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }

@@ -3,9 +3,10 @@ import { Button, Select } from '@/ui';
 import { SUIT_ACTIONS, type ActionKind, type Res } from '../../constants';
 import { t, nameOf } from '../../messages';
 import type { EmbergateMoves, EmbergateView } from '../../types';
-import { payOptions, type PayOption } from './actionChoices';
+import { armOptions, payOptions, type PayOption } from './actionChoices';
 import { AbilityPanel } from './AbilityPanel';
 import { FORMS } from './ActionForms';
+import { SpareTokens } from './SpareTokens';
 
 interface ActionPanelProps {
   readonly G: EmbergateView;
@@ -22,6 +23,8 @@ const payLabel = (p: PayOption): string => {
   return t('payLoyal', { res: nameOf('res', p.with ?? p.as), as: nameOf('res', p.as) });
 };
 
+/** The most tokens one action hands over (Elder Broker's Prelude). */
+const MAX_GAIN = 3;
 const ALL_KINDS: readonly ActionKind[] = ['tax', 'build', 'repair', 'move', 'battle', 'influence', 'secure'];
 
 export const ActionPanel = ({ G, me, names, moves, picked, onClear }: ActionPanelProps) => {
@@ -69,6 +72,10 @@ export const ActionPanel = ({ G, me, names, moves, picked, onClear }: ActionPane
         {pay && <Form G={G} me={me} names={names} picked={picked} run={run} />}
         {picked.length > 0 && <Button size="sm" onClick={onClear}>{t('clear')} ({picked.map((s) => nameOf('sys', s)).join(', ')})</Button>}
       </div>
+      {kind === 'battle' && armOptions(G, me).map((r) => (
+        <Button key={r} size="sm" onClick={() => moves.arm(r)}>{t('armWith', { res: nameOf('res', r) })}</Button>
+      ))}
+      <SpareTokens G={G} me={me} gains={MAX_GAIN} moves={moves} />
       <AbilityPanel G={G} me={me} names={names} picked={picked} run={run} use={moves.ability} />
       <Button variant="primary" onClick={() => { moves.endTurn(); onClear(); }}>{t('endTurn')}</Button>
     </section>

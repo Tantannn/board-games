@@ -5,13 +5,13 @@ import {
 import { refillCourt, courtSize } from '../rules/courtLogic';
 import { gainToken } from '../rules/helpers';
 import { SYSTEMS, SYS_BY_ID } from '../rules/mapData';
-import { addShips } from '../rules/mapLogic';
+import { addShips, coveredRes } from '../rules/mapLogic';
 import type { EmbergateState, PlayerState } from '../types';
 import { startChapter } from './chapter';
 
 const emptyPlayer = (leader: PlayerState['leader'], lore: PlayerState['lore']): PlayerState => ({
   power: 0, ships: SUPPLY.ships, cities: SUPPLY.cities, ports: SUPPLY.ports, agents: SUPPLY.agents,
-  res: { alloy: 0, ember: 0, arms: 0, relic: 0, mind: 0 }, slots: Array.from({ length: 7 }, () => null), unrest: [], captives: [], trophies: [], guilds: [], leader, lore,
+  res: { alloy: 0, ember: 0, arms: 0, relic: 0, mind: 0 }, slots: Array.from({ length: 7 }, () => null), spare: [], unrest: [], captives: [], trophies: [], guilds: [], leader, lore,
 });
 
 export const createGame = (seats: readonly string[], random: RandomAPI): EmbergateState => {
@@ -26,6 +26,8 @@ export const createGame = (seats: readonly string[], random: RandomAPI): Emberga
     markers: [], supply: Object.fromEntries(RES.map((r) => [r, RES_SUPPLY])) as EmbergateState['supply'],
     round: null, turn: null, peek: {}, passes: 0, mulligan: false, log: [],
   };
+  // 2 players: the covered planets' tokens lie on the ambition boxes, not in the supply.
+  if (seats.length === 2) for (const res of coveredRes(oop)) G.supply[res] -= 1;
   const planets = random.Shuffle(SYSTEMS.filter((s) => s.kind === 'planet' && !oop.includes(s.cluster)).map((s) => s.id));
   seats.forEach((id, i) => {
     const p = emptyPlayer(leaders[i] ?? 'patriarch', lores[i] ?? 'summon');

@@ -13,7 +13,7 @@ export interface ScoreInput {
   readonly finishRank: number | null;
   /** Sectors needed to finish a station. */
   readonly goal: number;
-  /** Anomaly Zone counts as a wild type unless it was built in the final round. */
+  /** For the all-types bonus only: Anomaly Zone counts as a wild type unless it was built in the final round. */
   readonly anomalyWild: boolean;
 }
 
@@ -28,28 +28,26 @@ export interface ScoreBreakdown {
 
 const typeCounts = (station: readonly SectorId[]): Record<SectorType, number> => {
   const counts: Record<SectorType, number> = { command: 0, science: 0, industrial: 0, tactical: 0, experimental: 0 };
-  for (const s of station) {
-    if (s !== 'anomalyZone') counts[sectorType(s)]++;
-  }
+  for (const s of station) counts[sectorType(s)]++;
   return counts;
 };
 
-/** Anomaly Zone is a wild card: it fills the one missing type. */
+/** Anomaly Zone counts as one type: any while wild, else its printed Experimental. */
 export const hasFullSpectrum = (station: readonly SectorId[], anomalyWild = true): boolean => {
-  const counts = typeCounts(station);
-  const missing = SECTOR_TYPES.filter((t) => counts[t] === 0).length;
-  return missing === 0 || (missing === 1 && anomalyWild && hasSector(station, 'anomalyZone'));
+  const others = typeCounts(station.filter((s) => s !== 'anomalyZone'));
+  const missing = SECTOR_TYPES.filter((t) => others[t] === 0);
+  if (missing.length === 0) return true;
+  return missing.length === 1 && hasSector(station, 'anomalyZone') && (anomalyWild || missing[0] === 'experimental');
 };
 
 const experimentalBonus = (input: ScoreInput): number => {
   const { station, hand, credits, tucked, hasChip } = input;
   const counts = typeCounts(station);
-  const purple = station.filter((s) => sectorType(s) === 'experimental').length;
-  const wild = hasSector(station, 'anomalyZone') && input.anomalyWild ? 1 : 0;
+  const purple = counts.experimental;
   let pts = 0;
   if (hasSector(station, 'stargate')) pts += BONUS.stargate;
   if (hasSector(station, 'harmonicSpire')) pts += station.filter((s) => baseCost(s) % 2 === 1).length;
-  if (hasSector(station, 'assemblyNexus') && Math.max(...SECTOR_TYPES.map((t) => counts[t])) + wild >= 3) {
+  if (hasSector(station, 'assemblyNexus') && Math.max(...SECTOR_TYPES.map((t) => counts[t])) >= 3) {
     pts += BONUS.assemblyNexus;
   }
   if (hasSector(station, 'creditVault')) pts += credits;
@@ -69,7 +67,7 @@ export const scoreStation = (input: ScoreInput): ScoreBreakdown => {
   const finishBonus = input.finishRank === 0 ? BONUS.firstOnline : BONUS.laterOnline;
   const online = finished ? finishBonus : 0;
   const experimental = experimentalBonus(input);
-  const upgrades = new Set(input.marks.filter((m) => input.station.includes(m))).size;
+  const upgrades = input.marks.filter((m) => input.station.includes(m)).length;
   return { sectors, spectrum, online, experimental, upgrades, total: sectors + spectrum + online + experimental + upgrades };
 };
 

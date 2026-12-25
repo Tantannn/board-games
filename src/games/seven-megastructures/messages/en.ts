@@ -153,7 +153,7 @@ export const en = {
   'tut.3.title': 'A turn',
   'tut.3.body': 'Everyone secretly picks 1 card, then all reveal together.\nBuild the module, build your next Megastructure stage, or scrap the card for 3 CR.\nThen pass your hand: left in Epochs I and III, right in Epoch II. Each Epoch has 6 turns; the last card is discarded.',
   'tut.4.title': 'Cost and trading',
-  'tut.4.body': 'Resources are produced every turn and never used up.\nA module is free if you own its chain module. You cannot own two modules with the same name.\nMissing a resource? Buy it for 2 CR per unit from a neighbor\'s Extraction or Synthesis modules. Logistics modules lower the price.',
+  'tut.4.body': 'Resources are produced every turn and never used up.\nA module is free if you own its chain module. You cannot own two modules with the same name.\nMissing a resource? Buy it for 2 CR per unit from a neighbor\'s Extraction or Synthesis modules or starting resource. Logistics modules lower the price.',
   'tut.5.title': 'Conflict and Epochs',
   'tut.5.body': 'At the end of each Epoch, compare Fleet Strength with each neighbor.\nHigher wins a Victory token (+1, +3, +5 by Epoch). Lower takes -1 Attrition. Ties give nothing.\nThe game ends after Epoch III.',
   'tut.6.title': 'Scoring and tips',

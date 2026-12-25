@@ -25,11 +25,11 @@ export const PIPS = {
 export const RES = ['alloy', 'ember', 'arms', 'relic', 'mind'] as const;
 export type Res = (typeof RES)[number];
 
-/** What a resource buys in the Prelude. 'copy' = any action of the lead suit. */
+/** What a resource buys in the Prelude. 'copy' = any action of the lead suit; arms buys none, see the `arm` move. */
 export const PRELUDE = {
   alloy: ['build', 'repair'],
   ember: ['move'],
-  arms: ['battle'],
+  arms: [],
   relic: ['secure'],
   mind: 'copy',
 } as const satisfies Record<Res, readonly ActionKind[] | 'copy'>;

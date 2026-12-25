@@ -5,7 +5,8 @@ import { t } from '../../messages';
 import type { ActionCard, EmbergateMoves, EmbergateView, Mode } from '../../types';
 import { suitIcon } from '../../assets';
 import { DeclareExtras, NO_EXTRAS, type Extras } from './DeclareExtras';
-import { declarable, modesFor, pipsOf } from './playChoices';
+import { canSeizeNow, declarable, modesFor, pipsOf } from './playChoices';
+import { SpareTokens } from './SpareTokens';
 
 interface HandPanelProps {
   readonly G: EmbergateView;
@@ -32,7 +33,7 @@ export const HandPanel = ({ G, me, names, moves }: HandPanelProps) => {
   const extraIdx = others.some((o) => o.i === extra) ? extra : (others[0]?.i ?? 0);
   const canPass = myTurn && G.initiative === me && G.round?.leadSuit === null;
   const canSwap = G.mulligan && G.phase === 'play' && G.initiative !== me && G.round?.played.length === 0;
-  const canSeize = myTurn && G.round?.seized === null && others.length > 0;
+  const canSeize = canSeizeNow(G, me);
 
   const play = (mode: Mode) => {
     if (sel === null) return;
@@ -82,6 +83,7 @@ export const HandPanel = ({ G, me, names, moves }: HandPanelProps) => {
             </label>
           )}
           {declare !== '' && <DeclareExtras G={G} me={me} names={names} value={more} onChange={setMore} />}
+          {declare !== '' && more.gain && <SpareTokens G={G} me={me} gains={1} moves={moves} />}
           {canSeize && (
             <label className="eg-check">
               <input type="checkbox" checked={seize} onChange={(e) => setSeize(e.target.checked)} /> {t('seize')}

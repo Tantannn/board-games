@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { CHAT_MAX_LENGTH, toChatLine } from '../chat/chatLogic';
+import { CHAT_MAX_LENGTH } from '@/lib';
+import { toChatLine } from '../chat/chatLogic';
 
 const message = (payload: unknown) => ({ id: 'a', sender: '1', payload });
 

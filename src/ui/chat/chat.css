@@ -1,4 +1,9 @@
 .ui-chat { position: fixed; bottom: 12px; left: 12px; z-index: 50; }
+/* In a match the button lives in the game's header; a new message drops down from it. */
+.ui-chat-slot { display: inline-flex; }
+.ui-chat-docked { position: relative; }
+.ui-chat-docked .ui-emote { margin-left: 0; }
+.ui-chat-docked .ui-chat-preview { position: absolute; top: calc(100% + 8px); right: 0; z-index: 50; width: max-content; margin: 0; border-radius: 12px 2px 12px 12px; }
 .ui-chat-bar { display: flex; align-items: center; gap: 8px; }
 /* At the bottom-left of the screen the reaction palette has to open upwards and rightwards. */
 .ui-chat .ui-emote { margin-left: 0; }
@@ -15,6 +20,7 @@
 .ui-chat-panel { width: min(320px, calc(100vw - 24px)); display: flex; flex-direction: column; border-radius: 12px; background: var(--c-panel); color: var(--c-text); border: 1px solid var(--c-muted); box-shadow: 0 6px 18px color-mix(in srgb, var(--c-bg) 70%, transparent); }
 .ui-chat-head { display: flex; align-items: center; justify-content: space-between; padding: 4px 8px 4px 12px; }
 .ui-chat-head h2 { margin: 0; font-size: 0.95rem; }
+.ui-chat-switch { display: flex; gap: 6px; }
 .ui-chat-list { list-style: none; margin: 0; padding: 4px 12px; height: min(240px, 40dvh); overflow-y: auto; overflow-wrap: anywhere; font-size: 0.9rem; }
 .ui-chat-list li { margin-bottom: 4px; }
 .ui-chat-mine strong { color: var(--c-accent); }

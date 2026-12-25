@@ -17,7 +17,7 @@ export const TOUR: readonly TourStep[] = [
   { target: 'hand', title: t('tour.3.title'), body: t('tour.3.body') },
   { target: 'players', title: t('tour.4.title'), body: t('tour.4.body') },
   { target: 'actions', title: t('tour.5.title'), body: t('tour.5.body') },
-  { target: null, title: t('tour.6.title'), body: t('tour.6.body') },
+  { target: 'log', title: t('tour.6.title'), body: t('tour.6.body') },
   { target: null, title: t('tour.1.title'), body: t('tour.1.body') },
   { target: null, title: t('tour.2.title'), body: t('tour.2.body') },
 ];

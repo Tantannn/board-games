@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { sealedMoves } from '../moves/moves';
-import { createGame, seatOf, type Rng } from '../flow/round';
+import { createGame, finishTurn, seatOf, type Rng } from '../flow/round';
 import { buildDeck, parseEdition, tokensToWin } from '../rules/deckLogic';
 import type { CardId } from '../constants';
 import type { SealedState } from '../types';
@@ -135,5 +135,17 @@ describe('sealed letters rules', () => {
     expect(G.stage.kind).toBe('roundOver');
     expect(G.summary?.reason).toBe('showdown');
     expect(G.summary?.winners).toEqual(['1', '2']);
+  });
+
+  it('the classic tie-break sums the classic card values', () => {
+    const showdown = (first: CardId[], second: CardId[]): string[] | undefined => {
+      const G = createGame(['0', '1'], 'classic', rng);
+      [first, second].forEach((discards, i) => { Object.assign(seatOf(G, String(i)), { hand: ['guard'], discards }); });
+      G.deck = [];
+      finishTurn(G, '0');
+      return G.summary?.winners;
+    };
+    expect(showdown(['king', 'countess'], ['prince', 'prince', 'handmaid'])).toEqual(['1']); // 13 vs 14
+    expect(showdown(['king'], ['prince', 'guard'])).toEqual(['0', '1']); // 6 vs 6
   });
 });

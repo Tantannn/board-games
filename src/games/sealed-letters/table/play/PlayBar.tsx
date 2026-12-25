@@ -1,6 +1,6 @@
 import { Button, CardZoom, Pressable } from '@/ui';
 import { cardArt } from '../../assets';
-import { CARD_IDS, CLASSIC_COUNTS, FULL_COUNTS, VALUE, type CardId, type Edition } from '../../constants';
+import { CARD_IDS, CLASSIC_COUNTS, FULL_COUNTS, VALUES, type CardId, type Edition } from '../../constants';
 import { nameOf, t } from '../../messages';
 import type { SealedMoves } from '../../types';
 import type { PlayChoice } from './usePlayChoice';
@@ -55,7 +55,7 @@ export const PlayBar = ({ me, names, moves, choice, edition }: PlayBarProps) => 
               return (
                 <span key={c} className={`sl-suspect-wrap sl-c-${c}`}>
                   <Pressable className={`sl-suspect sl-c-${c} ${guess === c ? 'sl-suspect-on' : ''}`} aria-pressed={guess === c} title={t(`card.${c}.rule`)} onClick={() => choice.toggleGuess(c)}>
-                    <span className="sl-suspect-rank">{VALUE[c]}</span>
+                    <span className="sl-suspect-rank">{VALUES[edition][c]}</span>
                     <span className="sl-suspect-name">{nameOf('card', c)}</span>
                   </Pressable>
                   {art !== null && (

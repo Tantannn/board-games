@@ -21,6 +21,7 @@ export interface TutorialLabels {
   readonly prev: string;
   readonly next: string;
   readonly done: string;
+  readonly close: string;
   readonly step: (n: number, total: number) => string;
 }
 

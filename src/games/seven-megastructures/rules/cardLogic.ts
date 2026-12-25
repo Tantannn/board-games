@@ -29,6 +29,10 @@ export const builtStages = (table: PublicTable, player: string): readonly StageD
 export const nextStage = (table: PublicTable, player: string): StageDef | null =>
   stageDefs(table, player)[table.stages[player] ?? 0] ?? null;
 
+/** Plays the 7th card of each Epoch instead of discarding it. */
+export const hasSeventh = (table: PublicTable, player: string): boolean =>
+  builtStages(table, player).some(({ effect }) => effect.seventh === true);
+
 export const neighborsOf = (seats: readonly string[], player: string): { left: string; right: string } => {
   const i = Math.max(0, seats.indexOf(player));
   return {

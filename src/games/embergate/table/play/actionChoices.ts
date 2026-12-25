@@ -34,6 +34,14 @@ export const defendersAt = (G: EmbergateView, sys: string | undefined, me: strin
 
 export const liveClusters = (G: EmbergateView): number[] => [0, 1, 2, 3, 4, 5].filter((k) => SYSTEMS.some((s) => s.cluster === k && s.kind === 'planet' && !G.oop.includes(k)));
 
+/** Tokens that can be spent as a Weapon now; none when Battle is already payable by pips. */
+export const armOptions = (G: EmbergateView, me: string): Res[] => {
+  const turn = G.turn;
+  const p = G.p[me];
+  if (!turn || !p || turn.pipped || turn.weapon || !canSpend(G, me, 'arms') || (SUIT_ACTIONS[turn.suit] as readonly ActionKind[]).includes('battle')) return [];
+  return RES.filter((r) => p.res[r] > 0 && (r === 'arms' || loyalTo(G, me, 'arms')));
+};
+
 export interface PayOption { readonly value: string; readonly as: Res | null; readonly with: Res | null }
 
 /** Ways to pay for one action: a pip, or a token (any token when a loyal guild covers the resource). */
@@ -47,7 +55,7 @@ export const payOptions = (G: EmbergateView, me: string, kind: ActionKind): PayO
   for (const as of RES) {
     const buys = PRELUDE[as] as readonly ActionKind[] | 'copy';
     const ok = buys === 'copy' ? lead !== null && (SUIT_ACTIONS[lead] as readonly ActionKind[]).includes(kind) : buys.includes(kind);
-    if (!ok || turn.pipped || (as === 'arms' && turn.pips <= 0) || !canSpend(G, me, as)) continue;
+    if (!ok || turn.pipped || !canSpend(G, me, as)) continue;
     for (const from of RES) {
       if (p.res[from] > 0 && (from === as || loyalTo(G, me, as))) out.push({ value: `${as}:${from}`, as, with: from });
     }

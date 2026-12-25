@@ -1,6 +1,6 @@
 import { PIPS, ambitionsOf, type AmbId } from '../../constants';
 import { hasPerk } from '../../rules/perks';
-import { nextMarkerValue } from '../../rules/scoreLogic';
+import { canDeclare } from '../../rules/declareLogic';
 import type { ActionCard, EmbergateView, Mode } from '../../types';
 
 export const pipsOf = (c: ActionCard): number => PIPS[c.suit][c.rank - 1] ?? 1;
@@ -16,9 +16,13 @@ export const modesFor = (G: EmbergateView, card: ActionCard): Mode[] => {
   return modes;
 };
 
+/** Seizing: once a round, never by the holder of the Initiative, and it costs a second card. */
+export const canSeizeNow = (G: EmbergateView, me: string): boolean =>
+  G.phase === 'play' && G.actor === me && G.initiative !== me && G.round?.seized === null && G.myHand.length > 1;
+
 /** Ambitions the card can declare in this mode: any lead; a Surpass or Pivot only with Galactic Bards, once a round. */
 export const declarable = (G: EmbergateView, me: string, card: ActionCard, mode: Mode): AmbId[] => {
-  if (nextMarkerValue(G as never) === null) return [];
+  if (!canDeclare(G, me)) return [];
   const bards = (mode === 'surpass' || mode === 'pivot') && hasPerk(G, me, 'BC25') && G.round !== null && !G.round.declared;
   return mode === 'lead' || bards ? [...ambitionsOf(card.rank)] : [];
 };

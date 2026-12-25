@@ -32,6 +32,7 @@ export const describeLog = (e: LogEvent, names: Readonly<Record<string, string>>
       const id = s(v.id);
       return line(t('log.ability', { id: nameOf('ability', id) }));
     }
+    case 'arm': return line(t('log.arm', { res: nameOf('res', s(v.res)) }));
     case 'pass': return line(t('log.pass'));
     case 'mulligan': return line(t('log.mulligan'));
     case 'unrest': return line(t('log.unrest', { res: nameOf('res', s(v.res)) }));

@@ -206,9 +206,9 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
           {playing && G.stage === 'trade' && (
             <>
               <TonightPanel draw={G.lastDraw[me]} />
-              <OffersList offers={G.offers} me={me} stalls={G.stalls} names={names}
+              <OffersList offers={G.offers} me={me} myCoins={mine.coins ?? 0} stalls={G.stalls} names={names}
                 onRespond={(id, ok) => moves.respondOffer(id, ok)} onCancel={(id) => moves.cancelOffer(id)} />
-              <DealsList deals={G.deals} me={me} names={names}
+              <DealsList deals={G.deals} me={me} myCoins={mine.coins ?? 0} names={names}
                 onRespond={(id, ok) => moves.respondDeal(id, ok)} onCancel={(id) => moves.cancelOffer(id)} />
               <GroupDealPanel G={G} me={me} names={names} legs={legs} active={activeLeg} onChange={setLegs}
                 onActive={setActiveLeg} onSend={() => { moves.proposeDeal(legs); setLegs([]); }} />

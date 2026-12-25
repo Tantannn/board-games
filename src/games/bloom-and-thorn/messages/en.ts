@@ -108,10 +108,10 @@ export const en = {
   'tour.2.body': 'Win 2 challenges and the game ends at once, you win. Or be the last gardener with a disc left.',
   'tour.3.title': 'Your hand',
   'tour.3.body': 'These are your discs: Blooms are safe, your Thorn is a trap. Click a disc to lay it face-down when it is your turn.',
-  'tour.4.title': 'Your gardeners and mats',
+  'tour.4.title': 'The gardeners and mats',
   'tour.4.body': 'Each gardener has a mat with a stack of face-down discs. Watch who has the most discs and who bids boldly.',
   'tour.5.title': 'What to do now',
   'tour.5.body': 'This banner tells you what the table is waiting for. When it is your turn, lay a disc, open the bidding, raise or pass here.',
   'tour.6.title': 'The log',
-  'tour.6.body': 'On the right, the log lists every event with the newest first. Check it to recall who bid what.',
+  'tour.6.body': 'The log lists every event with the newest first. Check it to recall who bid what.',
 };

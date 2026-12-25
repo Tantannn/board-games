@@ -52,7 +52,7 @@ export const StatusBar = ({ G, me, names, winnerName, onQuit, onRules, onTimeUp 
       {G.eliminated !== null && winnerName === null && (
         <span className="sh-chip-out">⛔ {t('eliminatedChip', { n: slotOf(G.eliminated), role: t(`role.${G.eliminated}`) })}</span>
       )}
-      <span className="sh-muted"><img className="sh-back-img" src={sectorBackSprite()} alt="" /> {t('deckInfo', { deck: G.deckSize, discard: G.discardSize })}</span>
+      <span className="sh-muted"><img className="sh-back-img" src={sectorBackSprite()} alt="" /> {t('deckInfo', { deck: G.deckSize })}</span>
       {winnerName === null && <PhaseClock endsAt={G.phaseEndsAt} mode={G.timer.mode} onTimeUp={onTimeUp} />}
       <span className="sh-spacer" />
       <ToolsMenu>

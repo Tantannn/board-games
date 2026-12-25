@@ -2,7 +2,7 @@ import type { BoardProps } from 'boardgame.io/react';
 import { displayNames, seatStatus, useLogSfx, useSfxOnRise } from '@/lib';
 import { seatAvatars, TableShell } from '@/ui';
 import { t } from './messages';
-import { neighborsOf } from './rules/cardLogic';
+import { hasSeventh, neighborsOf } from './rules/cardLogic';
 import { turnsLeft } from './rules/progressLogic';
 import { scoreAll } from './rules/scoreLogic';
 import { sfxFor } from './table/sounds';
@@ -53,7 +53,7 @@ export const Board = ({ G, ctx, moves: rawMoves, playerID, matchData }: BoardPro
       <TableShell
         title={t('title')}
         status={winnerName === null
-          ? <span data-tour="status">{t('epochTurn', { epoch: G.epoch, turn: G.turn })} · {t('turnsLeft', { n: turnsLeft(G.epoch, G.turn) })}</span>
+          ? <span data-tour="status">{t('epochTurn', { epoch: G.epoch, turn: G.turn })} · {t('turnsLeft', { n: turnsLeft(G.epoch, G.turn, G.seats.some((id) => hasSeventh(G, id))) })}</span>
           : <strong role="status">{t('gameOver', { name: winnerName })}</strong>}
         turn={banner === null ? null : { mine: needsPick || reviving, text: banner }}
         labels={{ rules: t('rules'), close: t('close'), mute: t('soundOn'), unmute: t('soundOff') }}

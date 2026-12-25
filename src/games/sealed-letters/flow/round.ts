@@ -1,4 +1,4 @@
-import { FACEUP_IN_DUEL, VALUE, type CardId } from '../constants';
+import { FACEUP_IN_DUEL, VALUES, type CardId } from '../constants';
 import { buildDeck, tokensToWin } from '../rules/deckLogic';
 import type { RoundSummary, Seat, SealedState } from '../types';
 
@@ -60,7 +60,7 @@ export const startRound = (G: SealedState, rng: Rng, first: string): void => {
   beginTurn(G, first);
 };
 
-const sumDiscards = (G: SealedState, id: string): number => seatOf(G, id).discards.reduce((n, c) => n + VALUE[c], 0);
+const sumDiscards = (G: SealedState, id: string): number => seatOf(G, id).discards.reduce((n, c) => n + VALUES[G.edition][c], 0);
 
 const settleRound = (G: SealedState, reason: RoundSummary['reason']): void => {
   const active = activeIds(G);
@@ -69,8 +69,9 @@ const settleRound = (G: SealedState, reason: RoundSummary['reason']): void => {
   if (reason === 'showdown') {
     G.log.push({ kind: 'showdown' });
     for (const id of active) hands[id] = seatOf(G, id).hand[0] as CardId;
-    const best = Math.max(...active.map((id) => VALUE[hands[id] as CardId]));
-    winners = active.filter((id) => VALUE[hands[id] as CardId] === best);
+    const value = VALUES[G.edition];
+    const best = Math.max(...active.map((id) => value[hands[id] as CardId]));
+    winners = active.filter((id) => value[hands[id] as CardId] === best);
     if (G.edition === 'classic' && winners.length > 1) {
       const top = Math.max(...winners.map((id) => sumDiscards(G, id)));
       winners = winners.filter((id) => sumDiscards(G, id) === top);

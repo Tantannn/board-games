@@ -19,13 +19,13 @@ export const StewardPanel = ({ G, moves, played }: StewardPanelProps) => {
 
   return (
     <section className="sl-dock sl-dock-on">
-      <aside className="sl-dock-side"><PlayedPile cards={played} /></aside>
+      <aside className="sl-dock-side"><PlayedPile cards={played} edition={G.edition} /></aside>
       <div className="sl-steward">
         <h3 className="sl-steward-title">{t('ch.title')}</h3>
         <p className="sl-steward-hint">{t('ch.hint')}</p>
         <div className="sl-cards sl-hero">
           {hand.map((c, i) => (
-            <LetterCard key={`${c}-${i}`} card={c} selected={bottom.includes(i)} badge={bottom.includes(i) ? bottom.indexOf(i) + 1 : undefined}
+            <LetterCard key={`${c}-${i}`} card={c} edition={G.edition} selected={bottom.includes(i)} badge={bottom.includes(i) ? bottom.indexOf(i) + 1 : undefined}
               onClick={() => toggle(i)} />
           ))}
         </div>

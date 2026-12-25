@@ -1,6 +1,7 @@
 import { INVALID_MOVE } from 'boardgame.io/core';
 import { pickOptions } from '../draft/draftLogic';
-import { beginCalls, activeSeats, burnRole, takeRole } from '../flow/flow';
+import { beginCalls, burnRole, takeRole } from '../flow/flow';
+import { activeSeats } from '../flow/seats';
 import { isRole, serverMove } from './guards';
 
 export const draftMoves = {

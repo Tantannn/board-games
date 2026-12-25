@@ -1,18 +1,20 @@
 import { t } from '../messages';
 import type { GroupDeal } from '../types';
-import { dealParticipants } from './offers/tradeLogic';
+import { dealParticipants, givenBy } from './offers/tradeLogic';
 import { describeBundle } from './offers/OffersList';
 import { Button } from '@/ui';
 
 interface DealsListProps {
   readonly deals: readonly GroupDeal[];
   readonly me: string;
+  /** My own stash: a deal that takes more from me cannot be accepted. */
+  readonly myCoins: number;
   readonly names: Readonly<Record<string, string>>;
   readonly onRespond: (id: number, accept: boolean) => void;
   readonly onCancel: (id: number) => void;
 }
 
-export const DealsList = ({ deals, me, names, onRespond, onCancel }: DealsListProps) => {
+export const DealsList = ({ deals, me, myCoins, names, onRespond, onCancel }: DealsListProps) => {
   const mine = deals.filter((d) => dealParticipants(d.legs).includes(me));
   if (mine.length === 0) return null;
 
@@ -31,7 +33,7 @@ export const DealsList = ({ deals, me, names, onRespond, onCancel }: DealsListPr
             d.proposer === me && <Button size="sm" onClick={() => onCancel(d.id)}>{t('cancel')}</Button>
           ) : (
             <>
-              <Button size="sm" onClick={() => onRespond(d.id, true)}>{t('accept')}</Button>
+              <Button size="sm" disabled={givenBy(d.legs, me).coins > myCoins} onClick={() => onRespond(d.id, true)}>{t('accept')}</Button>
               <Button size="sm" onClick={() => onRespond(d.id, false)}>{t('decline')}</Button>
             </>
           )}

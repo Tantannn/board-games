@@ -1,9 +1,10 @@
 import type { RandomAPI } from 'boardgame.io/dist/types/src/plugins/random/random';
-import { DICE, DIE_KINDS, GUILD_RAID, SLOT_KEYS, isGuild, type DieKind, type Face } from '../constants';
-import { refillCourt } from './courtLogic';
+import { DICE, DIE_KINDS, GUILD_RAID, SLOT_KEYS, type DieKind, type Face } from '../constants';
+import type { ActCtx } from './actions';
+import { takeCard } from './courtLogic';
 import type { DiceCounts, EmbergateState, Stack } from '../types';
 import { provokeUnrest, say } from './helpers';
-import { bldsAt, clusterRes, iconsOf, rivalsAt, stackOf } from './mapLogic';
+import { bldsAt, clusterRes, iconsOf, removeBuilding, rivalsAt, stackOf } from './mapLogic';
 import { SYS_BY_ID } from './mapData';
 import { hasPerk } from './perks';
 import { stealGuild, stealRes } from './theft';
@@ -51,39 +52,42 @@ const hitShips = (G: EmbergateState, sys: string, victim: string, to: string, hi
   if (s) trophy(G, to, victim, 'ship', hitStack(s, hits, focus));
 };
 
-const hitBuildings = (G: EmbergateState, sys: string, victim: string, attacker: string, hits: number, pick: number | null): void => {
-  const list = bldsAt(G, sys).filter((b) => b.owner === victim).sort((a, b) => Number(a.dmg) - Number(b.dmg));
-  let left = hits;
-  for (const b of list) {
-    if (left <= 0) break;
-    left -= 1;
+/** One hit at a time, so spare hits finish a building the first ones damaged. A fallen city: Outrage, then ransack. */
+const hitBuildings = (c: ActCtx, params: BattleParams, hits: number): void => {
+  const { G, pid } = c;
+  const { sys, defender, focus = false } = params;
+  for (let left = hits; left > 0; left -= 1) {
+    const list = bldsAt(G, sys);
+    const prefer = list.findIndex((b) => b.owner === defender && b.dmg === focus);
+    const idx = prefer >= 0 ? prefer : list.findIndex((b) => b.owner === defender);
+    const b = list[idx];
+    if (!b) return;
     if (!b.dmg) { b.dmg = true; continue; }
-    G.blds[sys] = bldsAt(G, sys).filter((x) => x !== b);
-    trophy(G, attacker, victim, b.kind);
-    if (b.kind === 'city') {
-      const own = SYS_BY_ID[sys]?.res;
-      for (const res of own ? [own] : clusterRes(SYS_BY_ID[sys]?.cluster ?? -1)) provokeUnrest(G, attacker, res);
-      ransack(G, attacker, victim, pick);
-    }
+    const { kind } = b;
+    removeBuilding(G, sys, idx);
+    trophy(G, pid, defender, kind);
+    if (kind !== 'city') continue;
+    const own = SYS_BY_ID[sys]?.res;
+    for (const res of own ? [own] : clusterRes(SYS_BY_ID[sys]?.cluster ?? -1)) provokeUnrest(G, pid, res);
+    ransack(c, params);
   }
 };
 
 /** Destroying a city makes the attacker Secure a Court card the victim has agents on (their pick, else the first). */
-const ransack = (G: EmbergateState, attacker: string, victim: string, pick: number | null): void => {
+const ransack = (c: ActCtx, { defender: victim, ransack: pick, choice }: BattleParams): void => {
+  const { G, pid } = c;
   if (hasPerk(G, victim, 'beloved')) return;
   const eligible = (i: number): boolean => G.court.row[i]?.agents.includes(victim) ?? false;
   const idx = pick !== null && eligible(pick) ? pick : G.court.row.findIndex((_, i) => eligible(i));
   const slot = G.court.row[idx];
-  if (!slot) return;
-  const taker = G.p[attacker];
+  const taker = G.p[pid];
+  if (!slot || !taker) return;
   for (const owner of slot.agents) {
-    const p = G.p[owner];
-    if (owner === attacker) { if (p) p.agents += 1; } else taker?.trophies.push({ from: owner, kind: 'agent' });
+    if (owner === pid) taker.agents += 1;
+    else taker.trophies.push({ from: owner, kind: 'agent' });
   }
-  if (isGuild(slot.card)) taker?.guilds.push(slot.card);
-  else G.court.discard.push(slot.card);
-  refillCourt(G, idx);
-  say(G, 'ransack', attacker, { victim, card: slot.card });
+  say(G, 'ransack', pid, { victim, card: slot.card });
+  takeCard(c, idx, idx === pick ? choice : undefined);
 };
 
 /** Elder's Beloved: after defending, if the attacker took Trophies, the defender may Influence (their fullest card, else the first). */
@@ -123,25 +127,43 @@ const steal = (G: EmbergateState, attacker: string, victim: string, keys: number
   return taken;
 };
 
+/** Railgun Arrays: a defender with a fresh ship hits the attacker before dice are collected. */
+const railgunFires = (G: Pick<EmbergateState, 'p' | 'fleet'>, sys: string, defender: string): boolean =>
+  hasPerk(G, defender, 'railgun') && stackOf(G, sys, defender).fresh > 0;
+
+/** Dice the attacker may collect: 1 per ship still fresh, plus bonus dice; none without a fresh ship to attack with. */
+export const diceCap = (G: Pick<EmbergateState, 'p' | 'fleet'>, pid: string, sys: string, defender: string, arriving = 0): number => {
+  const fresh = stackOf(G, sys, pid).fresh + arriving;
+  if (fresh < 1) return 0;
+  const bonus = (SYS_BY_ID[sys]?.kind === 'gate' && hasPerk(G, pid, 'BC08') ? 2 : 0) + (hasPerk(G, pid, 'committed') ? 2 : 0);
+  return fresh - (railgunFires(G, sys, defender) ? 1 : 0) + bonus;
+};
+
 export interface BattleParams {
   sys: string;
   defender: string;
   counts: DiceCounts;
   ransack: number | null;
+  /** For a ransacked Vox card: the choice its text asks for. */
+  choice?: unknown;
   loot?: readonly Loot[];
-  /** Attacker finishes damaged defending ships before damaging fresh ones. */
+  /** Attacker finishes damaged defending pieces before damaging fresh ones. */
   focus?: boolean;
+  /** Galactic Rifles: shots from another system, so defences that hit the attacker stay quiet. */
+  ranged?: boolean;
 }
 
-export const resolveBattle = (G: EmbergateState, random: RandomAPI, pid: string, { sys, defender, counts, ransack: pick, loot = [], focus = false }: BattleParams): void => {
+export const resolveBattle = (c: ActCtx, params: BattleParams): void => {
+  const { G, random, pid } = c;
+  const { sys, defender, counts, loot = [], focus = false, ranged = false } = params;
   const mine = stackOf(G, sys, pid);
   const theirs = stackOf(G, sys, defender);
   const allFresh = mine.dmg === 0;
-  const startFresh = mine.fresh;
   const defFresh = theirs.fresh;
 
   // Railgun Arrays: the attacker takes 1 hit before collecting dice.
-  if (hasPerk(G, defender, 'railgun') && defFresh > 0) hitShips(G, sys, pid, defender, 1);
+  if (!ranged && railgunFires(G, sys, defender)) hitShips(G, sys, pid, defender, 1);
+  const startFresh = stackOf(G, sys, pid).fresh;
 
   const dice = roll(random, counts);
   const weapons = weaponIcons(G, pid);
@@ -166,9 +188,10 @@ export const resolveBattle = (G: EmbergateState, random: RandomAPI, pid: string,
   const spill = Math.max(0, shipHits - (theirs.fresh * 2 + theirs.dmg));
   hitShips(G, sys, defender, pid, shipHits, focus);
   hitShips(G, sys, pid, defender, selfHits);
-  hitBuildings(G, sys, defender, pid, bldHits + spill, pick);
   const after = stackOf(G, sys, pid);
+  // Read before a ransacked card can place new ships here.
   const survives = after.fresh + after.dmg > 0;
+  hitBuildings(c, params, bldHits + spill);
   const stolen = keys > 0 && counts.raid > 0 && survives ? steal(G, pid, defender, keys, loot) : 0;
   if (hasPerk(G, pid, 'drones') && after.dmg > 0) {
     const real = G.fleet[sys]?.[pid];

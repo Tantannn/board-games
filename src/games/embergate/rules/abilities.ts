@@ -1,7 +1,7 @@
 import { ABILITIES, SUIT_ACTIONS, UNION_SUIT, type AbilityId, type ActionKind, type Res } from '../constants';
 import { HANDLERS, int, str, type ActCtx } from './actions';
 import { resolveBattle, weaponIcons } from './battleLogic';
-import { discardGuild, gainToken, isRecord, isRes, moveToken, openSlots, say, spendToken } from './helpers';
+import { discardGuild, endPrelude, gainToken, isRecord, isRes, isSeat, openSlots, say, spendToken, swapTokens } from './helpers';
 import { SYS_BY_ID } from './mapData';
 import { addShips, adjacent, bldsAt, controller, isLive, liveSystems, rivalsAt, stackOf, tokensOf } from './mapLogic';
 import { hasPerk } from './perks';
@@ -9,10 +9,7 @@ import { stealGuild, stealRes } from './theft';
 
 type Ability = (c: ActCtx, params: Record<string, unknown>) => boolean;
 
-const rival = (c: ActCtx, raw: unknown): string | null => {
-  const id = str(raw);
-  return id !== null && id !== c.pid && c.G.p[id] ? id : null;
-};
+const rival = (c: ActCtx, raw: unknown): string | null => (isSeat(c.G, raw) && raw !== c.pid ? raw : null);
 
 /** Mining Interest / Shipping Interest: discard to gain the resource up to your empty slots, stealing once the supply is empty. */
 const harvest = (card: string, res: Res): Ability => (c, { target }) => {
@@ -55,7 +52,7 @@ const gatekeepers: Ability = ({ G, pid }) => {
   for (const s of liveSystems(G).filter((x) => x.kind === 'gate')) {
     if (p.ships <= 0) break;
     p.ships -= 1;
-    addShips(G, s.id, pid, 1, rivalsAt(G, s.id, pid).length > 0);
+    addShips(G, s.id, pid, 1, false);
   }
   return true;
 };
@@ -66,7 +63,7 @@ const drop3 = (card: string): Ability => ({ G, pid }, { sys }) => {
   if (!p || typeof sys !== 'string' || !isLive(G, sys) || controller(G, sys) !== pid || p.ships <= 0 || !discardGuild(G, pid, card)) return false;
   const n = Math.min(3, p.ships);
   p.ships -= n;
-  addShips(G, sys, pid, n, rivalsAt(G, sys, pid).length > 0);
+  addShips(G, sys, pid, n, false);
   return true;
 };
 
@@ -167,7 +164,7 @@ const trade: Ability = ({ G, pid }, { sys, idx, give }) => {
   if (!s || !turn || !b || b.kind !== 'city' || b.owner === pid || !them || take === null || !isRes(give)) return false;
   const key = `${s}:${i}`;
   if (turn.taxed.includes(key) || controller(G, s) !== pid || them.res[give] > 0) return false;
-  if (!moveToken(G, b.owner, pid, take) || !moveToken(G, pid, b.owner, give)) return false;
+  if (!swapTokens(G, pid, give, b.owner, take)) return false;
   turn.taxed.push(key);
   return true;
 };
@@ -184,7 +181,7 @@ const rifles: Ability = ({ G, pid, random }, { from, to, defender }) => {
   if (typeof from !== 'string' || typeof to !== 'string' || typeof defender !== 'string' || !adjacent(G, from, to)) return false;
   const fresh = stackOf(G, from, pid).fresh;
   if (fresh < 1 || !rivalsAt(G, to, pid).includes(defender)) return false;
-  resolveBattle(G, random, pid, { sys: to, defender, counts: { skirmish: Math.min(6, fresh), assault: 0, raid: 0 }, ransack: null });
+  resolveBattle({ G, random, pid }, { sys: to, defender, ranged: true, counts: { skirmish: Math.min(6, fresh), assault: 0, raid: 0 }, ransack: null });
   return true;
 };
 
@@ -234,12 +231,13 @@ export const runAbility = (c: ActCtx, id: string, raw: unknown): boolean => {
   const def: { perk: string; kind?: ActionKind; once?: boolean } = ABILITIES[id];
   if (!hasPerk(c.G, c.pid, def.perk) || (def.once && turn.used.includes(id))) return false;
   const free = id === 'farswap';
-  if (def.kind === undefined && !free && turn.pipped) return false;
+  if (def.kind === undefined && !free && (turn.pipped || turn.secured.includes(def.perk))) return false;
   if (def.kind !== undefined && !mayPayPip(c, def.kind)) return false;
+  if (def.kind !== undefined) endPrelude(c.G);
   if (!TABLE[id](c, isRecord(raw) ? raw : {})) return false;
   if (def.once) turn.used.push(id);
   if (free) return true;
-  if (def.kind !== undefined) { turn.pips -= 1; turn.pipped = true; }
+  if (def.kind !== undefined) turn.pips -= 1;
   turn.acts += 1;
   say(c.G, 'ability', c.pid, { id });
   return true;

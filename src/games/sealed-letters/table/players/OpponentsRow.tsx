@@ -46,8 +46,8 @@ export const OpponentsRow = ({ G, me, names, avatars, status, actor, pick }: Opp
           </div>
           <span className="sl-divider" aria-hidden="true" />
           <div className="sl-opp-cards">
-            {!seat.out && <LetterCard mini card={null} />}
-            <div className="sl-pile">{seat.discards.map((c, i) => <LetterCard key={i} mini card={c} />)}</div>
+            {!seat.out && <LetterCard mini card={null} edition={G.edition} />}
+            <div className="sl-pile">{seat.discards.map((c, i) => <LetterCard key={i} mini card={c} edition={G.edition} />)}</div>
           </div>
         </li>
       );

@@ -26,7 +26,13 @@ describe('previewChoice', () => {
 
 describe('turnsLeft', () => {
   it('counts the current turn to the end of Epoch III', () => {
-    expect(turnsLeft(1, 1)).toBe(18);
-    expect(turnsLeft(3, 6)).toBe(1);
+    expect(turnsLeft(1, 1, false)).toBe(18);
+    expect(turnsLeft(3, 6, false)).toBe(1);
+  });
+
+  it('counts the 7th-card turn of every Epoch once that stage is built', () => {
+    expect(turnsLeft(3, 7, true)).toBe(1);
+    expect(turnsLeft(3, 6, true)).toBe(2);
+    expect(turnsLeft(2, 7, true)).toBe(8);
   });
 });

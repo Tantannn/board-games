@@ -220,14 +220,14 @@ describe('ambition scoring', () => {
     expect(scoreAmbition(G, 'jailer', [m]).gains).toEqual({ '0': 2, '1': 2 });
   });
 
-  it("Elder's Just: first place also takes second-place Power, second place takes none", () => {
+  it("Elder's Just: first place pays only the second-place value, second place nothing", () => {
     const G = game();
     for (const p of Object.values(G.p)) p.leader = 'oracle';
     const m = { amb: 'jailer', value: [3, 2], by: '0' } as const;
     const set = (a: string[], b: string[]) => { const p0 = G.p['0']; const p1 = G.p['1']; if (p0 && p1) { p0.captives = a; p1.captives = b; } };
     if (G.p['0']) G.p['0'].leader = 'patriarch';
     set(['1', '2'], ['0']);
-    expect(scoreAmbition(G, 'jailer', [m]).gains).toEqual({ '0': 3 + 2, '1': 2 });
+    expect(scoreAmbition(G, 'jailer', [m]).gains).toEqual({ '0': 2, '1': 2 });
     if (G.p['0']) G.p['0'].leader = 'oracle';
     if (G.p['1']) G.p['1'].leader = 'patriarch';
     set(['1', '2'], ['0']);

@@ -1,5 +1,5 @@
 import { HAND_SIZE, PASS_LEFT, SCRAP_CREDITS } from '../constants';
-import { buildDeck, cardOf, hasModule, neighborsOf, nextStage, builtStages } from '../rules/cardLogic';
+import { buildDeck, cardOf, hasModule, hasSeventh, neighborsOf, nextStage } from '../rules/cardLogic';
 import { tallyCount } from '../rules/scoreLogic';
 import type { MegaState } from '../types';
 import { resolveConflicts } from './conflict';
@@ -96,9 +96,6 @@ const passHands = (G: MegaState): void => {
   });
 };
 
-const hasSeventh = (G: MegaState, player: string): boolean =>
-  builtStages(G, player).some(({ effect }) => effect.seventh === true);
-
 const endEpoch = (G: MegaState, shuffle: Shuffle): void => {
   G.seats.forEach((id) => {
     G.discard.push(...(G.hands[id] ?? []));
@@ -112,9 +109,8 @@ const endEpoch = (G: MegaState, shuffle: Shuffle): void => {
 /** After a turn is applied and nobody owes a revival: pass hands and start the next turn (or Epoch). */
 export const advance = (G: MegaState, shuffle: Shuffle): void => {
   if (G.turn === 7) { endEpoch(G, shuffle); return; }
-  passHands(G);
-  if (G.turn < 6) { G.turn += 1; G.log.push({ kind: 'turn', turn: G.turn }); return; }
-  // Turn 6 done: the last card is discarded unless a stage lets its owner play it.
+  if (G.turn < 6) { passHands(G); G.turn += 1; G.log.push({ kind: 'turn', turn: G.turn }); return; }
+  // Turn 6 done, hands stay put: the last card is discarded unless a stage lets its owner play it.
   G.seats.forEach((id) => {
     if (hasSeventh(G, id)) { G.log.push({ kind: 'seventh', player: id }); return; }
     G.discard.push(...(G.hands[id] ?? []));

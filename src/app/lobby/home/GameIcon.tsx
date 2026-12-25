@@ -11,6 +11,7 @@ const SHAPES: Readonly<Record<string, ReactNode>> = {
   'crown-and-dagger': <><path d="M4 10l2-5 6 3 6-3 2 5H4z" /><path d="M6 14l12 6" /><path d="M18 14L6 20" /></>,
   'sealed-letters': <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /><circle cx="12" cy="13" r="2" fill="currentColor" /></>,
   'bloom-and-thorn': <><path d="M12 21V11" /><path d="M12 11c-3.5 0-6-2.5-6-6 3.5 0 6 2.5 6 6z" /><path d="M12 11c3.5 0 6-2.5 6-6-3.5 0-6 2.5-6 6z" /><path d="M12 16c-2.5 0-4.5 1-5.5 2.5" /><path d="M12 15c2.5 0 4.5 1 5.5 2.5" /></>,
+  'false-light': <><path d="M10 9h4l1.5 12h-7L10 9z" /><path d="M9.5 9V5.5L12 3l2.5 2.5V9" /><path d="M6.5 6L3 4.5" /><path d="M6.5 8L3 9.5" /><path d="M17.5 6L21 4.5" /><path d="M17.5 8L21 9.5" /></>,
 };
 
 const FALLBACK = <><rect x="4" y="4" width="16" height="16" rx="3" /><circle cx="12" cy="12" r="2" /></>;

@@ -1,7 +1,8 @@
 import { useState } from 'react';
+import { loadPlayerName, savePlayerName } from '@/lib';
 import { CATALOG } from '@/games';
 import { ErrorBoundary } from './ErrorBoundary';
-import { Home, Room } from './lobby';
+import { Home, NamePrompt, PlayerNameContext, Room } from './lobby';
 
 const readUrl = () => {
   const q = new URLSearchParams(window.location.search);
@@ -10,6 +11,8 @@ const readUrl = () => {
 
 export const App = () => {
   const [route, setRoute] = useState(readUrl);
+  const [name, setName] = useState(loadPlayerName);
+  const [renaming, setRenaming] = useState(false);
 
   const entry = CATALOG.find((c) => c.id === route.gameId);
 
@@ -23,11 +26,23 @@ export const App = () => {
     setRoute(readUrl());
   };
 
+  const pickName = (next: string) => {
+    savePlayerName(next);
+    setName(next);
+    setRenaming(false);
+  };
+
+  if (name === null || renaming) {
+    return <ErrorBoundary><NamePrompt initial={name ?? ''} onSave={pickName} /></ErrorBoundary>;
+  }
+
   return (
     <ErrorBoundary>
-      {entry && route.matchID
-        ? <Room key={route.matchID} entry={entry} matchID={route.matchID} onExit={goHome} />
-        : <Home onCreated={openRoom} />}
+      <PlayerNameContext.Provider value={name}>
+        {entry && route.matchID
+          ? <Room key={route.matchID} entry={entry} matchID={route.matchID} onExit={goHome} />
+          : <Home onCreated={openRoom} onRename={() => setRenaming(true)} />}
+      </PlayerNameContext.Provider>
     </ErrorBoundary>
   );
 };

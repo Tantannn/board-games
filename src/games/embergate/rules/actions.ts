@@ -2,8 +2,8 @@ import type { RandomAPI } from 'boardgame.io/dist/types/src/plugins/random/rando
 import { DIE_KINDS, DICE_PER_KIND, type ActionKind, type Res } from '../constants';
 import type { DiceCounts, EmbergateState } from '../types';
 import type { Loot } from './battleLogic';
-import { resolveBattle } from './battleLogic';
-import { gainToken, isRecord, placeAgent, say, spendToken } from './helpers';
+import { diceCap, resolveBattle } from './battleLogic';
+import { gainToken, isRecord, isSeat, placeAgent, say, spendToken } from './helpers';
 import { SYS_BY_ID } from './mapData';
 import {
   addShips, bldsAt, clusterRes, controller, hasLoyal, isLive, neighbors, rivalsAt, stackOf,
@@ -67,12 +67,13 @@ const placeBuilding = (G: EmbergateState, pid: string, sys: string, kind: 'city'
   return true;
 };
 
-/** 1 ship at a Loyal starport; each starport builds 1 ship per turn. */
+/** 1 ship at a Loyal starport; each starport builds 1 ship per turn, so 2 starports in a system build 2. */
 const buildShip = (G: EmbergateState, pid: string, sys: string): boolean => {
   const p = G.p[pid];
   const turn = G.turn;
-  if (!p || !turn || p.ships <= 0 || turn.built.includes(sys) || !isLive(G, sys)) return false;
-  if (!bldsAt(G, sys).some((b) => b.owner === pid && b.kind === 'port')) return false;
+  if (!p || !turn || p.ships <= 0 || !isLive(G, sys)) return false;
+  const ports = bldsAt(G, sys).filter((b) => b.owner === pid && b.kind === 'port').length;
+  if (turn.built.filter((x) => x === sys).length >= ports) return false;
   p.ships -= 1;
   turn.built.push(sys);
   addShips(G, sys, pid, 1, rivalsAt(G, sys, pid).length > 0 && !hasPerk(G, pid, 'harbors'));
@@ -142,7 +143,7 @@ const reachable = (G: EmbergateState, pid: string, from: string, allFresh: boole
   return new Set([...out, ...more]);
 };
 
-/** Gate Ports: Rivals moving into a gate you control with a fresh starport lose an agent to you. */
+/** Gate Ports: Rivals moving into a gate you control with a fresh starport lose an agent. Call before the ships arrive. */
 const gateToll = (G: EmbergateState, mover: string, gate: string): void => {
   if (SYS_BY_ID[gate]?.kind !== 'gate') return;
   const keeper = controller(G, gate);
@@ -167,10 +168,10 @@ const move: Handler = ({ G, pid }, { from, to, fresh, dmg }) => {
   if (!reachable(G, pid, a, d === 0).has(b)) return false;
   src.fresh -= f;
   src.dmg -= d;
+  gateToll(G, pid, b);
   addShips(G, b, pid, f, false);
   addShips(G, b, pid, d, true);
   say(G, 'move', pid, { from: a, to: b, n: f + d });
-  gateToll(G, pid, b);
   return true;
 };
 
@@ -205,10 +206,10 @@ const warriorMove = (G: EmbergateState, pid: string, from: string, to: string): 
   const { fresh, dmg } = src;
   src.fresh = 0;
   src.dmg = 0;
+  gateToll(G, pid, to);
   addShips(G, to, pid, fresh, false);
   addShips(G, to, pid, dmg, true);
   say(G, 'move', pid, { from, to, n: fresh + dmg });
-  gateToll(G, pid, to);
   return true;
 };
 
@@ -220,11 +221,11 @@ const raidAllowed = (G: EmbergateState, sys: string, def: string): boolean => {
   return !(hasPerk(G, def, 'harbors') && here.some((b) => b.kind === 'port' && !b.dmg));
 };
 
-const battle: Handler = ({ G, pid, random }, { sys, defender, dice, ransack, loot, moveFrom, moveAfter, focus }) => {
+const battle: Handler = ({ G, pid, random }, { sys, defender, dice, ransack, loot, choice, moveFrom, moveAfter, focus }) => {
   const s = str(sys);
   const def = str(defender);
   const counts = parseDice(dice);
-  if (!s || !def || !counts || def === pid || !G.p[def]) return false;
+  if (!s || !def || !counts || def === pid || !isSeat(G, def)) return false;
   const total = counts.skirmish + counts.assault + counts.raid;
   const from = str(moveFrom);
   const after = str(moveAfter);
@@ -232,16 +233,14 @@ const battle: Handler = ({ G, pid, random }, { sys, defender, dice, ransack, loo
   const mayMove = free && hasPerk(G, pid, 'warMove');
   if ((from !== null || after !== null) && (!mayMove || (from !== null && after !== null) || from === s || after === s)) return false;
   if (from !== null && !warriorMove(G, pid, from, s)) return false;
-  const fresh = stackOf(G, s, pid).fresh;
-  const bonus = (SYS_BY_ID[s]?.kind === 'gate' && hasPerk(G, pid, 'BC08') ? 2 : 0) + (hasPerk(G, pid, 'committed') ? 2 : 0);
-  if (total < 1 || total > fresh + bonus) return false;
+  if (total < 1 || total > diceCap(G, pid, s, def)) return false;
   if (!rivalsAt(G, s, pid).includes(def)) return false;
   if (counts.raid > 0 && !raidAllowed(G, s, def)) return false;
   const pick = int(ransack, 0, G.court.row.length - 1);
   if (ransack !== undefined && ransack !== null && pick === null) return false;
   const picks = parseLoot(loot);
   if (picks === null) return false;
-  resolveBattle(G, random, pid, { sys: s, defender: def, counts, ransack: pick, loot: picks, focus: focus === true });
+  resolveBattle({ G, random, pid }, { sys: s, defender: def, counts, ransack: pick, choice, loot: picks, focus: focus === true });
   if (after !== null) warriorMove(G, pid, s, after);
   return true;
 };

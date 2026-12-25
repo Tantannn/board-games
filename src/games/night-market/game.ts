@@ -9,7 +9,7 @@ import { MARKET } from './plots/marketLayout';
 import { findWinners } from './scoring/rankLogic';
 import { parseTimer, phaseDeadline, TIME_UP_SKEW_MS } from './flow/timerLogic';
 import {
-  dealHolds, dealParticipants, holds, isBundle, isEmptyBundle, isLegList, isVendorType, mergeBundles, transfer,
+  dealHolds, dealParticipants, givenBy, holds, holdsAssets, isBundle, isEmptyBundle, isLegList, isVendorType, transfer,
 } from './trading/offers/tradeLogic';
 import type { NightMarketResult, NightMarketState, VendorType } from './types';
 import { toView } from './view';
@@ -85,6 +85,7 @@ export const NightMarket: Game<NightMarketState> = {
     // Phase 1: keep exactly the scheduled number of dealt deeds. Final once sent; revealed when all have chosen.
     keepPlots: {
       client: false,
+      redact: true, // the move log would show the picks before the reveal
       move: ({ G, ctx, playerID, random }, plots: unknown) => {
         if (G.stage !== 'claim' || G.left.includes(playerID) || G.claimed.includes(playerID)) return INVALID_MOVE;
         const dealt = G.dealt[playerID];
@@ -118,7 +119,8 @@ export const NightMarket: Game<NightMarketState> = {
           return;
         }
         if (typeof to !== 'string' || to === playerID || !G.players[to] || G.left.includes(to)) return INVALID_MOVE;
-        if (!holds(G, playerID, give) || !holds(G, to, get)) return INVALID_MOVE;
+        // Asking for more coins than they have must look the same as any offer: their stash is secret.
+        if (!holds(G, playerID, give) || !holdsAssets(G, to, get)) return INVALID_MOVE;
         G.offers.push({ id: G.nextOfferId++, from: playerID, to, give, get });
       },
     },
@@ -138,7 +140,7 @@ export const NightMarket: Game<NightMarketState> = {
         const valid = legs.every((l) => l.from !== l.to && !isEmptyBundle(l.give)) &&
           people.length >= 2 && people.includes(playerID) &&
           people.every((p) => G.players[p] !== undefined && !G.left.includes(p));
-        if (!valid || !dealHolds(G, legs)) return INVALID_MOVE;
+        if (!valid || !dealHolds(G, legs, [playerID])) return INVALID_MOVE;
         G.deals.push({ id: G.nextOfferId++, proposer: playerID, legs, accepted: [playerID] });
       },
     },
@@ -154,13 +156,14 @@ export const NightMarket: Game<NightMarketState> = {
           G.deals = G.deals.filter((d) => d.id !== id);
           return;
         }
+        if (!holds(G, playerID, givenBy(deal.legs, playerID))) return INVALID_MOVE;
         if (!deal.accepted.includes(playerID)) deal.accepted.push(playerID);
         if (!people.every((p) => deal.accepted.includes(p))) return;
         G.deals = G.deals.filter((d) => d.id !== id);
-        if (!dealHolds(G, deal.legs)) return;
+        if (!dealHolds(G, deal.legs, people)) return;
         for (const leg of deal.legs) transfer(G, leg.from, leg.to, leg.give);
         G.offers = G.offers.filter((o) => holds(G, o.from, o.give));
-        G.deals = G.deals.filter((d) => dealHolds(G, d.legs));
+        G.deals = G.deals.filter((d) => dealHolds(G, d.legs, d.accepted));
         G.ready = G.ready.filter((p) => !people.includes(p));
         G.log.push({ kind: 'groupDeal', players: people });
       },

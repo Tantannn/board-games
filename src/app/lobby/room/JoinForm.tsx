@@ -4,6 +4,7 @@ import type { CatalogEntry } from '@/games';
 import { Avatar, AvatarPicker, Button, firstFreeAvatar, takenAvatars, type AvatarId } from '@/ui';
 import { failed, IDLE, PENDING, type RequestState } from '../api/requestState';
 import { saveSeat, type Seat } from '../api/seat';
+import { usePlayerName } from '../name/playerNameContext';
 import { t } from '../../messages';
 import { CopyLink } from './CopyLink';
 import { RoomShell } from './RoomShell';
@@ -20,9 +21,10 @@ interface JoinFormProps {
   readonly onExit: () => void;
 }
 
-/** Before taking a seat: share the room, pick a name and a pawn, see who is already there. */
+/** Before taking a seat: share the room, pick a pawn, see who is already there. */
 export const JoinForm = ({ lobby, entry, matchID, onJoined, onExit }: JoinFormProps) => {
-  const [name, setName] = useState('');
+  const name = usePlayerName();
+
   const [request, setRequest] = useState<RequestState>(IDLE);
   const [players, setPlayers] = useState<readonly SeatInfo[]>([]);
   const [avatar, setAvatar] = useState<AvatarId | null>(null);
@@ -32,7 +34,6 @@ export const JoinForm = ({ lobby, entry, matchID, onJoined, onExit }: JoinFormPr
   // A pawn someone else took meanwhile is no longer mine.
   const chosen = avatar !== null && !taken.has(avatar) ? avatar : firstFreeAvatar(taken);
   const seated = players.filter((p) => p.name).length;
-  const shownName = name.trim();
 
   // Which pawns and seats the others already took; refreshed while the form is open.
   useEffect(() => {
@@ -50,10 +51,10 @@ export const JoinForm = ({ lobby, entry, matchID, onJoined, onExit }: JoinFormPr
   }, [lobby, entry.id, matchID]);
 
   const join = async () => {
-    if (request.status === 'pending' || missing || !shownName) return;
+    if (request.status === 'pending' || missing) return;
     setRequest(PENDING);
     try {
-      const res = await lobby.joinMatch(entry.id, matchID, { playerName: shownName, data: { avatar: chosen } });
+      const res = await lobby.joinMatch(entry.id, matchID, { playerName: name, data: { avatar: chosen } });
       const seat = { playerID: res.playerID, credentials: res.playerCredentials };
       saveSeat(matchID, seat);
       onJoined(seat);
@@ -75,7 +76,7 @@ export const JoinForm = ({ lobby, entry, matchID, onJoined, onExit }: JoinFormPr
             <div className="rm-stage">
               <span className="rm-pedestal"><Avatar id={chosen} /></span>
               <div className="rm-who">
-                <span className={shownName ? 'rm-who-name' : 'rm-who-name rm-who-empty'}>{shownName || t('defaultPlayerName')}</span>
+                <span className="rm-who-name">{name}</span>
                 <span className="rm-who-pawn">{t(`avatar.${chosen}`)}</span>
               </div>
             </div>
@@ -85,21 +86,13 @@ export const JoinForm = ({ lobby, entry, matchID, onJoined, onExit }: JoinFormPr
             </div>
           </div>
         </section>
-        <section className="rm-panel" aria-label={t('yourName')}>
-          <div className="rm-field">
-            <label htmlFor="rm-name" className="rm-label">{t('yourName')}</label>
-            <input id="rm-name" className="rm-name" value={name} maxLength={20} autoComplete="nickname"
-              required autoFocus aria-describedby={shownName ? undefined : 'rm-name-hint'}
-              placeholder={t('namePlaceholder')} onChange={(e) => setName(e.target.value)}
-              onKeyDown={(e) => { if (e.key === 'Enter' && !e.nativeEvent.isComposing) void join(); }} />
-            {!shownName && <p id="rm-name-hint" className="lobby-muted">{t('nameRequired')}</p>}
-          </div>
+        <section className="rm-panel" aria-label={t('choosePawn')}>
           <div className="rm-field">
             <span className="rm-label">{t('choosePawn')}</span>
             <AvatarPicker value={chosen} taken={taken} label={t('avatar')} takenLabel={t('avatarTaken')}
               nameOf={(id) => t(`avatar.${id}`)} onChange={setAvatar} />
           </div>
-          <Button variant="primary" size="lg" disabled={request.status === 'pending' || missing || !shownName} onClick={() => void join()}>
+          <Button variant="primary" size="lg" disabled={request.status === 'pending' || missing} onClick={() => void join()}>
             {request.status === 'pending' ? t('joining') : `${t('join')} →`}
           </Button>
           {missing && <p role="alert" className="lobby-error">{t('roomMissing')}</p>}

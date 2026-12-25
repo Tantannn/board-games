@@ -1,0 +1,87 @@
+/* False Light: midnight sea, brass and one warm lamp. Shell header/layout come from src/ui/table. */
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Playfair+Display:wght@600;800&display=swap');
+
+.fl-root {
+  --c-bg: #0b1622; --c-panel: #13263a; --c-text: #e9f0f5; --c-muted: #9db4c6; --c-accent: #ffc861; --c-stall: #1b3550;
+  --fl-brass: #b08d4a; --fl-sea: #10304a; --fl-foam: #7fc4d6; --fl-bad: #ff8a75; --fl-good: #8fe0a8;
+  --fl-paper: #f3e6c8; --fl-ink: #22303c;
+  --fl-display: 'Playfair Display', Georgia, serif;
+  font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif;
+  color: var(--c-text);
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 50% -10%, #3c6a86 0%, #17364d 45%, #0b1622 100%) fixed;
+}
+/* At night the lamp narrows to a single beam. */
+.fl-root-night { background: conic-gradient(from 160deg at 50% -5%, #0000 0deg, #ffc86126 20deg, #0000 40deg) fixed, #060d15; }
+.fl-root-art { background: linear-gradient(#0b162299, #0b1622c7), var(--fl-table-art) center / cover fixed; }
+.fl-root-art.fl-root-night { background: linear-gradient(#040a12d9, #040a12eb), var(--fl-table-art) center / cover fixed; }
+.fl-root h1, .fl-root h2, .fl-root h3 { font-family: var(--fl-display); }
+.fl-root .tb-status { background: #0a1520; border-bottom: 2px solid var(--fl-brass); }
+.fl-root .tb-title { color: var(--c-accent); font-weight: 800; letter-spacing: 0.05em; }
+.fl-root .tb-panel { background: #0f2031eb; border: 1px solid var(--fl-brass); border-radius: 10px; }
+.fl-root .tb-panel h3 { color: var(--c-accent); }
+/* What to do now */
+.fl-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 20px; margin: 0; padding: 14px 20px; border-radius: 10px; border: 1px solid var(--fl-brass); background: #0f2031eb; text-align: center; }
+.fl-banner h2 { margin: 0 0 4px; font-size: 1.25rem; color: var(--c-accent); }
+.fl-banner p { margin: 0; max-width: 62ch; }
+.fl-banner-me { background: var(--fl-paper); color: var(--fl-ink); }
+.fl-banner-me h2 { color: #7a3b12; }
+.fl-clock { font-size: 1.7rem; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 4ch; }
+.fl-clock-warn { color: var(--fl-bad); }
+.fl-banner-me .fl-clock-warn { color: #b3261e; }
+
+/* Seats and tide */
+.fl-seats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.fl-seat { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 8px; border-radius: 10px; border: 1px solid #ffffff1f; background: #0f2031cc; text-align: center; }
+.fl-seat-won { border-color: var(--c-accent); }
+.fl-seat-drowned { background: var(--fl-sea); }
+.fl-seat-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 6px; overflow-wrap: anywhere; }
+.fl-tag { color: var(--c-muted); font-weight: 600; }
+.fl-tag-bad { color: var(--fl-bad); }
+.fl-tag-good { color: var(--fl-good); }
+.fl-after { display: grid; gap: 2px; color: var(--c-muted); }
+.fl-tide { padding: 10px 14px; border-radius: 10px; border: 1px dashed var(--fl-foam); background: #10304a99; text-align: center; }
+.fl-tide h3 { margin: 0 0 8px; color: var(--fl-foam); }
+.fl-tide-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.fl-slot { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px; border: 0; border-radius: 12px; background: none; color: inherit; font: inherit; }
+.fl-hit { cursor: pointer; outline: 2px dashed var(--c-accent); }
+.fl-hit:hover { background: #ffc86126; }
+.fl-hit:focus-visible { outline: 3px solid var(--c-text); }
+.fl-hit[aria-pressed='true'] { outline: 3px solid var(--c-accent); background: #ffc86140; transform: translateY(-4px); }
+
+/* Cards */
+.fl-card { --fl-tone: #4b6b82; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; flex: none; width: 96px; height: 128px; padding: 6px; border-radius: 9px; border: 2px solid var(--fl-brass); border-top: 10px solid var(--fl-tone); background: var(--fl-paper); color: var(--fl-ink); text-align: center; }
+.fl-card-glyph { font-size: 2.1rem; line-height: 1; }
+.fl-card-name { font-family: var(--fl-display); font-weight: 800; font-size: 0.82rem; line-height: 1.15; }
+.fl-card-back { border-top: 2px solid var(--fl-brass); background: repeating-radial-gradient(circle at 50% 120%, #14405e 0 9px, #0f3049 9px 18px); color: #b9d9e6; }
+.fl-card-wrecker, .fl-card-smuggler { --fl-tone: #b3402a; }
+.fl-card-captain { --fl-tone: #5b4a86; }
+.fl-card-echo { --fl-tone: #2f8f8a; }
+/* Painted cards: a fade at the bottom keeps the name readable. */
+.fl-card-art { position: relative; overflow: hidden; justify-content: flex-end; padding: 0 4px 7px; border: 2px solid var(--fl-brass); border-bottom: 4px solid var(--fl-tone); background: #0a1520; color: var(--fl-paper); }
+.fl-card-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fl-card-art:not(.fl-card-back)::after { content: ''; position: absolute; inset: 60% 0 0; background: linear-gradient(#0a152000, #0a1520e6); }
+.fl-card-art .fl-card-name { position: relative; z-index: 1; text-shadow: 0 1px 3px #000, 0 0 6px #000; }
+.fl-card-art.fl-card-back { border-bottom: 2px solid var(--fl-brass); }
+.fl-me .fl-card { width: 120px; height: 160px; }
+.fl-me .fl-card-name { font-size: 0.95rem; }
+
+/* You */
+.fl-me { display: flex; flex-wrap: wrap; gap: 16px; padding: 14px; border-radius: 10px; border: 1px solid var(--fl-brass); background: #0f2031eb; }
+.fl-me > div { flex: 1 1 240px; }
+.fl-me h3 { margin: 0 0 4px; color: var(--c-accent); }
+.fl-me p { margin: 0 0 8px; }
+.fl-me ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.fl-muted { color: var(--c-muted); }
+
+.fl-deck { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.fl-deck li { display: grid; padding: 5px 8px; border-radius: 6px; border: 1px solid transparent; }
+.fl-deck small { color: var(--c-muted); }
+.fl-deck .fl-deck-awake { border-color: var(--c-accent); background: #ffc86126; }
+.fl-rules-text { white-space: pre-line; }
+
+/* Room options (shown in the lobby, outside .fl-root) */
+.fl-setup-row { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
+.fl-setup-extra { padding-left: 22px; }
+.fl-setup-note { margin: 4px 0 8px; font-size: 0.85rem; color: var(--c-muted); }
+@media (prefers-reduced-motion: no-preference) { .fl-hit { transition: transform 0.15s, background 0.15s; } }

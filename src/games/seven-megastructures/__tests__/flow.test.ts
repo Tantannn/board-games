@@ -52,8 +52,8 @@ describe('turns', () => {
     G.stages['0'] = 2;
     advance(G, identity);
     expect(G.turn).toBe(7);
-    expect(G.discard).toHaveLength(2);
-    expect(G.hands['0']).toHaveLength(1);
+    expect(G.discard).toEqual(['E1-02~0', 'E1-03~0']);
+    expect(G.hands['0']).toEqual(['E1-01~0']); // their own card, not a neighbor's
   });
 
   it('starts the next Epoch after turn 6 when nobody has a 7th card', () => {

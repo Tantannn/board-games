@@ -1,5 +1,5 @@
 /* Join and waiting screens. Tokens and fonts come from ../theme.css (.lb-root). */
-.rm-root { padding: 28px 18px 48px; display: flex; justify-content: center; align-items: center; }
+.rm-root { box-sizing: border-box; padding: 28px 18px 48px; display: flex; justify-content: center; align-items: center; }
 .rm-shell { width: 100%; max-width: 920px; display: flex; flex-direction: column; gap: 20px; }
 
 .rm-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
@@ -38,13 +38,13 @@
 .rm-pedestal .ui-avatar { height: 4.4rem; }
 .rm-who { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .rm-who-name { font-size: 1.05rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.rm-who-empty { color: var(--c-muted); font-style: italic; }
 .rm-who-pawn { font-size: 0.8rem; font-weight: 600; color: var(--c-accent); }
 .rm-seatbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 0.76rem; color: var(--c-muted); }
 .rm-pips { display: flex; gap: 5px; }
 .rm-pip { width: 18px; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.09); }
 .rm-pip-on { background: var(--c-accent); box-shadow: 0 0 8px rgba(246, 176, 66, 0.24); }
 
+.rm-name-panel { width: min(420px, 100%); box-sizing: border-box; }
 .rm-name { width: 100%; box-sizing: border-box; padding: 12px 14px; font: inherit; font-weight: 500; color: var(--c-text); border-radius: 12px; border: 1px solid var(--lb-line); background: var(--lb-input); }
 .rm-name::placeholder { color: var(--c-muted); }
 .rm-name:focus { outline: none; border-color: var(--c-accent); box-shadow: 0 0 0 3px var(--lb-accent-soft); }

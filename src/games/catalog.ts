@@ -12,6 +12,8 @@ import { Embergate } from './embergate';
 import { CrownAndDagger } from './crown-and-dagger';
 import { SealedLetters } from './sealed-letters';
 import { BloomAndThorn } from './bloom-and-thorn';
+import { FalseLight } from './false-light';
+import { Board as LightBoard, DEFAULT_SETUP as LIGHT_SETUP, SetupForm as LightForm, t as lightT, TOUR as LightTour, TUTORIAL as LightTutorial, previewArt as LightPreview } from './false-light/client';
 import { Board as BloomBoard, t as bloomT, TOUR as BloomTour, TUTORIAL as BloomTutorial, previewArt as BloomPreview, } from './bloom-and-thorn/client';
 import { Board as SealedBoard, DEFAULT_SETUP as SEALED_SETUP, EditionForm as SealedForm, t as sealedT, TOUR as SealedTour, TUTORIAL as SealedTutorial, previewArt as SealedPreview, } from './sealed-letters/client';
 import { Board as CrownBoard, t as crownT, TOUR as CrownTour, TUTORIAL as CrownTutorial, previewArt as CrownPreview, } from './crown-and-dagger/client';
@@ -180,5 +182,19 @@ export const CATALOG: readonly CatalogEntry[] = [
     board: BloomBoard as ComponentType<BoardProps>,
     minPlayers: 3,
     maxPlayers: 6,
+  },
+  {
+    id: 'false-light',
+    tutorial: LightTutorial,
+    tour: LightTour,
+    preview: LightPreview(),
+    title: lightT('title'),
+    description: lightT('blurb'),
+    game: FalseLight as Game,
+    board: LightBoard as ComponentType<BoardProps>,
+    minPlayers: 3,
+    maxPlayers: 10,
+    setupForm: LightForm,
+    defaultSetupData: LIGHT_SETUP,
   },
 ];

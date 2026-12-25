@@ -34,6 +34,32 @@ const RolePicker = ({ pool, onConfirm }: { readonly pool: readonly RoleId[]; rea
 
 const roleList = (roles: readonly RoleId[]): string => roles.map((r) => t(`role.${r}`)).join(', ') || t('none');
 
+// Sim-Chamber: choose the role to give (2-3 players hold two), then the opponent. Which of theirs you get is a blind draw.
+const TheaterChoices = ({ G, me, names, moves }: DraftPanelProps) => {
+  const [give, setGive] = useState<RoleId | null>(null);
+
+  const mine = give ?? G.myRoles[0] ?? null;
+  const swap = (id: string) => moves.theaterSwap(id, mine, Math.floor(Math.random() * G.myRoles.length));
+
+  return (
+    <>
+      <p>{t('theater.text')}</p>
+      <p>{t('theater.give')}</p>
+      <div className="sh-row">
+        {G.myRoles.map((r) => (
+          <Button key={r} variant={mine === r ? 'primary' : 'secondary'} aria-pressed={mine === r} onClick={() => setGive(r)}>{t(`role.${r}`)}</Button>
+        ))}
+      </div>
+      <div className="sh-row">
+        {Object.keys(G.players).filter((id) => id !== me && !G.left.includes(id)).map((id) => (
+          <Button key={id} onClick={() => swap(id)}>{t('theater.swap', { name: names[id] ?? id })}</Button>
+        ))}
+        <Button onClick={() => moves.theaterSwap(null, null, 0)}>{t('theater.pass')}</Button>
+      </div>
+    </>
+  );
+};
+
 export const DraftPanel = ({ G, me, names, moves }: DraftPanelProps) => {
   if (G.stage.kind === 'draft') {
     const { steps, step, pool, poolSize, up } = G.stage;
@@ -68,18 +94,7 @@ export const DraftPanel = ({ G, me, names, moves }: DraftPanelProps) => {
       <section className="sh-panel sh-active">
         <h3>{t('theater.title')}</h3>
         {first === me ? (
-          <>
-            <p>{t('theater.text')}</p>
-            <p>{t('draft.mine', { list: roleList(G.myRoles) })}</p>
-            <div className="sh-row">
-              {Object.keys(G.players).filter((id) => id !== me && !G.left.includes(id)).map((id) => (
-                <Button key={id} onClick={() => moves.theaterSwap(id, G.myRoles.length === 1 ? null : (G.myRoles[0] ?? null), 0)}>
-                  {t('theater.swap', { name: names[id] ?? id })}
-                </Button>
-              ))}
-              <Button onClick={() => moves.theaterSwap(null, null, 0)}>{t('theater.pass')}</Button>
-            </div>
-          </>
+          <TheaterChoices G={G} me={me} names={names} moves={moves} />
         ) : (
           <p>{t('theater.wait', { name: names[first] ?? first })}</p>
         )}
